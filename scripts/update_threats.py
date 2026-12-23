@@ -192,10 +192,11 @@ TASK
 2. Return up to {MAX_NEW} candidates. Fewer is fine. Zero is fine.
 3. Status: live = being exploited or still unfolding; upcoming = a dated deadline or release;
    past = resolved or no longer active.
+4. Region is "Global" unless a source says New Zealand is specifically affected.
 
 FINAL MESSAGE FORMAT (JSON only, keep it short):
 {{"candidates": [{{"id": "short-kebab-case-id", "title": "Plain title", "cat": "cyber",
-   "status": "live", "date": "YYYY-MM-DD", "region": "New Zealand", "period": "e.g. 20 - 22 Dec 2026",
+   "status": "live", "date": "YYYY-MM-DD", "region": "Global", "period": "e.g. 20 - 22 Dec 2026",
    "angle": "1-2 sentences: what happened and why NZ teams should care",
    "urls": ["https://page-you-opened-1", "https://page-you-opened-2", "https://page-you-opened-3"]}}],
   "status_updates": [{{"id": "existing-id", "status": "past", "reason": "..."}}]}}"""
@@ -232,7 +233,13 @@ RULES
 - "levels": exactly 3 levels named Easy, Medium, Hard with 4 to 5 questions each.
   Each question: "q", "o" (exactly 4 different options), "a" (index 0 to 3 of the correct option),
   "e" (explanation), "s" (list of indexes into YOUR "sources" list, starting at 0, that support the answer).
-  Questions must be answerable from the brief. Hard = apply to a realistic NZ workplace case.
+  Questions must be answerable from the brief.
+  Easy = recall one key fact. Medium = tell apart two things people confuse (affected vs fixed version,
+  exploited vs not confirmed). Hard = a realistic NZ workplace case needing at least two facts together;
+  every wrong option must be an action or conclusion a sensible but mistaken person would choose.
+- Wrong options: believable, same kind of thing and same grammar as the right one, never silly or obviously
+  extreme, but clearly wrong according to the brief. Similar length: in at least 3 of every 4 questions,
+  some wrong option must be as long as or longer than the right one.
   Spread the correct answer across all four positions.
 - "actions": concrete steps a team can do this week.
 - "timeline" and "facts": only items the pages support."""
@@ -243,6 +250,51 @@ RULES
     if brief is None:
         log(f"   brief was not readable JSON (stop={resp.stop_reason})")
     return brief
+
+
+def all_questions(item):
+    return [q for lv in item["levels"] for q in lv["qs"]]
+
+
+def length_giveaways(item):
+    """Questions where the right answer is noticeably longer than every wrong one. Empty list = acceptable."""
+    qs = all_questions(item)
+    longest, obvious = [], []
+    for q in qs:
+        right = len(q["o"][q["a"]])
+        other = max(len(o) for i, o in enumerate(q["o"]) if i != q["a"])
+        if right > other:
+            longest.append(q)
+            if right > 15 and right > other * 1.2:
+                obvious.append(q)
+    return longest if obvious or len(longest) > len(qs) * 0.35 else []
+
+
+def rebalance(client, item):
+    """Ask for new wrong options only, up to twice. The right answer and its index never change."""
+    for _ in range(2):
+        flagged = length_giveaways(item)
+        if not flagged:
+            return True
+        log(f"   rebalancing {len(flagged)} question(s) where length gives the answer away")
+        ask = [{"id": i, "question": q["q"], "correct": q["o"][q["a"]]} for i, q in enumerate(flagged)]
+        prompt = (
+            "For each question write 3 NEW wrong options. Each must be believable, clearly wrong according to "
+            "the brief, and at least one must be longer than the correct answer. Reply with JSON only: "
+            '{"fixes": {"<id>": ["...", "...", "..."]}}\n\nBRIEF:\n'
+            + json.dumps({k: item.get(k) for k in ("summary", "facts", "actions", "timeline")}, ensure_ascii=False)
+            + "\n\nQUESTIONS:\n" + json.dumps(ask, ensure_ascii=False))
+        resp = client.messages.create(model=MODEL, max_tokens=5000,
+                                      messages=[{"role": "user", "content": prompt}])
+        log_usage("rebalance", resp)
+        fixes = (extract_json(text_of(resp), "fixes") or {}).get("fixes", {})
+        for i, q in enumerate(flagged):
+            new = fixes.get(str(i))
+            right = q["o"][q["a"]]
+            if (isinstance(new, list) and len(new) == 3 and all(isinstance(o, str) and o.strip() for o in new)
+                    and len(set(new + [right])) == 4):
+                q["o"] = new[:q["a"]] + [right] + new[q["a"]:]
+    return not length_giveaways(item)
 
 
 def crosscheck_quiz(client, item):
@@ -450,6 +502,9 @@ def main():
         if not ok:
             log(f"   REJECT: key facts not found on source pages (found {hits})")
             continue
+        if not rebalance(client, brief):
+            log("   REJECT: right answers are still guessable by length")
+            continue
         bad = crosscheck_quiz(client, brief)
         if bad:
             log(f"   REJECT: quiz answer key disagrees on {bad}")
@@ -524,6 +579,11 @@ def selftest():
     assert extract_json('Let me search {not json} ... {"candidates": []} done', "candidates") == {"candidates": []}
     assert extract_json('text {"candidates": [{"id": "x", "urls": ["https://a"') is None  # truncated
     assert extract_json('{"a": 1} then {"a": 2}') == {"a": 2}
+    # length giveaway detection
+    def quiz(right, wrong):
+        return {"levels": [{"qs": [{"o": [right, wrong, "b", "c"], "a": 0}]}]}
+    assert length_giveaways(quiz("a much longer correct answer here", "short"))
+    assert not length_giveaways(quiz("short right one", "a much longer wrong answer here"))
     # 5) a brief may only cite pages we really opened
     pages = [{"u": "https://a.example/1", "text": "x"}, {"u": "https://b.example/2", "text": "y"}]
     ok_b = {"sources": [{"t": "A", "u": "https://a.example/1"}]}
