@@ -65,7 +65,7 @@ def load_items():
 
 
 def dump(items):
-    return json.dumps(items, indent=2, ensure_ascii=False) + "\n"
+    return json.dumps(items, indent=1, ensure_ascii=False)  # indent=1 matches the existing file, so git diffs stay small
 
 
 # ---------------------------------------------------------------- live signal
@@ -117,22 +117,54 @@ FALLBACK_EXAMPLE = {
 
 
 # ---------------------------------------------------------------- model calls
-def extract_json(text):
-    a, b = text.find("{"), text.rfind("}")
-    if a == -1 or b <= a:
-        return None
-    try:
-        return json.loads(text[a:b + 1])
-    except json.JSONDecodeError:
-        return None
+def extract_json(text, need_key=None):
+    """Return the LAST top-level JSON object in text (optionally one that has need_key).
+    Ignores narration around it and ignores a truncated object."""
+    dec, best, i = json.JSONDecoder(), None, 0
+    while True:
+        i = text.find("{", i)
+        if i == -1:
+            return best
+        try:
+            obj, end = dec.raw_decode(text, i)
+            if isinstance(obj, dict) and (need_key is None or need_key in obj):
+                best = obj
+            i = end
+        except json.JSONDecodeError:
+            i += 1
 
 
-def ask_model(client, today, items, signals):
-    cyber = next((i for i in items if i.get("cat") == "cyber" and i.get("levels")), None)
-    example = compact_example(cyber) if cyber else FALLBACK_EXAMPLE
+def text_of(resp):
+    return "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+
+
+def log_usage(label, resp):
+    u = getattr(resp, "usage", None)
+    if u:
+        log(f"   [{label}] tokens in={getattr(u, 'input_tokens', '?')} out={getattr(u, 'output_tokens', '?')} stop={resp.stop_reason}")
+
+
+def call_with_search(client, system, user, max_tokens):
+    tools = [{
+        "type": "web_search_20250305", "name": "web_search", "max_uses": MAX_SEARCHES,
+        "user_location": {"type": "approximate", "country": "NZ", "timezone": "Pacific/Auckland"},
+    }]
+    messages = [{"role": "user", "content": user}]
+    for _ in range(6):  # pause_turn can happen on long web-search runs
+        resp = client.messages.create(model=MODEL, max_tokens=max_tokens, system=system,
+                                      tools=tools, messages=messages)
+        log_usage("research", resp)
+        if resp.stop_reason == "pause_turn":
+            messages = [messages[0], {"role": "assistant", "content": resp.content}]
+            continue
+        break
+    return resp
+
+
+def research(client, today, items, signals):
+    """STEP 1 (web search): find candidate threats. Small answer: no quizzes, just what and where."""
     index = [{"id": i.get("id"), "title": i.get("title"), "status": i.get("status"),
               "cat": i.get("cat"), "date": i.get("date")} for i in items]
-
     system = (
         "You are the cyber threat analyst for Threat Desk, a daily cyber threat site for New Zealand teams. "
         "Cover cyber only: ransomware, data breaches, actively exploited vulnerabilities, phishing and "
@@ -140,59 +172,77 @@ def ask_model(client, today, items, signals):
         "and general crime unless the story is directly a cyber attack. "
         "Use web search. Prefer primary sources: NCSC NZ, CISA, NVD, vendor security advisories, the "
         "affected organisation's own statement, then established security news. "
-        "Never invent a source, URL, figure or quote. If you cannot find a real page for a claim, leave the "
-        "claim out. Write plain, simple New Zealand English with no hype. "
-        "Reply with ONE JSON object and nothing else."
+        "Never invent a URL. Only list pages you actually opened. "
+        "Keep any commentary to a minimum. Your final message must be ONE JSON object and nothing after it."
     )
     user = f"""Today (NZ): {today}
 
-EXISTING BRIEFS (do not duplicate). If a new development belongs to an existing brief, do NOT create a
-new one; return a status update for it instead.
+EXISTING BRIEFS (do not duplicate). If news is a development of an existing brief, do NOT add a new
+candidate; give a status update for it instead:
 {json.dumps(index, ensure_ascii=False)}
 
 LIVE SIGNALS:
 {signals}
 
 TASK
-1. Search for cyber threats from the last 3 days (a Monday run covers the weekend) that matter to New
-   Zealand teams. Rank by: actively exploited now, affects software NZ organisations commonly use, NZ
-   organisations named as victims, and whether a team can act on it this week. Also check upcoming cyber
-   dates in the next 14 days (patch deadlines, end-of-support, major patch releases).
-   Status: live = being exploited or still unfolding; upcoming = a dated deadline or release;
+1. Find cyber threats from the last 3 days (a Monday run covers the weekend) that matter to New Zealand
+   teams. Rank by: actively exploited now, affects software NZ organisations commonly use, NZ organisations
+   named as victims, and whether a team can act on it this week. Also check upcoming cyber dates in the next
+   14 days (patch deadlines, end-of-support, big patch releases).
+2. Return up to {MAX_NEW} candidates. Fewer is fine. Zero is fine.
+3. Status: live = being exploited or still unfolding; upcoming = a dated deadline or release;
    past = resolved or no longer active.
-2. Return up to {MAX_NEW} NEW briefs. Fewer is fine. Zero is fine. Quality over quantity.
-3. Return status updates for existing briefs only when sources show a real change.
 
-Each new brief must have EXACTLY these keys and types (this is a real brief, shortened):
+FINAL MESSAGE FORMAT (JSON only, keep it short):
+{{"candidates": [{{"id": "short-kebab-case-id", "title": "Plain title", "cat": "cyber",
+   "status": "live", "date": "YYYY-MM-DD", "region": "New Zealand", "period": "e.g. 20 - 22 Dec 2026",
+   "angle": "1-2 sentences: what happened and why NZ teams should care",
+   "urls": ["https://page-you-opened-1", "https://page-you-opened-2", "https://page-you-opened-3"]}}],
+  "status_updates": [{{"id": "existing-id", "status": "past", "reason": "..."}}]}}"""
+    resp = call_with_search(client, system, user, 6000)
+    data = extract_json(text_of(resp), "candidates")
+    if data is None:
+        tail = text_of(resp)[-700:]
+        log(f"   research answer was not readable JSON (stop={resp.stop_reason}). End of answer was:\n   {tail!r}")
+    return data
+
+
+def write_brief(client, cand, pages, today, example):
+    """STEP 2 (no web): write the full brief ONLY from page text we fetched ourselves."""
+    docs = "\n\n".join(f"[SOURCE {i}] {p['u']}\n{p['text'][:9000]}" for i, p in enumerate(pages))
+    system = (
+        "You write cyber threat briefs for New Zealand teams in plain, simple New Zealand English, no hype. "
+        "Use ONLY facts that appear in the SOURCE pages given. Do not add outside knowledge, numbers or quotes. "
+        "If the pages do not support a fact, leave it out. Reply with ONE JSON object and nothing else."
+    )
+    user = f"""Today (NZ): {today}
+CANDIDATE: {json.dumps({k: v for k, v in cand.items() if k != 'urls'}, ensure_ascii=False)}
+
+SOURCE PAGES (the only material you may use):
+{docs}
+
+Write one brief with EXACTLY these keys and types (this is a real brief, shortened):
 {json.dumps(example, ensure_ascii=False)}
 
-RULES FOR NEW BRIEFS
-- "date" = date of the main event (YYYY-MM-DD). "checked" = {today}. "cat" = "cyber".
-- At least 2 sources, each a real page you opened. Source title ends with the page date in brackets.
-- "key_terms": 3 to 6 exact strings (names, numbers, CVE IDs) that appear on those source pages. Put CVE IDs in "facts" too.
-- "levels": exactly 3 levels named Easy, Medium, Hard, with 4 to 6 questions each.
-  Each question has "q", "o" (exactly 4 options), "a" (index 0 to 3 of the correct option),
-  "e" (explanation) and "s" (list of source indexes, starting at 0, that support the answer).
+RULES
+- "id", "cat", "status", "date", "region", "period" must equal the CANDIDATE values. "checked" = {today}.
+- "sources": list the pages above that you used, as {{"t": "Publisher - headline (page date)", "u": "<exact url from above>"}}.
+  Use ONLY the urls given above. Use at least 2.
+- "key_terms": 3 to 6 exact strings (names, numbers, CVE IDs) copied from the pages. Put CVE IDs in "facts" too.
+- "levels": exactly 3 levels named Easy, Medium, Hard with 4 to 5 questions each.
+  Each question: "q", "o" (exactly 4 different options), "a" (index 0 to 3 of the correct option),
+  "e" (explanation), "s" (list of indexes into YOUR "sources" list, starting at 0, that support the answer).
   Questions must be answerable from the brief. Hard = apply to a realistic NZ workplace case.
-  Spread correct answers across positions; do not always use the same index.
+  Spread the correct answer across all four positions.
 - "actions": concrete steps a team can do this week.
-
-OUTPUT
-{{"new_items": [ ...briefs... ], "status_updates": [{{"id": "existing-id", "status": "past", "reason": "..."}}]}}"""
-
-    tools = [{
-        "type": "web_search_20250305", "name": "web_search", "max_uses": MAX_SEARCHES,
-        "user_location": {"type": "approximate", "country": "NZ", "timezone": "Pacific/Auckland"},
-    }]
-    messages = [{"role": "user", "content": user}]
-    for _ in range(6):  # pause_turn can happen on long web-search runs
-        resp = client.messages.create(model=MODEL, max_tokens=14000, system=system,
-                                      tools=tools, messages=messages)
-        if resp.stop_reason == "pause_turn":
-            messages = [messages[0], {"role": "assistant", "content": resp.content}]
-            continue
-        break
-    return extract_json("".join(b.text for b in resp.content if getattr(b, "type", "") == "text"))
+- "timeline" and "facts": only items the pages support."""
+    resp = client.messages.create(model=MODEL, max_tokens=9000, system=system,
+                                  messages=[{"role": "user", "content": user}])
+    log_usage("write", resp)
+    brief = extract_json(text_of(resp), "levels")
+    if brief is None:
+        log(f"   brief was not readable JSON (stop={resp.stop_reason})")
+    return brief
 
 
 def crosscheck_quiz(client, item):
@@ -210,8 +260,8 @@ def crosscheck_quiz(client, item):
         + json.dumps(brief, ensure_ascii=False) + "\n\nQUESTIONS:\n" + json.dumps(qs, ensure_ascii=False))
     resp = client.messages.create(model=CHECK_MODEL, max_tokens=3000,
                                   messages=[{"role": "user", "content": prompt}])
-    data = extract_json("".join(b.text for b in resp.content if getattr(b, "type", "") == "text")) or {}
-    given = data.get("answers", {})
+    log_usage("check", resp)
+    given = (extract_json(text_of(resp), "answers") or {}).get("answers", {})
     return [label for label, key in labels if given.get(label) != key]
 
 
@@ -295,12 +345,14 @@ def strip_html(html):
     return re.sub(r"\s+", " ", re.sub(r"(?s)<[^>]+>", " ", html))
 
 
-def verify_sources(it):
-    """Keep only sources that open. Returns (kept_sources, lowercase page text). Question 's' indexes are remapped."""
+def fetch_pages(urls):
+    """Open each url ourselves. Returns only pages that opened, with their text."""
     import requests
-    kept, text, remap = [], [], {}
-    for idx, s in enumerate(it["sources"]):
-        u = s["u"]
+    pages, seen = [], set()
+    for u in (urls or [])[:6]:
+        if not isinstance(u, str) or u in seen:
+            continue
+        seen.add(u)
         if not safe_url(u):
             log(f"   x blocked or unsafe url: {u}")
             continue
@@ -310,21 +362,22 @@ def verify_sources(it):
             log(f"   x could not open {u} ({type(e).__name__})")
             continue
         if r.status_code >= 400:
-            log(f"   x {r.status_code} {u}")  # 401/403/429 = bot blocked; cannot verify, so not counted
+            log(f"   x {r.status_code} {u}")  # 401/403/429 = site blocks bots; cannot verify, so not used
             continue
         ct = r.headers.get("content-type", "")
         body = r.text[:600000] if any(x in ct for x in ("html", "text", "json")) else ""
-        text.append(strip_html(body))
-        remap[idx] = len(kept)
-        kept.append({"t": s["t"], "u": s["u"]})
-    return kept, " ".join(text).lower(), remap
+        text = strip_html(body).strip()
+        if len(text) < 200:
+            log(f"   x almost no readable text at {u}")
+            continue
+        pages.append({"u": u, "text": text})
+    return pages
 
 
-def remap_question_sources(it, remap, n_kept):
-    for lv in it["levels"]:
-        for q in lv["qs"]:
-            q["s"] = sorted({remap[i] for i in q["s"] if i in remap}) or [0]
-            q["s"] = [i for i in q["s"] if i < n_kept]
+def sources_allowed(brief, pages):
+    """Every source in the brief must be a page we really opened. Returns the bad urls."""
+    ok = {p["u"] for p in pages}
+    return [s.get("u") for s in brief.get("sources", []) if s.get("u") not in ok]
 
 
 def terms_found(terms, page_text):
@@ -345,14 +398,17 @@ def main():
     req = required_keys(items)
     ids = {i.get("id") for i in items}
     client = anthropic.Anthropic()
+    cyber = next((i for i in items if i.get("cat") == "cyber" and i.get("levels")), None)
+    example = compact_example(cyber) if cyber else FALLBACK_EXAMPLE
 
-    log(f"Date (NZ): {today} | briefs: {len(items)} | research: {MODEL} | check: {CHECK_MODEL} | cats: {sorted(CATS)}")
+    log(f"Date (NZ): {today} | briefs: {len(items)} | model: {MODEL} | check: {CHECK_MODEL} | cats: {sorted(CATS)}")
     signals = grounding()
     log("Signals:\n" + signals)
 
-    result = ask_model(client, today, items, signals) or ask_model(client, today, items, signals)
+    log("STEP 1: research")
+    result = research(client, today, items, signals) or research(client, today, items, signals)
     if result is None:
-        log("Model did not return valid JSON twice. Nothing changed.")
+        log("Research did not return readable JSON twice. Nothing changed.")
         sys.exit(1)
 
     changed_status = 0
@@ -364,33 +420,44 @@ def main():
                 it["checked"] = today
                 changed_status += 1
 
+    cands = [c for c in (result.get("candidates", []) or []) if isinstance(c, dict)][:MAX_NEW]
+    log(f"STEP 2: write and check {len(cands)} candidate(s)")
     accepted = []
-    for cand in (result.get("new_items", []) or [])[:MAX_NEW]:
-        name = cand.get("id", "?") if isinstance(cand, dict) else "?"
-        log(f"+ checking {name}")
-        errs = validate_item(cand, req, ids)
+    for cand in cands:
+        cid = str(cand.get("id", "?"))
+        log(f"+ {cid}")
+        if cand.get("cat") not in CATS or cid in ids:
+            log("   REJECT: wrong category or id already exists")
+            continue
+        pages = fetch_pages(cand.get("urls"))
+        if len(pages) < 2:
+            log("   REJECT: fewer than 2 source pages opened")
+            continue
+        brief = write_brief(client, cand, pages, today, example)
+        if brief is None:
+            log("   REJECT: could not read the written brief")
+            continue
+        brief["id"], brief["cat"], brief["checked"] = cid, cand["cat"], today
+        errs = validate_item(brief, req, ids)
         if errs:
             log(f"   REJECT (format): {errs}")
             continue
-        kept, page_text, remap = verify_sources(cand)
-        if len(kept) < 2:
-            log("   REJECT: fewer than 2 sources opened")
+        bad_urls = sources_allowed(brief, pages)
+        if bad_urls:
+            log(f"   REJECT: brief cites pages we did not open: {bad_urls}")
             continue
-        ok, hits = terms_found(cand["key_terms"], page_text)
+        ok, hits = terms_found(brief["key_terms"], " ".join(p["text"] for p in pages).lower())
         if not ok:
             log(f"   REJECT: key facts not found on source pages (found {hits})")
             continue
-        cand["sources"] = kept
-        remap_question_sources(cand, remap, len(kept))
-        bad = crosscheck_quiz(client, cand)
+        bad = crosscheck_quiz(client, brief)
         if bad:
             log(f"   REJECT: quiz answer key disagrees on {bad}")
             continue
-        cand["checked"] = today
-        cand.pop("key_terms", None)
-        cand["quizReviewed"] = False  # a human should skim new quizzes
-        accepted.append(cand)
-        ids.add(cand["id"])
+        brief.pop("key_terms", None)
+        brief["quizReviewed"] = False  # a human should skim new quizzes
+        accepted.append(brief)
+        ids.add(cid)
         log("   ACCEPT")
 
     items = accepted + items
@@ -453,14 +520,15 @@ def selftest():
     assert not terms_found(["alpha", "beta", "zzz"], "nothing")[0]
     assert extract_json('ok ```json {"a": 1} ```') == {"a": 1}
     assert not safe_url("http://example.com") and not safe_url("https://127.0.0.1/x")
-    # 4) source remapping keeps question links correct when a dead source is dropped
-    t = copy.deepcopy(base)
-    t["sources"] = [{"t": "a", "u": "https://a"}, {"t": "b", "u": "https://b"}, {"t": "c", "u": "https://c"}]
-    for lv in t["levels"]:
-        for q in lv["qs"]:
-            q["s"] = [1, 2]
-    remap_question_sources(t, {1: 0, 2: 1}, 2)  # source 0 died
-    assert all(q["s"] == [0, 1] for lv in t["levels"] for q in lv["qs"])
+    # 4) reply parsing survives narration, fences and a cut-off answer
+    assert extract_json('Let me search {not json} ... {"candidates": []} done', "candidates") == {"candidates": []}
+    assert extract_json('text {"candidates": [{"id": "x", "urls": ["https://a"') is None  # truncated
+    assert extract_json('{"a": 1} then {"a": 2}') == {"a": 2}
+    # 5) a brief may only cite pages we really opened
+    pages = [{"u": "https://a.example/1", "text": "x"}, {"u": "https://b.example/2", "text": "y"}]
+    ok_b = {"sources": [{"t": "A", "u": "https://a.example/1"}]}
+    bad_b = {"sources": [{"t": "A", "u": "https://a.example/1"}, {"t": "Z", "u": "https://invented.example/9"}]}
+    assert sources_allowed(ok_b, pages) == [] and sources_allowed(bad_b, pages) == ["https://invented.example/9"]
     log("selftest passed")
 
 
