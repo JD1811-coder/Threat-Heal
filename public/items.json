@@ -1,0 +1,2042 @@
+[
+ {
+  "id": "nz-breach-wave-2026",
+  "title": "NZ breach wave: suppliers in the firing line",
+  "cat": "cyber",
+  "status": "live",
+  "region": "New Zealand",
+  "period": "22 Nov – 10 Dec 2026",
+  "date": "2026-12-10",
+  "headline": "In about a fortnight, NZ media companies, a government ministry and eight retailers reported cyber incidents. Most of them came through suppliers' systems.",
+  "summary": "A run of incidents hit New Zealand organisations from late November 2026. Eight retailers were caught up through Bazaarvoice, a US product-review platform. MFAT's breach was in a system run by an external company. Bunnings then confirmed that data linked to about 70,000 customers and suppliers across Australia and New Zealand had been accessed. Often the organisation that must notify customers was not the one breached.",
+  "timeline": [
+   {
+    "d": "22 Nov",
+    "t": "MFAT finds unauthorised access to a system run by an external company while testing an upgrade. Contract information, and some delivery partners' bank details, may be compromised."
+   },
+   {
+    "d": "24 Nov",
+    "t": "Allied Media (publisher of the Otago Daily Times) is attacked. It first reports no evidence that customer data was accessed, then confirms that subscriber files, including bank account details and an older backup, were accessed."
+   },
+   {
+    "d": "By 3 Dec",
+    "t": "Eight retailers using Bazaarvoice notify the Privacy Commissioner. Noel Leeming says about 30,000 customers are affected: names, emails, order numbers, amounts paid and partial IP addresses."
+   },
+   {
+    "d": "4 Dec",
+    "t": "The Spinoff reports a breach affecting about 2% of user accounts. NZME investigates access to subscriber systems and RNZ deals with an attempted breach."
+   },
+   {
+    "d": "~8 Dec",
+    "t": "Woolworths shuts online shopping in NZ and Australia after a “further security incident”."
+   },
+   {
+    "d": "9 Dec",
+    "t": "Bunnings becomes aware of access to Trade.Bunnings.co.nz, the PowerPass app and limited supplier systems: names, emails and some phone numbers. No card details, dates of birth or passwords."
+   }
+  ],
+  "facts": [
+   {
+    "l": "Retailers hit via Bazaarvoice",
+    "v": "8"
+   },
+   {
+    "l": "Noel Leeming customers affected",
+    "v": "~30,000"
+   },
+   {
+    "l": "Bunnings customers and suppliers",
+    "v": "~70,000"
+   },
+   {
+    "l": "The Spinoff accounts accessed",
+    "v": "~2%"
+   }
+  ],
+  "why": "Your exposure includes every supplier that holds your customers' data. Even “low-sensitivity” data, such as names and emails, fuels convincing follow-on scams. Response firms are stretched, so help may not arrive quickly.",
+  "actions": [
+   "List which suppliers hold which customer data, and share only the fields each one needs.",
+   "Treat unexpected branded messages about invoices, orders or accounts as suspect until you verify them through a known channel.",
+   "Keep a call-back rule for any payment-detail change, and turn on multi-factor authentication.",
+   "Review how long you keep old data and backups, and delete what you no longer need.",
+   "Have an incident response plan and practise it. Don't assume outside help will be available straight away."
+  ],
+  "sources": [
+   {
+    "t": "Insurance Business NZ – Run of NZ data breaches puts third-party cyber risk in the spotlight (7 Dec 2026)",
+    "u": "https://www.insurancebusinessmag.com/nz/news/cyber/run-of-nz-data-breaches-puts-thirdparty-cyber-risk-in-the-spotlight-600070.aspx"
+   },
+   {
+    "t": "B2B News – Bunnings cyber attack hits 70,000 customers and suppliers (11 Dec 2026)",
+    "u": "https://b2bnews.co.nz/news/bunnings-cyber-attack-hits-70000-customers-and-suppliers/"
+   },
+   {
+    "t": "The Spinoff – The surge in cyber attacks in New Zealand, explained (9 Dec 2026)",
+    "u": "https://thespinoff.co.nz/society/09-12-2026/the-surge-in-cyber-attacks-explained"
+   },
+   {
+    "t": "NCSC NZ – Cyber Threat Report 2026: key judgements",
+    "u": "https://www.ncsc.govt.nz/insights-and-research/cyber-threat-reports/cyber-threat-report-2026/key-judgements-for-2/"
+   }
+  ],
+  "levels": [
+   {
+    "name": "Easy",
+    "qs": [
+     {
+      "q": "Noel Leeming said its own systems were not breached, yet about 30,000 of its customers had data taken. How did that happen?",
+      "o": [
+       "A staff member lost a laptop",
+       "Ransomware hit Noel Leeming's store network",
+       "Attackers accessed Bazaarvoice, a US product-review platform the retailer shared customer data with",
+       "Customers reused weak passwords"
+      ],
+      "a": 2,
+      "e": "The data sat with a supplier. Noel Leeming has since stopped sharing customer data with Bazaarvoice. Seven other NZ retailers using the same platform also notified the Privacy Commissioner.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Bunnings said no card details, dates of birth or passwords were accessed, only names, emails and some phone numbers. What is the most likely next threat to those people?",
+      "o": [
+       "Targeted phishing and scam messages that use their real name and the Bunnings brand",
+       "None, because the data is harmless",
+       "Their credit cards being cloned",
+       "Their passports being forged"
+      ],
+      "a": 0,
+      "e": "The NZ Internet Task Force warned that low-sensitivity data like names and emails can be used in follow-on scams, and Bunnings told customers to watch for phishing. A scam that knows your name and your shop is far more convincing.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "Under New Zealand's Privacy Act 2020, when must an organisation notify the Privacy Commissioner and the affected people about a breach?",
+      "o": [
+       "After every breach, however small",
+       "Only when more than 10,000 people are affected",
+       "Only when passwords are leaked",
+       "When the breach is likely to cause serious harm"
+      ],
+      "a": 3,
+      "e": "The test is the likelihood of serious harm, not a headcount. Failing to notify can bring a fine of up to $10,000.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "A day after the Bunnings news, you get an email “from Bunnings” asking you to confirm your PowerPass login through a link. What should you do?",
+      "o": [
+       "Click quickly before the account is locked",
+       "Ignore the link, then open the app or site yourself or contact Bunnings through a channel you already know",
+       "Reply with your details so they can check",
+       "Forward it to colleagues to see if it looks real"
+      ],
+      "a": 1,
+      "e": "Right after a breach, scammers send exactly this kind of message. Treat unexpected branded messages about accounts, orders or invoices as suspect until you verify them through a known channel.",
+      "s": [
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Medium",
+    "qs": [
+     {
+      "q": "Which statement best captures the pattern across this wave of incidents?",
+      "o": [
+       "One ransomware gang carried out every attack",
+       "Most incidents came through suppliers' systems, so the business notifying customers often wasn't the one breached",
+       "Every attack used the same Microsoft vulnerability",
+       "Only government agencies were targeted"
+      ],
+      "a": 1,
+      "e": "Insurance Business NZ identified the pattern: retailers through Bazaarvoice, and MFAT through an externally run system. Your risk register has to cover the companies that hold your data, not just your own network.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "How did MFAT discover its breach?",
+      "o": [
+       "A ransom note arrived",
+       "A journalist tipped them off",
+       "Their bank flagged a payment",
+       "While testing an upgrade to a system run by an external company"
+      ],
+      "a": 3,
+      "e": "MFAT found the unauthorised access on 22 November during upgrade testing. Contract information, and in some cases delivery partners' bank details, may have been compromised.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Allied Media first said there was no evidence customer information had been accessed. It later confirmed that subscriber files, including bank details, had been. What is the threat-assessment lesson?",
+      "o": [
+       "An early “no evidence” statement is provisional, so plan for the scope to grow as forensics and attacker claims come in",
+       "Early statements are always accurate",
+       "Claims by attackers should always be ignored",
+       "Breaches never involve backups"
+      ],
+      "a": 0,
+      "e": "The picture changed after a cyber group claimed it had copied the data. Assess an incident on what you know and on what is still unverified, and say which is which.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "The NZ Internet Task Force says response teams are “at capacity and under pressure”. What does this mean for your organisation's planning?",
+      "o": [
+       "Wait for the government to respond for you",
+       "Outsource all security decisions",
+       "Don't assume outside specialists will be available straight away, so have your own plan and practise it",
+       "Stop reporting incidents to reduce the load"
+      ],
+      "a": 2,
+      "e": "NCSC advice echoes this: create an incident response plan, practise it, and don't assume outside help will be immediately available while specialist firms are overwhelmed.",
+      "s": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hard",
+    "qs": [
+     {
+      "q": "You run an online store that uses several SaaS tools. Which control would most directly reduce your exposure to a Bazaarvoice-style incident?",
+      "o": [
+       "A stronger password on the store Wi-Fi",
+       "Antivirus on your point-of-sale terminals",
+       "One phishing test a year",
+       "Data minimisation: keep a register of which suppliers hold what customer data, share only the fields each one needs, and review retention"
+      ],
+      "a": 3,
+      "e": "NCSC's supply chain judgement says “You can't defend what you don't know.” What a supplier never receives can't leak from it, and Noel Leeming's fix was to stop sharing data with Bazaarvoice.",
+      "s": [
+       3,
+       0
+      ]
+     },
+     {
+      "q": "Allied Media's breach included an older backup of its subscriber system. Which risk does that most highlight?",
+      "o": [
+       "Backups are pointless",
+       "Data you no longer need still has to be protected, so old data and backups increase a breach's impact unless they are deleted or secured",
+       "Backups should always be kept online",
+       "Only live systems matter in an assessment"
+      ],
+      "a": 1,
+      "e": "Retention is a security control. Every record you keep beyond its purpose is one more thing an attacker can take. B2B News advises suppliers and retailers to audit what they keep and for how long.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "After the Bunnings breach, an accounts clerk at a building firm gets an email “from Bunnings Trade” saying the bank account for paying trade invoices has changed. How should you rate the risk?",
+      "o": [
+       "Low, because no card details were leaked",
+       "Medium, so pay half to the new account",
+       "High, because attackers now hold real trade customers' names and emails, which fit a payment-redirection scam, so verify by calling a known number before changing anything",
+       "Block all Bunnings email permanently"
+      ],
+      "a": 2,
+      "e": "Leaked contact data plus a believable pretext is the raw material for bank-detail fraud. A call-back rule for payment-detail changes is the specific control B2B News recommends.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "Noel Leeming responded by stopping sharing customer data with Bazaarvoice. What kind of control is that?",
+      "o": [
+       "Preventive: it removes the exposure pathway so the same data can't leak that way again",
+       "Detective: it spots attacks in progress",
+       "Deterrent: it scares off attackers",
+       "Compensating: it pays out after a loss"
+      ],
+      "a": 0,
+      "e": "Cutting off the data flow shrinks the attack surface. It does nothing for data already taken, so it should be paired with customer warnings about follow-on scams.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   }
+  ],
+  "checked": "2026-12-11"
+ },
+ {
+  "id": "ncsc-ctr-2026",
+  "title": "NCSC Cyber Threat Report 2026: frontier AI changes the game",
+  "cat": "cyber",
+  "status": "past",
+  "region": "New Zealand",
+  "period": "Covers 1 Jul 2025 – 30 Jun 2026",
+  "date": "2026-11-04",
+  "headline": "NCSC handled 4,673 reports in 2025/26. 369 of them were potentially nationally significant, and four were rated C2 (highly significant).",
+  "summary": "The National Cyber Security Centre's annual report makes five key judgements. Frontier AI is rapidly reshaping the landscape. State-sponsored activity is persistent. Cybercrime and extortion are escalating. Digital supply chains are a major risk. Social engineering is a persistent threat. Criminal or financially motivated incidents rose by 18%.",
+  "timeline": [
+   {
+    "d": "Jul 2025 – Jun 2026",
+    "t": "Reporting period: 4,673 reports, 369 triaged as potentially nationally significant, 4 classed as C2."
+   },
+   {
+    "d": "2026",
+    "t": "NCSC publishes the report with five key judgements, leading with frontier AI."
+   },
+   {
+    "d": "Early 2027",
+    "t": "NCSC warns that malicious actors may by then have access to advanced AI capabilities currently limited to leading frontier models."
+   }
+  ],
+  "facts": [
+   {
+    "l": "Reports received",
+    "v": "4,673"
+   },
+   {
+    "l": "Potentially nationally significant",
+    "v": "369"
+   },
+   {
+    "l": "C2 (highly significant)",
+    "v": "4"
+   },
+   {
+    "l": "Criminal or financially motivated",
+    "v": "+18%"
+   }
+  ],
+  "why": "AI is expected to speed up zero-day discovery, reconnaissance, brute-force attacks, phishing and deepfakes. Defenders have less time between a flaw becoming known and someone exploiting it.",
+  "actions": [
+   "Check whether you can patch systems more often and respond quickly to vulnerabilities and breaches.",
+   "Prepare for disruption at both governance and operational levels, because it may come with little warning.",
+   "Adopt AI tools safely and responsibly.",
+   "Get the basics right: updates, multi-factor authentication, strong unique passwords.",
+   "Make cyber a leadership issue, with senior leaders actively overseeing it."
+  ],
+  "sources": [
+   {
+    "t": "NCSC NZ – Cyber Threat Report 2026: key judgements",
+    "u": "https://www.ncsc.govt.nz/insights-and-research/cyber-threat-reports/cyber-threat-report-2026/key-judgements-for-2/"
+   },
+   {
+    "t": "NCSC NZ – Cyber Threat Report 2026",
+    "u": "https://www.ncsc.govt.nz/insights-and-research/cyber-threat-reports/cyber-threat-report-2026/"
+   },
+   {
+    "t": "The Spinoff – The surge in cyber attacks in New Zealand, explained (9 Dec 2026)",
+    "u": "https://thespinoff.co.nz/society/09-12-2026/the-surge-in-cyber-attacks-explained"
+   }
+  ],
+  "levels": [
+   {
+    "name": "Easy",
+    "qs": [
+     {
+      "q": "How many incidents did NCSC classify as C2 (highly significant) in 2025/26?",
+      "o": [
+       "1",
+       "4",
+       "36",
+       "369"
+      ],
+      "a": 1,
+      "e": "Four were C2. 369 is the number triaged as potentially nationally significant, a much wider group.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Which of these is NOT one of NCSC's five key judgements for 2026?",
+      "o": [
+       "AI is rapidly reshaping the cyber landscape",
+       "Ransomware has been eliminated in New Zealand",
+       "Digital supply chains are a major risk",
+       "Social engineering is a persistent threat"
+      ],
+      "a": 1,
+      "e": "The judgements actually say cybercrime and extortion are escalating in severity, the opposite of “eliminated”.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "What does NCSC describe as an organisation's greatest challenge and opportunity?",
+      "o": [
+       "Buying the newest AI tools",
+       "Buying cyber insurance",
+       "Hiring ethical hackers",
+       "Getting the basics of cyber security right"
+      ],
+      "a": 3,
+      "e": "Patching, multi-factor authentication and good passwords still stop a large share of attacks, even as AI speeds attackers up.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "NCSC's supply chain judgement says: “You can't defend what you don't know.” What does that mean in practice?",
+      "o": [
+       "Know your digital suppliers and dependencies, and keep an inventory of them",
+       "Don't read threat reports",
+       "Hide your systems from staff",
+       "Defend only against attackers you can name"
+      ],
+      "a": 0,
+      "e": "You can only assess the risk of a dependency you know exists. Many 2026 breaches came through third parties.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Medium",
+    "qs": [
+     {
+      "q": "NCSC received 4,673 reports, and 369 were “triaged as potentially nationally significant”. What does that label mean?",
+      "o": [
+       "All 369 were C2 incidents",
+       "All 369 were state-sponsored",
+       "Those incidents received additional analysis and support",
+       "Those reports were set aside"
+      ],
+      "a": 2,
+      "e": "Triage decides where NCSC's specialist effort goes. Only four of the 369 reached C2.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Which effect of frontier AI does NCSC expect?",
+      "o": [
+       "The end of phishing",
+       "Fewer attacks overall",
+       "AI being used only by nation states",
+       "Faster discovery of zero-day vulnerabilities and automated brute-force attacks"
+      ],
+      "a": 3,
+      "e": "NCSC expects AI to speed up zero-day discovery and reconnaissance, automate brute-force attacks, and improve phishing and deepfakes. Criminals are already using it as well as states.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "By roughly how much did criminal or financially motivated incidents rise in 2025/26?",
+      "o": [
+       "5%",
+       "18%",
+       "52%",
+       "118%"
+      ],
+      "a": 1,
+      "e": "18%. The other figures are traps: 118% is a rise in financial losses in one quarter, and 52% is a quarterly fall in losses. Read the unit and the period behind every number.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "Because of frontier AI, NCSC asks leaders to check whether they can do something more often. What is it?",
+      "o": [
+       "Change the company logo",
+       "Rotate staff between teams",
+       "Patch systems and respond to vulnerabilities and breaches",
+       "Renew insurance policies"
+      ],
+      "a": 2,
+      "e": "If attackers find and weaponise flaws faster, the gap between a fix being released and you applying it becomes your exposure window.",
+      "s": [
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hard",
+    "qs": [
+     {
+      "q": "Given NCSC's view that AI speeds up zero-day discovery and reconnaissance, which metric should a security manager prioritise improving first?",
+      "o": [
+       "Time to patch internet-facing systems",
+       "The number of firewall rules",
+       "How often passwords expire",
+       "The number of security posters in the office"
+      ],
+      "a": 0,
+      "e": "NCSC tells organisations to understand their systems, especially internet-facing ones, and patch quickly. Exposed services are what automated reconnaissance finds first.",
+      "s": [
+       2,
+       1
+      ]
+     },
+     {
+      "q": "A board member says: “Cyber is an IT matter, not a board matter.” What is the best response, based on NCSC's advice?",
+      "o": [
+       "Agree, and leave it to IT",
+       "Hand it all to a vendor",
+       "Senior leaders should understand cyber risks and actively oversee cyber security, because it is a governance issue",
+       "Only the CISO needs to know"
+      ],
+      "a": 2,
+      "e": "NCSC frames disruption as something to prepare for at governance level, not just operationally.",
+      "s": [
+       2,
+       1
+      ]
+     },
+     {
+      "q": "NCSC describes its statistics and case studies as “illustrative rather than a complete overview”. How should a threat assessor use them?",
+      "o": [
+       "As indicators of direction and scale, combined with other sources, not as a full count of every incident",
+       "As exact totals of all NZ incidents",
+       "Not at all",
+       "Only for marketing"
+      ],
+      "a": 0,
+      "e": "They show what was reported to NCSC, not everything that happened. Use them for trends and priorities, and look for other sources before drawing firm conclusions.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "NCSC warns that by early 2027, malicious actors may have AI capabilities that only leading frontier models have now. Which planning stance fits best?",
+      "o": [
+       "Wait until 2027 and reassess",
+       "Buy an AI product and consider the risk solved",
+       "Block staff from AI websites and do nothing else",
+       "Prepare now: practise your incident plan, shorten patch cycles and strengthen authentication, assuming little warning"
+      ],
+      "a": 3,
+      "e": "NCSC says incidents and disruptions may come with little warning and the time to prepare is now. A one-off purchase or a single block doesn't change your readiness.",
+      "s": [
+       2,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "checked": "2026-12-11"
+ },
+ {
+  "id": "ncsc-q2-2026",
+  "title": "NCSC Q2 2026: scams lead, losses concentrate in break-ins",
+  "cat": "fraud",
+  "status": "past",
+  "region": "New Zealand",
+  "period": "1 Apr – 30 Jun 2026",
+  "date": "2026-08-20",
+  "headline": "Scams and fraud were the most reported category, with 348 incidents. Unauthorised access was less common but caused about half of the $2.7 million in losses.",
+  "summary": "NCSC's quarterly Cyber Security Insights report counted 1,129 incident reports, down from 1,164 in Q1. The number needing specialist technical support rose from 77 to 92. Reported losses fell 52%, from $5.6 million to $2.7 million. Malware scams increased, and the report warns about QR code phishing, including on Christchurch parking meters.",
+  "timeline": [
+   {
+    "d": "Q1 2026",
+    "t": "1,164 reports, 77 triaged for specialist support, $5.6 million in reported losses."
+   },
+   {
+    "d": "Q2 2026",
+    "t": "1,129 reports, 92 triaged for specialist support, $2.7 million in reported losses."
+   },
+   {
+    "d": "20 Aug 2026",
+    "t": "NCSC publishes the Q2 report, with features on malware and QR code phishing."
+   }
+  ],
+  "facts": [
+   {
+    "l": "Incident reports",
+    "v": "1,129"
+   },
+   {
+    "l": "Scams and fraud incidents",
+    "v": "348"
+   },
+   {
+    "l": "Unauthorised access losses",
+    "v": "~$1.3m"
+   },
+   {
+    "l": "Total reported losses",
+    "v": "$2.7m (−52%)"
+   }
+  ],
+  "why": "The most common threat is not the most expensive one. Counting incidents and measuring losses lead to different priorities.",
+  "actions": [
+   "Run scam and fraud awareness for everyone, because it is the most frequent threat.",
+   "Protect accounts against unauthorised access with multi-factor authentication and fast patching.",
+   "Treat QR codes in public places with caution.",
+   "Warn staff about scams that try to get them to install software."
+  ],
+  "sources": [
+   {
+    "t": "NCSC NZ – New Zealanders urged to take care as cyber security incidents become more complex (20 Aug 2026)",
+    "u": "https://www.ncsc.govt.nz/news/new-zealanders-urged-to-take-care-as-cyber-security-incidents-become-more-complex/"
+   },
+   {
+    "t": "The Spinoff – The surge in cyber attacks in New Zealand, explained (9 Dec 2026)",
+    "u": "https://thespinoff.co.nz/society/09-12-2026/the-surge-in-cyber-attacks-explained"
+   }
+  ],
+  "levels": [
+   {
+    "name": "Easy",
+    "qs": [
+     {
+      "q": "What was the most commonly reported incident category in Q2 2026?",
+      "o": [
+       "Scams and fraud",
+       "Ransomware",
+       "Denial of service",
+       "Insider attacks"
+      ],
+      "a": 0,
+      "e": "Scams and fraud led with 348 incidents and about $860,000 in losses.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Where did the QR code phishing incidents highlighted by NCSC occur?",
+      "o": [
+       "Restaurant menus in Auckland",
+       "Wellington bus stops",
+       "Christchurch parking meters",
+       "Bank ATMs"
+      ],
+      "a": 2,
+      "e": "Fake codes on parking meters prey on people who are in a hurry to pay.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "What were the total direct financial losses reported in Q2 2026?",
+      "o": [
+       "$860,000",
+       "$1.3 million",
+       "$5.6 million",
+       "$2.7 million"
+      ],
+      "a": 3,
+      "e": "$2.7 million. The other options are also real figures: scam losses ($860k), unauthorised access losses ($1.3m) and Q1's total ($5.6m). Read numbers in context.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "According to NCSC, what does a QR code phishing scam try to do?",
+      "o": [
+       "Jam phone signals",
+       "Trick people into sharing personal information or compromising their devices",
+       "Steal parking spaces",
+       "Mine cryptocurrency on parking meters"
+      ],
+      "a": 1,
+      "e": "A scanned code is just a link you can't read before opening it. The danger is in where it sends you.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Medium",
+    "qs": [
+     {
+      "q": "Which category was less common but caused about half of the quarter's losses?",
+      "o": [
+       "Scams and fraud",
+       "Phishing and credential harvesting",
+       "Unauthorised access",
+       "Malware scams"
+      ],
+      "a": 2,
+      "e": "Unauthorised access caused about $1.3 million of the $2.7 million total.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Reported losses fell 52% from Q1 to Q2. What is the best interpretation for a threat assessor?",
+      "o": [
+       "One quarter's losses swing with a few large incidents, so look at several quarters and other signals, such as the rise in incidents needing specialist help from 77 to 92",
+       "The threat is halving",
+       "The NCSC data is wrong",
+       "Scams have been solved"
+      ],
+      "a": 0,
+      "e": "Loss totals are lumpy. A falling dollar figure alongside more complex incidents is not good news by itself.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "How many Q2 incidents were triaged for specialist technical support?",
+      "o": [
+       "77",
+       "348",
+       "92",
+       "1,129"
+      ],
+      "a": 2,
+      "e": "92, up from 77 in Q1, while the total number of reports dipped slightly.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "How do the malware scams described in the report work?",
+      "o": [
+       "They trick victims into installing software that can steal personal and sensitive information",
+       "They steal devices physically",
+       "They cause phone network outages",
+       "They cut internet cables"
+      ],
+      "a": 0,
+      "e": "The malware arrives through deception, not a technical break-in. People install it themselves, which is why awareness matters as much as tools.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hard",
+    "qs": [
+     {
+      "q": "Scams had 348 incidents and about $860,000 in losses. Unauthorised access had fewer incidents but about $1.3 million. With limited budget to cut financial impact, what does this suggest?",
+      "o": [
+       "Focus only on scams because they are more common",
+       "Count incidents and ignore losses",
+       "Neither category matters",
+       "Volume is not impact, so invest in controls against unauthorised access (multi-factor authentication, patching, credential protection) while keeping scam awareness going"
+      ],
+      "a": 3,
+      "e": "A good assessment weighs likelihood and impact together. NCSC's baseline advice of updates, multi-factor authentication and strong unique passwords goes straight at unauthorised access.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "Phishing and credential harvesting was the second most common category, and unauthorised access caused the biggest losses. What is the most plausible link?",
+      "o": [
+       "They are unrelated",
+       "Harvested credentials enable later unauthorised access, so credential theft is often an early stage of high-loss incidents, and multi-factor authentication breaks that chain",
+       "Phishing only ever targets individuals",
+       "Unauthorised access is always done by insiders"
+      ],
+      "a": 1,
+      "e": "Stolen passwords are a common way in. Multi-factor authentication makes a stolen password far less useful.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "Reports dipped from 1,164 to 1,129, but specialist triage rose from 77 to 92. What is the best reading?",
+      "o": [
+       "Overall security is improving",
+       "Slightly fewer, but more serious or complex incidents needing expert help",
+       "NCSC cut its staff",
+       "Reports doubled"
+      ],
+      "a": 1,
+      "e": "This matches the title of NCSC's own release: incidents are becoming more complex.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "You are designing staff training from the Q2 data. Which priority order fits the evidence best?",
+      "o": [
+       "Ransomware first, as it is always top",
+       "Physical security only",
+       "Denial-of-service attacks first",
+       "Scam and fraud recognition first, then protecting logins from phishing, with QR codes and malware-install tricks as rising trends"
+      ],
+      "a": 3,
+      "e": "Train against what actually happens most often, then cover the paths to the biggest losses and the newest tactics.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   }
+  ],
+  "checked": "2026-12-11"
+ },
+ {
+  "id": "nzsis-ste-2026",
+  "title": "NZSIS Security Threat Environment 2026",
+  "cat": "geo",
+  "status": "past",
+  "region": "New Zealand",
+  "period": "Published 13 Aug 2026",
+  "date": "2026-08-13",
+  "headline": "NZSIS says national security challenges have intensified as geopolitical upheaval brings downstream threats. The terrorism threat level remains Possible.",
+  "summary": "The fourth Security Threat Environment report makes six key assessments covering espionage, foreign interference against diaspora communities, insider threats, terrorism and violent extremism. Its emerging areas include generative AI, the space sector, espionage across the Pacific, and political interference ahead of the upcoming General Election.",
+  "timeline": [
+   {
+    "d": "Feb 2026",
+    "t": "Annual review of the national terrorism threat level: it remains Possible, and the wording used to describe levels is updated."
+   },
+   {
+    "d": "13 Aug 2026",
+    "t": "NZSIS publishes its 2026 report with six key assessments."
+   },
+   {
+    "d": "Upcoming",
+    "t": "General Election, with political interference flagged as an emerging area of focus."
+   }
+  ],
+  "facts": [
+   {
+    "l": "Key assessments",
+    "v": "6"
+   },
+   {
+    "l": "Terrorism threat level",
+    "v": "Possible"
+   },
+   {
+    "l": "Edition",
+    "v": "4th"
+   },
+   {
+    "l": "Emerging areas",
+    "v": "6"
+   }
+  ],
+  "why": "Espionage and insider threats are aimed at businesses and researchers, not just government. The most likely terrorist scenario offers little or no warning.",
+  "actions": [
+   "Do due diligence on overseas investors and partners who seek access to intellectual property.",
+   "Run an insider-threat programme that covers deliberate, influenced and unknowing harm.",
+   "Know how to report a national security concern to NZSIS.",
+   "Consider protective measures for crowded places you run or use."
+  ],
+  "sources": [
+   {
+    "t": "NZSIS – NZSIS releases 2026 Security Threat Environment report (13 Aug 2026)",
+    "u": "https://www.nzsis.govt.nz/news/nzsis-releases-2026-security-threat-environment-report"
+   },
+   {
+    "t": "NZSIS – New Zealand's Security Threat Environment 2026 (full report)",
+    "u": "https://www.nzsis.govt.nz/our-work/new-zealands-security-threat-environment/security-threat-environment-2026"
+   }
+  ],
+  "levels": [
+   {
+    "name": "Easy",
+    "qs": [
+     {
+      "q": "What is New Zealand's national terrorism threat level, according to the 2026 report?",
+      "o": [
+       "Very low",
+       "Possible",
+       "High",
+       "Extreme"
+      ],
+      "a": 1,
+      "e": "It remains at Possible. The level was reviewed in February, when the wording used to describe levels was also updated.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Which of these is one of the report's six key assessments?",
+      "o": [
+       "New Zealand faces no espionage",
+       "All threats to New Zealand are now cyber threats",
+       "Foreign states and their proxies are targeting the public and private sectors for intellectual property, innovative technology and other non-public information",
+       "Foreign interference has stopped"
+      ],
+      "a": 2,
+      "e": "Espionage is aimed at companies and researchers as well as government.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "What is the most likely terrorist attack scenario described in the report?",
+      "o": [
+       "A lone actor attacking people in a crowded place with easily accessible weapons, with little or no warning",
+       "A large coordinated cell using explosives",
+       "A cyber attack on the power grid",
+       "An aircraft hijacking"
+      ],
+      "a": 0,
+      "e": "This scenario shapes protective security: few warning signs and everyday weapons.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "According to Director-General Andrew Hampton, who is national security the responsibility of?",
+      "o": [
+       "Only the intelligence agencies",
+       "Only the Police",
+       "Everyone, as it is not something exclusively owned by the security and intelligence agencies",
+       "Only the Defence Force"
+      ],
+      "a": 2,
+      "e": "NZSIS relies on businesses and the public to report concerning behaviour.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Medium",
+    "qs": [
+     {
+      "q": "The report says more insiders are harming their organisations and national security. In which ways?",
+      "o": [
+       "Deliberately, under outside influence, or unknowingly",
+       "Only deliberately",
+       "Only through cyber means",
+       "Only in government agencies"
+      ],
+      "a": 0,
+      "e": "Not every insider is malicious. Some are manipulated, and some cause harm without knowing it. Controls have to cover all three.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "What does the report say foreign states and their proxies are trying to do to diaspora communities?",
+      "o": [
+       "Recruit them for sports teams",
+       "Collect their taxes",
+       "Help them settle in",
+       "Curtail the democratic rights and freedoms they hold as New Zealanders"
+      ],
+      "a": 3,
+      "e": "NZSIS describes this as unfair targeting, a form of foreign interference.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Which emerging area of focus concerns space?",
+      "o": [
+       "The risk of falling satellites",
+       "Foreign state attempts to exploit New Zealand's growing space sector, including efforts to establish ground-based space infrastructure",
+       "Moon mining rights",
+       "Space tourism scams"
+      ],
+      "a": 1,
+      "e": "Ground-based space infrastructure is named because control of it can serve espionage aims.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Which group does the Director-General describe as particularly susceptible to online violent extremist narratives?",
+      "o": [
+       "Retirees",
+       "Young and vulnerable people",
+       "Business leaders",
+       "Tourists"
+      ],
+      "a": 1,
+      "e": "This is linked to the report's concern about violent online communities and readily available extremist content.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hard",
+    "qs": [
+     {
+      "q": "A New Zealand deep-tech start-up gets an unsolicited offer of funding from an overseas entity that wants full access to its technology roadmap. Which assessment applies, and what should the start-up do?",
+      "o": [
+       "Assessment 5 on terrorism, so call emergency services",
+       "None. It's just normal business",
+       "Assessment 6 on violent extremism",
+       "Assessment 2: foreign states and their proxies target the private sector for intellectual property and innovative technology, so check who ultimately owns the investor and limit access to sensitive IP"
+      ],
+      "a": 3,
+      "e": "Not every foreign investment is hostile, but full IP access demanded up front is exactly the pattern the assessment describes. Due diligence comes before data access.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "HR flags an employee downloading large volumes of sensitive files soon after contact with an unknown overseas recruiter. Which framing and response fit the NZSIS report?",
+      "o": [
+       "An insider-threat concern: the harm could be deliberate, influenced or unknowing, so respond through a structured protective-security process without presuming guilt",
+       "A terrorism incident: evacuate the building",
+       "A natural hazard: no action needed",
+       "Ignore it, because recruiters contact everyone"
+      ],
+      "a": 0,
+      "e": "The report's three insider pathways call for a measured response: preserve evidence, follow process and seek advice.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Why does a lone-actor, little-or-no-warning scenario make terrorism threat assessment harder?",
+      "o": [
+       "It means there is no real risk",
+       "It means an attack is imminent",
+       "There are fewer intelligence indicators to detect in advance, so protective measures for crowded places and public reporting matter more",
+       "Only border controls matter"
+      ],
+      "a": 2,
+      "e": "When warning signs are scarce, resilience (crowd safety plans, trained staff, reporting channels) carries more of the load.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Which emerging area is tied to a specific near-term event in New Zealand?",
+      "o": [
+       "Rapid advances in generative AI",
+       "Espionage across the Pacific region",
+       "The growing space sector",
+       "Political interference ahead of the upcoming General Election"
+      ],
+      "a": 3,
+      "e": "The others are ongoing trends. Election interference has a fixed, approaching date, which makes it a time-bound risk to monitor.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   }
+  ],
+  "checked": "2026-12-11"
+ },
+ {
+  "id": "el-nino-2026-27",
+  "title": "El Niño summer 2026/27: dry north-east, wild south-west",
+  "cat": "nature",
+  "status": "upcoming",
+  "region": "New Zealand + global",
+  "period": "Peak Dec 2026 – Jan 2027",
+  "date": "2026-12-03",
+  "headline": "A very strong El Niño is expected to peak in December 2026 or January 2027, bringing dryness to the north and east of the North Island and higher wildfire risk in Canterbury, Otago and Marlborough.",
+  "summary": "Earth Sciences New Zealand declared this El Niño on 2 July 2026. WMO's December outlook says strong El Niño conditions will continue through December 2026 – February 2027, with a forecast Niño 3.4 anomaly of about +3.7°C. A return to neutral is not expected before April–May 2027.",
+  "timeline": [
+   {
+    "d": "2 Jul 2026",
+    "t": "Earth Sciences NZ declares El Niño in its Seasonal Climate Outlook."
+   },
+   {
+    "d": "Spring 2026",
+    "t": "Westerly flow in the lower South Island. Less rain in many North Island areas, and a wet spring for Southland, Otago and Fiordland."
+   },
+   {
+    "d": "Dec 2026",
+    "t": "WMO forecasts strong El Niño conditions continuing through December–February, with high confidence."
+   },
+   {
+    "d": "Dec 2026 – Jan 2027",
+    "t": "Expected peak of the event."
+   },
+   {
+    "d": "Apr–May 2027",
+    "t": "Earliest expected return to neutral conditions."
+   }
+  ],
+  "facts": [
+   {
+    "l": "Forecast Niño 3.4 anomaly (DJF)",
+    "v": "~+3.7°C"
+   },
+   {
+    "l": "“Very strong” threshold",
+    "v": "≥ +2°C"
+   },
+   {
+    "l": "Expected peak",
+    "v": "Dec–Jan"
+   },
+   {
+    "l": "Higher wildfire risk",
+    "v": "Canterbury, Otago, Marlborough"
+   }
+  ],
+  "why": "Dry conditions raise wildfire and drought risk for operations, staff and supply chains. Meanwhile the south and west face heavy rain and strong winds. One national plan won't fit every region.",
+  "actions": [
+   "Check fire bans at checkitsalright.nz, and fire weather before lighting any fire.",
+   "Review wildfire, evacuation and water-supply plans in Canterbury, Otago and Marlborough.",
+   "Plan for wind and heavy rain in Westland, Fiordland, Southland and parts of Otago.",
+   "Track the monthly Seasonal Climate Outlook and the drought tools."
+  ],
+  "sources": [
+   {
+    "t": "Earth Sciences New Zealand (NIWA) – El Niño 2026: what you need to know",
+    "u": "https://niwa.co.nz/news/el-nino-2026-what-you-need-know"
+   },
+   {
+    "t": "WMO – Global Seasonal Climate Update for December 2026 – February 2027",
+    "u": "https://wmo.int/ar/node/39321"
+   }
+  ],
+  "levels": [
+   {
+    "name": "Easy",
+    "qs": [
+     {
+      "q": "When does Earth Sciences New Zealand expect this El Niño to peak?",
+      "o": [
+       "June–July 2026",
+       "April–May 2027",
+       "December 2026 or January 2027",
+       "December 2027"
+      ],
+      "a": 2,
+      "e": "The peak is expected in December 2026 or January 2027, a little earlier than the usual December–February peak.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Which regions face increased wildfire risk this summer?",
+      "o": [
+       "Canterbury, Otago and Marlborough",
+       "Auckland only",
+       "The West Coast",
+       "Southland and Fiordland"
+      ],
+      "a": 0,
+      "e": "Southland and Fiordland are the opposite case: wetter and more unsettled.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "What is the summer rainfall outlook for the northern and eastern North Island?",
+      "o": [
+       "Much wetter than normal",
+       "Heavy snowfall",
+       "Exactly normal",
+       "Significant dryness, with below-normal rainfall"
+      ],
+      "a": 3,
+      "e": "Some rain periods are still expected, but the overall signal is dry.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Where should you check for fire bans before lighting a fire?",
+      "o": [
+       "Social media posts",
+       "checkitsalright.nz",
+       "Ask your neighbours",
+       "Nowhere, because summer fires are always allowed"
+      ],
+      "a": 1,
+      "e": "Fire and Emergency NZ's site lists fire bans, and the fire weather site shows the expected wildfire risk.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Medium",
+    "qs": [
+     {
+      "q": "Under Earth Sciences NZ's classification, what counts as a “very strong” El Niño?",
+      "o": [
+       "0.7°C above normal",
+       "2°C or more above normal",
+       "1–1.49°C above normal",
+       "1.5–1.99°C above normal"
+      ],
+      "a": 1,
+      "e": "Moderate is 1–1.49°C and strong is 1.5–1.99°C. 0.7°C is part of the declaration threshold, not a strength class.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "What Niño 3.4 anomaly does WMO's ensemble forecast for December 2026 – February 2027?",
+      "o": [
+       "About +0.7°C",
+       "About +1.5°C",
+       "About +2.0°C",
+       "About +3.7°C"
+      ],
+      "a": 3,
+      "e": "About +3.7°C is far above the 2°C “very strong” threshold, and forecast systems agree closely.",
+      "s": [
+       1,
+       0
+      ]
+     },
+     {
+      "q": "What pattern do historically strong El Niño events show for New Zealand?",
+      "o": [
+       "Unusually dry summers in the north and east, wetter conditions in the south and west",
+       "Wet north and east, dry south and west",
+       "The same weather everywhere",
+       "A cold summer nationwide"
+      ],
+      "a": 0,
+      "e": "That is the recurring pattern, but the source stresses that no El Niño is “average”.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "When is a return to neutral (neither El Niño nor La Niña) conditions expected?",
+      "o": [
+       "January 2027",
+       "It has already happened",
+       "Not before April–May 2027",
+       "Not until 2028"
+      ],
+      "a": 2,
+      "e": "El Niño's influence continues for several months as it weakens, so autumn plans matter too.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hard",
+    "qs": [
+     {
+      "q": "A Canterbury distribution company is updating its summer risk register. Which pairing fits the outlook best?",
+      "o": [
+       "Snowstorm risk",
+       "A tsunami caused by El Niño",
+       "No change from a normal summer",
+       "Wildfire, and drought or water-supply risk to operations and staff, with evacuation and fire-ban procedures reviewed"
+      ],
+      "a": 3,
+      "e": "Canterbury is named for increased wildfire risk, and El Niño can raise the likelihood of drought.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "A Southland farm manager reads the headline “El Niño means drought” and cancels plans for heavy rain. Why is that a mistake?",
+      "o": [
+       "Southland has no weather risks",
+       "Southland, Fiordland and parts of Otago are forecast to be wetter and more unsettled, with strong winds and heavy rain, so regional effects differ",
+       "Headlines are always right",
+       "El Niño has been cancelled"
+      ],
+      "a": 1,
+      "e": "Threat assessment must be local. The same driver brings opposite risks to different regions.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Why should organisations keep El Niño on their risk register after the December–January peak?",
+      "o": [
+       "It ends the day it peaks",
+       "It only affects the tropics",
+       "Its influence continues for several months as it weakens, and neutral isn't expected before April–May 2027",
+       "Autumn is never affected"
+      ],
+      "a": 2,
+      "e": "Peak is not the end. Dryness and fire risk can persist into autumn.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Which conditions does Earth Sciences NZ require before declaring an El Niño?",
+      "o": [
+       "A 30-day RONI anomaly of at least +0.7°C and a Southern Oscillation Index below −1",
+       "A single record-hot day",
+       "A WMO announcement only",
+       "A Niño 3.4 anomaly of at least +3.7°C"
+      ],
+      "a": 0,
+      "e": "Declaration needs both an ocean signal and an atmospheric signal. +3.7°C is this event's forecast strength, not the threshold.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   }
+  ],
+  "checked": "2026-12-11"
+ },
+ {
+  "id": "bank-details-fraud",
+  "title": "Bank details change fraud: threat assessment module",
+  "headline": "Business email compromise caused about US$3.05 billion in reported losses in 2025, second only to investment fraud, according to the FBI.",
+  "summary": "Criminals redirect payments by getting you to change a supplier's or employee's bank account, often from a hacked or look-alike mailbox. This module covers the red flags, verification tools like Confirmation of Payee, and what to do in the first hour.",
+  "facts": [
+   {
+    "l": "BEC complaints to FBI IC3 (2025)",
+    "v": "24,768"
+   },
+   {
+    "l": "BEC losses (2025)",
+    "v": "US$3.05bn"
+   },
+   {
+    "l": "Rank by losses",
+    "v": "2nd"
+   },
+   {
+    "l": "Questions",
+    "v": "20"
+   }
+  ],
+  "why": "Bank-detail fraud bypasses technical filters. It succeeds at the moment a person updates a record or approves a payment.",
+  "actions": [
+   "Call back on contact details already on file before any bank change.",
+   "Require a second approver for supplier master-file changes.",
+   "Remember that a Confirmation of Payee Match doesn't verify the request itself.",
+   "If money is lost, call your bank first, on its official number."
+  ],
+  "cat": "fraud",
+  "status": "past",
+  "region": "New Zealand + global",
+  "period": "Evergreen module",
+  "date": "2026-12-11",
+  "timeline": [],
+  "sources": [
+   {
+    "t": "Own Your Online (NCSC NZ) – Protect yourself from invoice scams",
+    "u": "https://www.ownyouronline.govt.nz/personal/get-protected/guides/protect-yourself-from-invoice-scams/"
+   },
+   {
+    "t": "Serious Fraud Office – Mandate fraud",
+    "u": "https://www.sfo.govt.nz/counter-fraud/guidance/mandate-fraud"
+   },
+   {
+    "t": "Take Five to Stop Fraud – Invoice and mandate fraud",
+    "u": "https://takefive-stopfraud.org.uk/advice/business-advice/invoice-and-mandate-business/"
+   },
+   {
+    "t": "FBI IC3 PSA I-091124-PSA",
+    "u": "https://www.ic3.gov/PSA/2024/PSA240911"
+   },
+   {
+    "t": "First Credit Union – Confirmation of Payee",
+    "u": "https://firstcreditunion.co.nz/accounts/confirmation-of-payee/"
+   },
+   {
+    "t": "Banking Ombudsman – Confirmation of Payee",
+    "u": "https://bankomb.org.nz/guides-and-cases/quick-guides/payment-systems/confirmation-of-payee"
+   },
+   {
+    "t": "NHS Counter Fraud Authority – Invoice and mandate fraud guidance (PDF)",
+    "u": "https://cfa.nhs.uk/resources/downloads/guidance/NHSCFA-Invoice-and-mandate-fraud-guidance.pdf"
+   },
+   {
+    "t": "Kiwibank – Altered invoice scams",
+    "u": "https://www.kiwibank.co.nz/help/fraud-scams/types-of-scams/altered-invoice/"
+   },
+   {
+    "t": "Scamwatch – Fake business invoice scams",
+    "u": "https://www.scamwatch.gov.au/node/1163"
+   },
+   {
+    "t": "MITRE ATT&CK T1114.003 – Email Forwarding Rule",
+    "u": "https://attack.mitre.org/techniques/T1114/003/"
+   },
+   {
+    "t": "NCSC UK – Business payment fraud",
+    "u": "https://www.ncsc.gov.uk/section/respond-recover/ml-business-payment-fraud"
+   },
+   {
+    "t": "FBI IC3 – 2025 Internet Crime Report (PDF)",
+    "u": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf"
+   }
+  ],
+  "levels": [
+   {
+    "name": "Easy",
+    "qs": [
+     {
+      "q": "It’s Tuesday. An email arrives from the usual address of Harbourside Plumbing, a supplier you have paid monthly for two years: “We’ve switched banks. Please update our account before Friday’s payment run.” What should you do first?",
+      "o": [
+       "Update the details, because it came from their normal email address",
+       "Reply to the email and ask them to confirm the change",
+       "Call the supplier on the number already in your supplier records or on their official website",
+       "Ask them to email a bank letter on their letterhead as proof"
+      ],
+      "a": 2,
+      "e": "A familiar sender address proves nothing, because the supplier’s mailbox may be the thing that was hacked. Replying, or asking for a “bank letter”, sends you back through the channel the scammer may control. Verify through contact details you find yourself, never through the email that asked for the change.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Which statement best describes mandate fraud?",
+      "o": [
+       "A criminal steals a company’s internet banking password and logs in",
+       "A supplier deliberately overcharges on an invoice",
+       "An employee approves their own expense claim",
+       "An organisation is tricked into changing where a regular payment goes, by someone posing as the payee"
+      ],
+      "a": 3,
+      "e": "In mandate fraud nobody breaks into the bank account. The victim makes the payment themselves, believing the new account belongs to a supplier or person they normally pay. Option B is supplier fraud and C is an internal control failure, both different risks.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "A posted letter asks you to change a supplier’s bank account. It includes a “direct line for queries”. Which contact detail should you use to check it?",
+      "o": [
+       "The direct line printed on the letter",
+       "The email address in the letter’s footer",
+       "The contact details you already hold on file for that supplier",
+       "Any number, as long as the person answers with the company’s name"
+      ],
+      "a": 2,
+      "e": "Any contact detail inside the request may lead straight to the fraudster, so calling it only “confirms” the scam. The SFO advises confirming a change with details already on record, never the ones in the request.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "An email that looks like it’s from your CEO asks payroll to change a staff member’s salary account “today, before the pay run”, and says not to bother the employee about it. What should payroll do?",
+      "o": [
+       "Make the change, because the request comes from the CEO",
+       "Reply to the email and ask the CEO to confirm",
+       "Check with the CEO and the employee, using contact details already on record, before changing anything",
+       "Make the change, then tell the employee afterwards"
+      ],
+      "a": 2,
+      "e": "The SFO describes this exact pattern: a fake email from a senior leader asking for an employee’s pay account to be changed, often with urgency. A senior name, time pressure and “don’t tell them” together are red flags, not reasons to skip the check. Replying (B) only reaches whoever controls that email.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "According to the Take Five to Stop Fraud campaign, why should a company’s change of payment details always be questioned?",
+      "o": [
+       "Banks charge high fees for changing accounts",
+       "Companies rarely change their bank details",
+       "Changing bank details partway through a contract is illegal",
+       "New bank accounts take 30 days to activate"
+      ],
+      "a": 1,
+      "e": "Genuine bank changes are rare. So a change request is unusual by its nature, and unusual is exactly what deserves a second look.",
+      "s": [
+       2
+      ]
+     },
+     {
+      "q": "You realise that a $18,500 payment you made an hour ago went to a scammer’s account. What should you do first?",
+      "o": [
+       "Contact your bank immediately",
+       "Email the real supplier to let them know",
+       "Write up an internal incident report",
+       "Wait 24 hours to see if the payment bounces back"
+      ],
+      "a": 0,
+      "e": "Speed is everything. Your bank may be able to recall or freeze the funds before the fraudster moves them on, and every hour lowers the chance of getting them back. The FBI’s IC3 also tells victims to ask their bank to recall the funds straight away.",
+      "s": [
+       0,
+       3
+      ]
+     },
+     {
+      "q": "In New Zealand, where does Own Your Online say to report an invoice or bank-detail scam, so the impersonated company can also be alerted?",
+      "o": [
+       "Inland Revenue",
+       "The National Cyber Security Centre (NCSC)",
+       "The Disputes Tribunal",
+       "The Commerce Commission"
+      ],
+      "a": 1,
+      "e": "The NCSC takes the report and can warn the business that was impersonated. The Disputes Tribunal is a trap option: the page mentions it only for a money dispute with the business you meant to pay.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Medium",
+    "qs": [
+     {
+      "q": "You set up a new payee using the name “Harbourside Plumbing Ltd” and the account number from a change request. Confirmation of Payee returns Match. What does that result actually tell you?",
+      "o": [
+       "The account belongs to the real supplier you deal with",
+       "The bank has checked the payee and approved it as safe",
+       "The payment will be refunded if it later turns out to be fraud",
+       "Only that the name you typed matches the name the bank holds for that account number"
+      ],
+      "a": 3,
+      "e": "Confirmation of Payee compares a name with an account number. A Match does not show that the payee is genuine, or that the change request really came from your supplier.",
+      "s": [
+       4,
+       5
+      ]
+     },
+     {
+      "q": "Which of these payments would not get a Confirmation of Payee check in New Zealand?",
+      "o": [
+       "A one-off payment to a new NZ bank account",
+       "Saving a new payee in internet banking",
+       "Editing an existing payee’s account number",
+       "An international payment to an overseas account"
+      ],
+      "a": 3,
+      "e": "Confirmation of Payee covers domestic payments to new or changed payees. International payments are excluded, and so are payments to existing saved payees. A scammer who asks for money to go to an “overseas branch” sidesteps the check completely.",
+      "s": [
+       5
+      ]
+     },
+     {
+      "q": "Using the SFO’s red flags, which situation most strongly suggests mandate fraud?",
+      "o": [
+       "A request from an address one character different from the supplier’s, with pressure to make the change today",
+       "A supplier sending its usual monthly invoice on its usual date",
+       "A supplier asking you to confirm that a delivery arrived",
+       "A supplier’s newsletter announcing a new office address"
+      ],
+      "a": 0,
+      "e": "Two SFO red flags appear together here: a slightly altered email address that passes a quick glance, and pressure to act fast. Urgency is there to stop you from checking.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "At a small firm, Mere both enters supplier bank-detail changes and releases the weekly payment batch. No one else reviews either step. What is the main control weakness?",
+      "o": [
+       "No segregation of duties, so one deceived or dishonest person can change the details and pay alone",
+       "The payment file is not encrypted",
+       "Mere’s email has no spam filter",
+       "The firm pays weekly instead of monthly"
+      ],
+      "a": 0,
+      "e": "Separating who changes supplier details from who authorises payments means two people must be fooled, not one. The SFO also recommends two-person approval for payments above a set threshold.",
+      "s": [
+       6,
+       1
+      ]
+     },
+     {
+      "q": "An attacker breaks into a supplier’s email account but sends nothing for about two weeks. Why might they wait?",
+      "o": [
+       "To wait for the supplier’s password to expire",
+       "Because banks block new accounts for 14 days",
+       "To learn when large payments are due, so the change request lands at a believable moment",
+       "So that spam filters learn to trust the account"
+      ],
+      "a": 2,
+      "e": "Patience is what makes this attack convincing. By reading real conversations, the attacker learns the amounts, the names and the payment timing, then sends one well-placed message.",
+      "s": [
+       7
+      ]
+     },
+     {
+      "q": "Which supplier-file change does the NHS Counter Fraud Authority list as a red flag?",
+      "o": [
+       "A supplier updates its phone number after a staff change",
+       "Bank details are changed on a supplier account that has been dormant for a long time",
+       "A supplier adds a new product line",
+       "A supplier moves its invoice due date by a week"
+      ],
+      "a": 1,
+      "e": "A dormant supplier record is an easy target. No regular payments are flowing, so nobody notices when the details change. The guidance also recommends reviewing unused suppliers regularly.",
+      "s": [
+       6
+      ]
+     },
+     {
+      "q": "How does sending remittance advice (a “we’ve paid you” notice) to suppliers help against bank-detail fraud?",
+      "o": [
+       "It speeds up the bank transfer",
+       "GST rules require it",
+       "It stops phishing emails reaching staff",
+       "The real supplier hears about a payment it never received, so a diversion is spotted sooner"
+      ],
+      "a": 3,
+      "e": "This control does not prevent the fraud, but it detects it. The sooner the real supplier says “we never got that”, the better the chance your bank can still recall the money.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "Take Five suggests a small test payment when paying someone for the first time. Which use of a test payment actually reduces risk?",
+      "o": [
+       "Send a small amount, then confirm with the company, using contact details you trust, that it arrived",
+       "Send a small amount. If it doesn’t bounce, the account is genuine",
+       "Send the full amount in two halves",
+       "Ask the payee to send $1 back to you"
+      ],
+      "a": 0,
+      "e": "A scammer’s account accepts money just as happily as a real one, so “it didn’t bounce” proves nothing (B). The value lies in the real company confirming that it received the money.",
+      "s": [
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hard",
+    "qs": [
+     {
+      "q": "A bank change request arrived by email. You enter the new details and Confirmation of Payee returns Match. A colleague says: “CoP matched, so we don’t need to call them.” Which threat assessment is correct?",
+      "o": [
+       "Agreed. A Match removes the risk",
+       "The risk is only partly reduced. A Match confirms that the name and number align, not that the supplier asked for the change, so a call-back on details held on file is still required",
+       "The risk is higher, because a Match means the account was opened recently",
+       "The risk can’t be assessed until the payment clears"
+      ],
+      "a": 1,
+      "e": "Confirmation of Payee answers “is this name on this account?” It does not answer “did my supplier really send this request?”, and that second question is the one a mandate fraud attacks. Treat a Match as one control layer, not the verdict.",
+      "s": [
+       4,
+       5
+      ]
+     },
+     {
+      "q": "Incident review: an accounts officer got a bank change request by email. She called the mobile number in the email signature, and a man “from Harbourside” confirmed the change. The firm lost $42,000. What was the root control failure?",
+      "o": [
+       "The verification used a channel the requester supplied, so it confirmed nothing",
+       "The officer did no verification at all",
+       "The bank should have blocked the payment",
+       "The email had no invoice attached"
+      ],
+      "a": 0,
+      "e": "She did try to verify, which makes this incident a good teaching case. The callback went to a number the fraudster controlled. A control that the attacker can supply the inputs for is not a control.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "You question a bank change by replying in your existing email thread with a supplier. Ten minutes later you get a friendly, detailed reply confirming the change, signed by the account manager you know. Why does this add little assurance?",
+      "o": [
+       "Replies under 15 minutes are always automated",
+       "Email threads can’t be trusted once they are more than 30 days old",
+       "If the supplier’s mailbox is compromised, the attacker can read and answer your reply, and an inbox rule can hide it from the real owner",
+       "Account managers never handle bank changes"
+      ],
+      "a": 2,
+      "e": "Scamwatch notes that scammers answer questions with a plausible explanation. MITRE ATT&CK documents attackers using email forwarding rules to watch a victim’s mailbox. A reply in the same thread only proves that someone has access to that mailbox.",
+      "s": [
+       8,
+       9
+      ]
+     },
+     {
+      "q": "You have budget for one improvement this quarter. Your main threat is bank-change requests sent from suppliers’ genuinely compromised mailboxes. Which option cuts the most risk?",
+      "o": [
+       "A stronger spam filter on your own mail system",
+       "Relying on Confirmation of Payee for every payment",
+       "A once-a-year awareness video for finance staff",
+       "A mandatory rule that every bank-detail change needs a call-back to on-file contact details, plus a second approver, before it takes effect"
+      ],
+      "a": 3,
+      "e": "A spam filter has little reason to flag mail that really comes from a supplier’s own domain. Confirmation of Payee skips international payments and existing payees, and it doesn’t verify the request. A yearly video helps, but it is the weakest option here. An independent call-back plus a second approver attacks the fraud at the moment it has to succeed.",
+      "s": [
+       1,
+       5
+      ]
+     },
+     {
+      "q": "At 2:15 pm you discover that $48,000 went to a fraudulent account at 1:00 pm today. Which order of first actions is best?",
+      "o": [
+       "Investigate your mailbox, then tell the supplier, then call the bank tomorrow",
+       "Call your bank (official number) to request a recall, then report it (NCSC NZ / Police), keep the emails as evidence, tell the real supplier on known contacts, and check your mailboxes for compromise",
+       "Delete the scam emails, reset passwords, then call the bank",
+       "Report to the NCSC and wait for its advice before contacting the bank"
+      ],
+      "a": 1,
+      "e": "The money is the most time-sensitive thing, so the bank comes first, called on its official number rather than any number in the scam. Deleting the emails (C) destroys evidence you will need. Waiting for anyone’s advice before calling the bank (D) wastes the hours that matter most.",
+      "s": [
+       3,
+       10,
+       0
+      ]
+     }
+    ]
+   }
+  ],
+  "checked": "2026-12-11"
+ },
+ {
+  "id": "fake-invoice-fraud",
+  "title": "Fake invoice fraud: threat assessment module",
+  "headline": "Fake invoices copy logos and business numbers and can arrive inside genuine email threads. Independent verification is what catches them.",
+  "summary": "Covers false billing, altered invoices, insider fictitious suppliers and compromised mailboxes, with the accounts-payable controls that stop them.",
+  "facts": [
+   {
+    "l": "Core control",
+    "v": "3-way match"
+   },
+   {
+    "l": "NZ reporting",
+    "v": "NCSC"
+   },
+   {
+    "l": "Questions",
+    "v": "20"
+   }
+  ],
+  "why": "The most dangerous invoice is the one that looks right: expected, from the real domain, with a new bank account.",
+  "actions": [
+   "Match every invoice to a purchase order and a goods-received record.",
+   "Keep an approved supplier list.",
+   "Flag duplicate invoices automatically.",
+   "Audit email forwarding rules after any compromise."
+  ],
+  "cat": "fraud",
+  "status": "past",
+  "region": "New Zealand + global",
+  "period": "Evergreen module",
+  "date": "2026-12-11",
+  "timeline": [],
+  "sources": [
+   {
+    "t": "Own Your Online (NCSC NZ) – Protect yourself from invoice scams",
+    "u": "https://www.ownyouronline.govt.nz/personal/get-protected/guides/protect-yourself-from-invoice-scams/"
+   },
+   {
+    "t": "Kiwibank – Altered invoice scams",
+    "u": "https://www.kiwibank.co.nz/help/fraud-scams/types-of-scams/altered-invoice/"
+   },
+   {
+    "t": "Scamwatch – Fake business invoice scams",
+    "u": "https://www.scamwatch.gov.au/node/1163"
+   },
+   {
+    "t": "NHS Counter Fraud Authority – Invoice and mandate fraud guidance (PDF)",
+    "u": "https://cfa.nhs.uk/resources/downloads/guidance/NHSCFA-Invoice-and-mandate-fraud-guidance.pdf"
+   },
+   {
+    "t": "First Credit Union – Confirmation of Payee",
+    "u": "https://firstcreditunion.co.nz/accounts/confirmation-of-payee/"
+   },
+   {
+    "t": "NCSC UK – Business payment fraud",
+    "u": "https://www.ncsc.gov.uk/section/respond-recover/ml-business-payment-fraud"
+   },
+   {
+    "t": "Serious Fraud Office – Mandate fraud",
+    "u": "https://www.sfo.govt.nz/counter-fraud/guidance/mandate-fraud"
+   },
+   {
+    "t": "MITRE ATT&CK T1114.003 – Email Forwarding Rule",
+    "u": "https://attack.mitre.org/techniques/T1114/003/"
+   },
+   {
+    "t": "FBI IC3 PSA I-091124-PSA",
+    "u": "https://www.ic3.gov/PSA/2024/PSA240911"
+   }
+  ],
+  "levels": [
+   {
+    "name": "Easy",
+    "qs": [
+     {
+      "q": "An invoice for $890 arrives from “Business Directory Listings” for an “annual listing renewal”. Nobody in the business remembers ordering it. What type of scam is this most likely to be?",
+      "o": [
+       "A false billing scam",
+       "Ransomware",
+       "Payroll diversion",
+       "A tech support scam"
+      ],
+      "a": 0,
+      "e": "Own Your Online lists an invoice for goods or services you didn’t request or receive as a warning sign. False billing scams rely on a busy accounts team paying without asking questions.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Past invoices from Kauri IT came from accounts@kauriit.co.nz. Today’s invoice comes from kauri.it.services@gmail.com. How should you treat it?",
+      "o": [
+       "As normal, because staff sometimes work from personal email",
+       "As a warning sign: a free email service is being used instead of the company’s own domain",
+       "As only a concern if the amount is over $10,000",
+       "As proof of a scam, so delete it without telling anyone"
+      ],
+      "a": 1,
+      "e": "A free webmail address in place of the company domain is a listed warning sign. It is a reason to verify, not proof of a scam, which is why D is wrong. Deleting it also means nobody can check it or report it.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "What is the most basic check to make before paying any invoice?",
+      "o": [
+       "That the invoice has a logo",
+       "That the due date hasn’t passed",
+       "That the invoice is a PDF",
+       "That the goods or services were actually requested and received"
+      ],
+      "a": 3,
+      "e": "A fake invoice can copy a logo perfectly. It cannot make goods appear that nobody ordered.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "Your internet provider always bills on the 1st of the month. An invoice “from them” arrives on the 19th with a new bank account. Why is this suspicious?",
+      "o": [
+       "Utility providers bill on set dates and rarely change bank account numbers",
+       "Invoices are never sent after the 15th",
+       "Internet providers only accept credit cards",
+       "It isn’t suspicious, because providers often switch banks"
+      ],
+      "a": 0,
+      "e": "Own Your Online points out that power, internet and phone companies invoice on fixed dates and seldom change accounts. Knowing a provider’s normal rhythm makes the odd one out easy to spot.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Why does Scamwatch say fake business invoices can be hard to spot?",
+      "o": [
+       "They always contain spelling mistakes that people skim past",
+       "They copy real logos and business numbers, and can appear inside genuine email threads",
+       "They always come from overseas email addresses",
+       "They are always for very large amounts"
+      ],
+      "a": 1,
+      "e": "A good fake invoice looks exactly like the real one. Scamwatch says the reliable check is to compare the bank details with a genuine invoice and confirm directly with the business.",
+      "s": [
+       2
+      ]
+     },
+     {
+      "q": "You want to phone a supplier to check a suspicious invoice. Where should you get the phone number?",
+      "o": [
+       "From the invoice itself",
+       "From the email signature on the invoice email",
+       "From an independent source such as your supplier records or the supplier’s official website",
+       "By replying to the email and asking for the best number"
+      ],
+      "a": 2,
+      "e": "If the invoice is fake, every contact detail on it may lead to the scammer. Kiwibank says to call the number on the supplier’s official website, not the one on the invoice.",
+      "s": [
+       1,
+       0
+      ]
+     },
+     {
+      "q": "An email says it’s from Inland Revenue. It shows an amount you owe and a bank account to pay it into. What should you do?",
+      "o": [
+       "Pay it quickly to avoid penalties",
+       "Click the link in the email to log in and check",
+       "Go to myIR yourself, by typing the address rather than using the email link, and check your account",
+       "Reply to the email and ask for an itemised bill"
+      ],
+      "a": 2,
+      "e": "Own Your Online lists a government agency emailing you an amount to pay as a warning sign. Inland Revenue uses myIR logins instead of emailed bills. The link in the email (B) could lead to a fake login page that steals your myIR password.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Medium",
+    "qs": [
+     {
+      "q": "In accounts payable, which three documents does a “three-way match” compare before an invoice is paid?",
+      "o": [
+       "The invoice, the bank statement and the tax return",
+       "The purchase order, the goods-received record (or delivery docket) and the invoice",
+       "The quote, the contract and the supplier’s website",
+       "The invoice, the email it came in and the remittance advice"
+      ],
+      "a": 1,
+      "e": "If there is no purchase order behind an invoice, or no record that anything arrived, the invoice should not be paid. This single control defeats most false billing scams.",
+      "s": [
+       3
+      ]
+     },
+     {
+      "q": "Which pair of signs points most towards an insider fake-invoice scheme, such as a fictitious supplier set up by an employee?",
+      "o": [
+       "The supplier uses a PO box or residential address, and one staff member insists on using that supplier",
+       "The supplier sends invoices as PDFs, and payment terms are 20 days",
+       "The supplier is listed on the Companies Office, and invoices include GST",
+       "The supplier is overseas and invoices in USD"
+      ],
+      "a": 0,
+      "e": "Not every fake invoice comes from outside. The NHS Counter Fraud Authority lists both of these red flags. Together they suggest someone inside may be steering payments to a business they control.",
+      "s": [
+       3
+      ]
+     },
+     {
+      "q": "You find that a supplier was paid twice: once for invoice INV-1043 and again for INV-1043A, with the same amount and the same job. Which control is designed to catch this?",
+      "o": [
+       "A payment system that flags possible duplicate invoices, backed by regular accounts payable audits",
+       "Multi-factor authentication on email",
+       "Confirmation of Payee",
+       "A spam filter"
+      ],
+      "a": 0,
+      "e": "Duplicate and slightly altered invoice numbers are a classic way to get paid twice, by error or on purpose. None of the other controls look at invoice content at all.",
+      "s": [
+       3
+      ]
+     },
+     {
+      "q": "You’re paying a new supplier’s first invoice through internet banking. Confirmation of Payee returns No match for the name and account number on the invoice. What is the right next step?",
+      "o": [
+       "Pay anyway, because Confirmation of Payee results are often wrong",
+       "Edit the name you entered until you get a Match, then pay",
+       "Stop and confirm the account details with the supplier, using contact details you found independently",
+       "Pay half now and the rest once the supplier confirms receipt"
+      ],
+      "a": 2,
+      "e": "A No match can be innocent, such as a typo or a trading name, or it can mean the account belongs to someone else. Kiwibank warns that money sent to the wrong payee may not be recoverable. Option B is the trap: tweaking the name until it matches tells you nothing about who owns the account.",
+      "s": [
+       1,
+       4
+      ]
+     },
+     {
+      "q": "Your monthly cleaning invoice is usually about $1,200. This month’s looks identical but asks for $3,850. What is the right response?",
+      "o": [
+       "Pay it, because the supplier has never been a problem",
+       "Hold it and check with the supplier on known contact details, because a recurring invoice should roughly match what you normally pay",
+       "Pay $1,200 and ignore the rest",
+       "Pay it and ask questions afterwards"
+      ],
+      "a": 1,
+      "e": "Kiwibank recommends checking that recurring invoices roughly match the usual amount. There may be a genuine reason, such as extra work, but you confirm that before paying, not after.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "Apart from redirecting a payment, what other threat does the UK NCSC say a genuine-looking invoice email can carry?",
+      "o": [
+       "Malware hidden in the invoice",
+       "A legal summons",
+       "A tax penalty",
+       "A software licence agreement"
+      ],
+      "a": 0,
+      "e": "An attachment called “Invoice_0423” is ideal bait, because finance staff are paid to open invoices. So fake invoices threaten both money and systems.",
+      "s": [
+       5
+      ]
+     },
+     {
+      "q": "An invoice arrives from a company your business has never used. Which control is designed to stop it being paid automatically?",
+      "o": [
+       "Paying all invoices on the same day each month",
+       "Saving invoices in a shared folder",
+       "Asking suppliers to send invoices as PDFs",
+       "An approved supplier list, where new suppliers must be approved before use and every invoice is checked against the list"
+      ],
+      "a": 3,
+      "e": "An approved supplier list makes “who is this?” an automatic question. Kiwibank also recommends limiting how many people can approve purchases or pay invoices.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "In an SFO case example, a New Zealand company lost more than $300,000 to fake invoices impersonating its Chinese supplier. What made the fraud so effective?",
+      "o": [
+       "The invoices were for unusually small amounts",
+       "The fraudsters copied the supplier’s email style, used a near-identical address and signature, and sent invoices when they were expected",
+       "The fraudsters phoned the CEO directly",
+       "The company had no bank account in China"
+      ],
+      "a": 1,
+      "e": "Nothing looked out of place: the right look, the right voice, the right timing. When everything seems normal, only an independent process, like a call-back on known details, can catch the fraud.",
+      "s": [
+       6
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hard",
+    "qs": [
+     {
+      "q": "Four invoices are waiting for approval. Which one carries the highest fraud risk?",
+      "o": [
+       "An unsolicited $300 directory-listing invoice from an unknown sender",
+       "A first invoice from a new supplier, with a matching purchase order and delivery docket",
+       "A “reminder” copy of last month’s power bill, with the same account details as before",
+       "An expected $64,000 invoice from a long-standing supplier, correct amount, sent from the supplier’s real domain, but with a new bank account"
+      ],
+      "a": 3,
+      "e": "Risk is likelihood times impact. Option A is likely a scam but low in value and easy to catch. Option D passes almost every visual check, is large, and arriving from the real domain hints that the supplier’s mailbox is compromised. The danger lies in the invoice that looks right, not the one that looks wrong.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "Your own mailbox was hacked and customers received fake invoices. IT reset the password, yet customers who question the bank change still get convincing replies within minutes. What is the most likely explanation, and the fix?",
+      "o": [
+       "Customers’ spam filters are misbehaving, so ask them to whitelist you",
+       "A DNS cache delay, so wait 48 hours",
+       "The attacker’s forwarding or inbox rules, possibly hidden, are still copying your mail to them, so audit and remove inbox and transport rules and consider blocking external auto-forwarding",
+       "Malware on the office printer"
+      ],
+      "a": 2,
+      "e": "MITRE ATT&CK notes that forwarding rules can keep an attacker reading a victim’s mail even after the password is reset. Rules can also be hidden from Outlook and most admin tools. The attacker keeps seeing customer queries and answers them from another address. A password reset alone does not close the incident.",
+      "s": [
+       7
+      ]
+     },
+     {
+      "q": "In an SFO case example, fraudsters joined a real email exchange between a public-sector organisation and a customer who was finalising grant funding, and asked for the payment account to be changed. The attempt failed. What stopped it, and what is the threat-assessment lesson?",
+      "o": [
+       "The spam filter flagged the email, so filtering is the key control",
+       "The bank refused the transfer, so banks are the safety net",
+       "The organisation contacted the customer using details already on file, and the customer denied sending the request, so verification outside the email thread is the deciding control",
+       "The customer noticed a spelling mistake, so training staff to spot typos is enough"
+      ],
+      "a": 2,
+      "e": "The fake request sat inside a genuine conversation, so it looked legitimate on every visual check. What saved the money was a control that did not depend on email at all. When the attacker is inside the thread, only an out-of-band check works.",
+      "s": [
+       6
+      ]
+     },
+     {
+      "q": "In its September 2024 public service announcement, which trend did the FBI’s IC3 say contributed to rising business email compromise losses?",
+      "o": [
+       "More victims paying by cheque",
+       "Fraudsters asking for cash to be collected in person",
+       "A shift from wire transfers to gift cards",
+       "Funds increasingly sent to custodial accounts held for payment processors, peer-to-peer platforms and cryptocurrency exchanges"
+      ],
+      "a": 3,
+      "e": "This matters for threat assessment because money in these accounts can move on and be converted fast, which narrows the recovery window even further. Global exposed losses rose 9% between December 2022 and December 2023.",
+      "s": [
+       8
+      ]
+     },
+     {
+      "q": "A customer paid a $12,000 fake invoice that impersonated your business. According to Own Your Online, which statement is accurate?",
+      "o": [
+       "The customer’s debt to you is cancelled automatically",
+       "Your business must refund the customer",
+       "The customer should contact their bank immediately. The money may be hard to recover, they may still owe you, and reporting to the NCSC helps alert the impersonated business",
+       "Nothing can be done once the money has left the account"
+      ],
+      "a": 2,
+      "e": "Invoice fraud hurts both sides: the payer loses the money, and the impersonated business can lose what it is owed and its reputation. Own Your Online points to legal advice, or the Disputes Tribunal for claims up to $30,000, if the two parties disagree.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   }
+  ],
+  "checked": "2026-12-11"
+ }
+]

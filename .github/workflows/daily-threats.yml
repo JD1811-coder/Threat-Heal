@@ -1,0 +1,50 @@
+name: Daily cyber threat update
+
+on:
+  schedule:
+    # Sun-Thu 18:00 UTC = Mon-Fri 6am (NZST) or 7am (NZDT) in New Zealand
+    - cron: "0 18 * * 0-4"
+  workflow_dispatch: {}   # run it by hand from the Actions tab
+
+permissions:
+  contents: write         # lets the job commit public/items.json
+
+concurrency:
+  group: threat-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r scripts/requirements.txt
+
+      - name: Check the script and your existing data (no key, no cost)
+        run: python scripts/update_threats.py --selftest
+
+      - name: Research, check and update public/items.json
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # TD_MAX_NEW: "3"                       # max new briefs per day (cost cap)
+          # TD_MAX_SEARCHES: "8"                  # max web searches per run (cost cap)
+          # TD_CHECK_MODEL: "claude-haiku-5-5"    # cheaper model for the quiz answer check
+          # TD_CATS: "cyber"                      # add ",fraud" later for scam briefs
+        run: python scripts/update_threats.py
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- public/items.json; then
+            echo "No change today."; exit 0
+          fi
+          git config user.name "threat-desk-bot"
+          git config user.email "threat-desk-bot@users.noreply.github.com"
+          git add public/items.json
+          git commit -m "Daily threat update $(TZ=Pacific/Auckland date +%F)"
+          git push

@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Admin Console — Cyber Awareness Portal</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #e2e8f0;
+      --surface-hover: #f8fafc;
+      --sb-bg: #0f172a;
+      --sb-hover: #1e293b;
+      --sb-tx: #cbd5e1;
+      --sb-mu: #94a3b8;
+      --tx: #0f172a;
+      --tx-2: #334155;
+      --mu: #475569;
+      --bd: #e2e8f0;
+      --bd-strong: #cbd5e1;
+      --bd-hover: #94a3b8;
+      --ac: #4f46e5;
+      --ac-hover: #4338ca;
+      --ac-tx: #ffffff;
+      --ac-soft: #eef2ff;
+      --ac-soft-hover: #e0e7ff;
+      --ac-soft-tx: #3730a3;
+      --link-hover: #312e81;
+      --ok: #15803d;
+      --ok-bar: #16a34a;
+      --ok-soft: #dcfce7;
+      --warn: #b45309;
+      --warn-bar: #d97706;
+      --warn-soft: #fef3c7;
+      --bad: #dc2626;
+      --bad-hover: #b91c1c;
+      --bad-soft: #fee2e2;
+      --bad-soft-tx: #b91c1c;
+      --sh: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --sh-md: 0 10px 25px -5px rgba(15, 23, 42, 0.12);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --sidebar-w: 260px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #090d16;
+        --surface: #111827;
+        --surface-2: #1f2937;
+        --surface-hover: #1e293b;
+        --sb-bg: #060911;
+        --sb-hover: #1e293b;
+        --sb-tx: #cbd5e1;
+        --sb-mu: #94a3b8;
+        --tx: #f8fafc;
+        --tx-2: #cbd5e1;
+        --mu: #94a3b8;
+        --bd: #1f2937;
+        --bd-strong: #374151;
+        --bd-hover: #4b5563;
+        --ac: #6366f1;
+        --ac-hover: #4f46e5;
+        --ac-tx: #ffffff;
+        --ac-soft: rgba(99, 102, 241, 0.18);
+        --ac-soft-hover: rgba(99, 102, 241, 0.28);
+        --ac-soft-tx: #c7d2fe;
+        --link-hover: #e0e7ff;
+        --ok: #4ade80;
+        --ok-bar: #22c55e;
+        --ok-soft: rgba(34, 197, 94, 0.15);
+        --warn: #fbbf24;
+        --warn-bar: #f59e0b;
+        --warn-soft: rgba(245, 158, 11, 0.15);
+        --bad: #f87171;
+        --bad-hover: #dc2626;
+        --bad-soft: rgba(248, 113, 113, 0.16);
+        --bad-soft-tx: #fca5a5;
+        --sh: 0 2px 8px rgba(0, 0, 0, 0.35);
+        --sh-md: 0 12px 30px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #1f2937;
+      --surface-hover: #1e293b;
+      --sb-bg: #060911;
+      --sb-hover: #1e293b;
+      --sb-tx: #cbd5e1;
+      --sb-mu: #94a3b8;
+      --tx: #f8fafc;
+      --tx-2: #cbd5e1;
+      --mu: #94a3b8;
+      --bd: #1f2937;
+      --bd-strong: #374151;
+      --bd-hover: #4b5563;
+      --ac: #6366f1;
+      --ac-hover: #4f46e5;
+      --ac-tx: #ffffff;
+      --ac-soft: rgba(99, 102, 241, 0.18);
+      --ac-soft-hover: rgba(99, 102, 241, 0.28);
+      --ac-soft-tx: #c7d2fe;
+      --link-hover: #e0e7ff;
+      --ok: #4ade80;
+      --ok-bar: #22c55e;
+      --ok-soft: rgba(34, 197, 94, 0.15);
+      --warn: #fbbf24;
+      --warn-bar: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.15);
+      --bad: #f87171;
+      --bad-hover: #dc2626;
+      --bad-soft: rgba(248, 113, 113, 0.16);
+      --bad-soft-tx: #fca5a5;
+      --sh: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --sh-md: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--tx);
+      font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, p { margin: 0; }
+    a { color: var(--ac-soft-tx); text-decoration: none; font-weight: 500; transition: color 0.15s; }
+    a:hover { color: var(--link-hover); text-decoration: underline; }
+
+    button {
+      font: inherit; font-weight: 600; font-size: 0.875rem; background: var(--ac); color: var(--ac-tx);
+      border: 1px solid transparent; border-radius: var(--radius-sm); padding: 8px 15px; min-height: 38px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
+    }
+    button:hover:not(:disabled) { background: var(--ac-hover); color: var(--ac-tx); }
+    button:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+    button:active:not(:disabled) { transform: scale(0.985); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.sec { background: var(--surface); color: var(--tx); border-color: var(--bd-strong); }
+    button.sec:hover:not(:disabled) { background: var(--surface-2); color: var(--tx); border-color: var(--bd-hover); }
+    button.danger { background: var(--bad-soft); color: var(--bad-soft-tx); border-color: transparent; }
+    button.danger:hover:not(:disabled) { background: var(--bad-hover); color: #ffffff; border-color: var(--bad-hover); }
+    button.ghost { background: transparent; color: var(--tx-2); border-color: transparent; padding: 6px 10px; min-height: 34px; }
+    button.ghost:hover:not(:disabled) { background: var(--surface-2); color: var(--tx); }
+    button.sm { padding: 5px 11px; min-height: 32px; font-size: 0.8125rem; }
+    button.xs { padding: 4px 8px; min-height: 28px; font-size: 0.75rem; }
+    button.full { width: 100%; }
+
+    .f { margin-bottom: 14px; }
+    .f-lbl { display: block; font-size: 0.8125rem; font-weight: 600; color: var(--tx); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%; font: inherit; font-size: 0.875rem; padding: 9px 12px; border: 1px solid var(--bd-strong);
+      border-radius: var(--radius-sm); background: var(--surface); color: var(--tx);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:hover, select:hover, textarea:hover { border-color: var(--bd-hover); }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ac); box-shadow: 0 0 0 3px var(--ac-soft); }
+    textarea { resize: vertical; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 0.75rem; font-weight: 600;
+      padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--tx-2); white-space: nowrap;
+    }
+    .pill.ok { background: var(--ok-soft); color: var(--ok); }
+    .pill.warn { background: var(--warn-soft); color: var(--warn); }
+    .pill.bad { background: var(--bad-soft); color: var(--bad-soft-tx); }
+    .pill.ac { background: var(--ac-soft); color: var(--ac-soft-tx); }
+
+    .card { background: var(--surface); border: 1px solid var(--bd); border-radius: var(--radius); padding: 20px; box-shadow: var(--sh); }
+    .bar-wrap { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--ac); border-radius: 999px; transition: width 0.25s; }
+    .bar-fill.ok { background: var(--ok-bar); }
+    .bar-fill.warn { background: var(--warn-bar); }
+    .bar-fill.bad { background: var(--bad); }
+
+    .msg { margin: 12px 0; font-size: 0.875rem; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--ac-soft); color: var(--ac-soft-tx); }
+    .msg.bad { background: var(--bad-soft); color: var(--bad-soft-tx); font-weight: 500; }
+    .msg.ok { background: var(--ok-soft); color: var(--ok); font-weight: 500; }
+    .msg:empty { display: none; }
+
+    .admin-auth {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+      background: radial-gradient(circle at top right, rgba(79, 70, 229, 0.18), transparent 45%), var(--bg);
+    }
+    .auth-box {
+      width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--bd);
+      border-radius: 16px; padding: 32px 28px; box-shadow: var(--sh-md);
+    }
+    .admin-tag {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.6875rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px;
+      background: var(--ac-soft); color: var(--ac-soft-tx); margin-bottom: 14px;
+    }
+
+    .app-shell { min-height: 100vh; display: flex; }
+    .sidebar {
+      display: none; width: var(--sidebar-w); flex-shrink: 0; background: var(--sb-bg); color: var(--sb-tx);
+      position: fixed; top: 0; bottom: 0; left: 0; flex-direction: column; z-index: 30;
+    }
+    .sb-brand { display: flex; align-items: center; gap: 11px; padding: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px; background: var(--ac); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.05rem;
+    }
+    .brand-text strong { display: block; font-size: 0.9375rem; color: #fff; line-height: 1.2; }
+    .brand-text span { display: block; font-size: 0.7rem; color: #a5b4fc; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px; }
+    .sb-menu { padding: 18px 12px; flex: 1; }
+    .sb-label { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; color: var(--sb-mu); padding: 0 12px 8px; }
+
+    button.nav-item {
+      width: 100%; justify-content: flex-start; background: transparent; color: var(--sb-tx);
+      border: 0; border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 4px; font-weight: 500;
+    }
+    button.nav-item:hover:not(:disabled) { background: var(--sb-hover); color: #ffffff; }
+    button.nav-item.active, button.nav-item.active:hover:not(:disabled) { background: var(--ac); color: #ffffff; font-weight: 600; }
+    button.nav-item.nav-danger { color: #fca5a5; }
+    button.nav-item.nav-danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.22); color: #fee2e2; }
+
+    .sb-foot { padding: 14px 12px; border-top: 1px solid rgba(255, 255, 255, 0.08); display: flex; flex-direction: column; gap: 6px; }
+    .sb-link {
+      display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: var(--radius-sm);
+      color: var(--sb-tx); font-size: 0.8125rem; font-weight: 500; transition: background 0.15s, color 0.15s;
+    }
+    .sb-link:hover { background: var(--sb-hover); color: #ffffff; text-decoration: none; }
+
+    .main-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-bottom: 72px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--bd);
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .breadcrumb { display: none; font-size: 0.8125rem; color: var(--mu); align-items: center; gap: 6px; }
+    .breadcrumb strong { color: var(--tx); }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .content { width: 100%; max-width: 1240px; margin: 0 auto; padding: 22px 16px 40px; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: var(--sb-bg);
+      border-top: 1px solid rgba(255, 255, 255, 0.08); display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); gap: 4px;
+    }
+    button.bnav-btn {
+      flex-direction: column; gap: 2px; padding: 6px 4px; min-height: 50px; background: transparent;
+      color: var(--sb-tx); border: 0; border-radius: 8px; font-size: 0.6875rem; font-weight: 600;
+    }
+    button.bnav-btn:hover:not(:disabled) { background: var(--sb-hover); color: #ffffff; }
+    button.bnav-btn.active, button.bnav-btn.active:hover:not(:disabled) { background: var(--ac); color: #ffffff; }
+
+    @media (min-width: 960px) {
+      .sidebar { display: flex; }
+      .main-wrap { margin-left: var(--sidebar-w); padding-bottom: 0; }
+      .topbar { padding: 14px 28px; }
+      .topbar-mobile-brand { display: none; }
+      .breadcrumb { display: flex; }
+      .content { padding: 28px 28px 48px; }
+      .bottom-nav { display: none; }
+    }
+
+    .page-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
+    .page-head h1 { font-size: 1.5rem; letter-spacing: -0.02em; margin-bottom: 3px; }
+    .page-head p { color: var(--mu); font-size: 0.875rem; }
+    .head-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 22px; }
+    @media (min-width: 768px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+    .kpi-card { background: var(--surface); border: 1px solid var(--bd); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--sh); }
+    .kpi-lbl { font-size: 0.75rem; font-weight: 600; color: var(--mu); margin-bottom: 6px; }
+    .kpi-val { font-size: 1.625rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .kpi-sub { font-size: 0.75rem; color: var(--mu); margin-top: 4px; }
+
+    .split-grid { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+    @media (min-width: 1024px) {
+      .split-grid { grid-template-columns: 1.5fr 1fr; }
+      .split-grid.eq { grid-template-columns: 1fr 1fr; }
+      .split-grid.mod-mgr { grid-template-columns: 320px 1fr; }
+    }
+
+    .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .sec-head h2 { font-size: 1.0625rem; font-weight: 700; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: center; }
+    .toolbar input { flex: 1; min-width: 200px; }
+    .toolbar select { width: auto; min-width: 160px; }
+
+    .table-wrap { background: var(--surface); border: 1px solid var(--bd); border-radius: var(--radius); overflow-x: auto; box-shadow: var(--sh); }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th {
+      font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--mu); padding: 11px 14px; border-bottom: 1px solid var(--bd); background: var(--bg); white-space: nowrap;
+    }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--bd); font-size: 0.875rem; vertical-align: middle; }
+    tbody tr { transition: background 0.12s; }
+    tbody tr:hover { background: var(--surface-hover); }
+    tr:last-child td { border-bottom: 0; }
+
+    .list-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--bd); }
+    .list-row:first-child { padding-top: 0; }
+    .list-row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    button.mod-tab {
+      width: 100%; text-align: left; justify-content: space-between; background: var(--surface);
+      color: var(--tx); border: 1px solid var(--bd); padding: 12px 14px; border-radius: var(--radius-sm); margin-bottom: 8px;
+    }
+    .mod-tab-sub { font-size: 0.75rem; color: var(--mu); font-weight: 400; }
+    button.mod-tab:hover:not(:disabled) { border-color: var(--ac); background: var(--ac-soft); color: var(--tx); }
+    button.mod-tab:hover:not(:disabled) .mod-tab-sub { color: var(--tx-2); }
+    button.mod-tab.active { border-color: var(--ac); background: var(--ac-soft); color: var(--ac-soft-tx); }
+    button.mod-tab.active:hover:not(:disabled) { border-color: var(--ac); background: var(--ac-soft-hover); color: var(--ac-soft-tx); }
+    button.mod-tab.active .mod-tab-sub { color: var(--ac-soft-tx); opacity: 0.88; }
+
+    .q-item { border: 1px solid var(--bd); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 10px; background: var(--bg); transition: border-color 0.15s; }
+    .q-item:hover { border-color: var(--bd-hover); }
+    .q-item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+
+    .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 0 14px; }
+    @media (min-width: 640px) { .form-grid-2 { grid-template-columns: 1fr 1fr; } }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.65);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal {
+      width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--bd); border-radius: 14px; padding: 24px; box-shadow: var(--sh-md);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <p style="padding:24px;color:var(--mu)">Loading Admin Console…</p>
+  </div>
+  <div id="modalRoot"></div>
+
+  <script>
+    const TOPICS = {
+      PH: "Phishing & email",
+      PW: "Passwords & MFA",
+      MW: "Malware & backups",
+      NW: "Networks & updates",
+      SE: "Social engineering",
+      PF: "Payment fraud",
+      PD: "Physical & devices"
+    };
+
+    let state = { adminEmail: "", users: [], modules: [], upcoming: [], settings: { passMark: 80, drawCount: 7 } };
+    let currentPage = "overview";
+    let selectedModId = null;
+    let uSearch = "", uFilter = "all", fbModFilter = "all";
+
+    const $ = document.getElementById("app");
+    const MR = document.getElementById("modalRoot");
+    const g = id => document.getElementById(id);
+    const E = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const pc = (c, n) => n ? Math.round(100 * c / n) : 0;
+    const fd = t => new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, {
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
+        ...opts
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Request failed");
+      return data;
+    }
+
+    async function refreshAdminData() {
+      state = await api("/api/admin/bootstrap");
+    }
+
+    function isDarkMode() {
+      return document.documentElement.dataset.theme === "dark" ||
+        (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+    }
+    function toggleTheme() {
+      const next = isDarkMode() ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("cap_theme", next); } catch { }
+      const btn = g("thBtn");
+      if (btn) btn.textContent = next === "dark" ? "☀️" : "🌙";
+    }
+
+    function downloadCSV(filename, rows) {
+      const txt = rows.map(r => r.map(v => '"' + String(v ?? "").replace(/"/g, '""') + '"').join(",")).join("\r\n");
+      const u = URL.createObjectURL(new Blob(["\ufeff" + txt], { type: "text/csv;charset=utf-8" }));
+      const a = document.createElement("a");
+      a.href = u; a.download = filename; a.style.display = "none";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 3000);
+    }
+
+    function openModal(title, html, onMount) {
+      MR.innerHTML = `
+  <div class="modal-backdrop" id="mBack">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h2 style="font-size:1.125rem">${E(title)}</h2>
+        <button type="button" class="ghost sm" id="mClose">✕</button>
+      </div>
+      <div>${html}</div>
+    </div>
+  </div>`;
+      g("mClose").onclick = closeModal;
+      g("mBack").onclick = e => { if (e.target.id === "mBack") closeModal(); };
+      if (onMount) onMount();
+    }
+    function closeModal() { MR.innerHTML = ""; }
+
+    function showNotice(id, text, type = "ok") {
+      const el = g(id);
+      if (!el) return;
+      el.className = "msg " + type;
+      el.textContent = text;
+    }
+
+    /* ===================== AGGREGATION ===================== */
+    function computeOrgStats() {
+      const { users, modules, settings } = state;
+      const passMark = settings.passMark || 80;
+      const modMap = Object.fromEntries(modules.map(m => [m.id, m]));
+
+      const allAttempts = [];
+      const topicAgg = {};
+      const modStats = {};
+      modules.forEach(m => { modStats[m.id] = { id: m.id, title: m.t, icon: m.icon, attempts: 0, passed: 0, sumPct: 0 }; });
+
+      const userRows = users.map(u => {
+        const atts = u.attempts || [];
+        const avg = atts.length ? Math.round(atts.reduce((s, a) => s + pc(a.s, a.t), 0) / atts.length) : null;
+        const passedMods = modules.filter(m => atts.some(a => a.p === m.id && pc(a.s, a.t) >= passMark)).length;
+
+        atts.forEach(a => {
+          const pct = pc(a.s, a.t);
+          allAttempts.push({ user: u.profile, userId: u.id, ...a, pct, modTitle: modMap[a.p] ? modMap[a.p].t : a.p });
+          if (modStats[a.p]) {
+            modStats[a.p].attempts++;
+            modStats[a.p].sumPct += pct;
+            if (pct >= passMark) modStats[a.p].passed++;
+          }
+          Object.entries(a.tp || {}).forEach(([k, [c, n]]) => {
+            if (!TOPICS[k]) return;
+            topicAgg[k] = topicAgg[k] || [0, 0];
+            topicAgg[k][0] += c;
+            topicAgg[k][1] += n;
+          });
+        });
+
+        return {
+          id: u.id,
+          profile: u.profile,
+          attempts: atts,
+          avg,
+          passedMods,
+          totalMods: modules.length,
+          status: passedMods === modules.length && modules.length > 0 ? "completed" : (atts.length ? "in_progress" : "not_started")
+        };
+      });
+
+      const totalAttempts = allAttempts.length;
+      const passedAttempts = allAttempts.filter(a => a.pct >= passMark).length;
+      const orgAvg = totalAttempts ? Math.round(allAttempts.reduce((s, a) => s + a.pct, 0) / totalAttempts) : 0;
+      const passRate = totalAttempts ? pc(passedAttempts, totalAttempts) : 0;
+      const subscribers = users.filter(u => u.profile && u.profile.subscribed);
+      const feedbacks = allAttempts.filter(a => a.fb).sort((a, b) => (b.fb.at || b.at) - (a.fb.at || a.at));
+
+      return { users: userRows, modules, passMark, allAttempts, topicAgg, modStats: Object.values(modStats), totalAttempts, orgAvg, passRate, subscribers, feedbacks };
+    }
+
+    /* ===================== SHELL ===================== */
+    function renderShell(active, crumb, bodyHtml) {
+      $.innerHTML = `
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <span class="brand-icon">⚡</span>
+        <div class="brand-text"><strong>Cyber Awareness</strong><span>Admin Console</span></div>
+      </div>
+      <div class="sb-menu">
+        <div class="sb-label">MANAGEMENT</div>
+        <button type="button" class="nav-item ${active === "overview" ? "active" : ""}" data-nav="overview">📊 Overview</button>
+        <button type="button" class="nav-item ${active === "users" ? "active" : ""}" data-nav="users">👥 Users & Progress</button>
+        <button type="button" class="nav-item ${active === "modules" ? "active" : ""}" data-nav="modules">🧩 Quiz Manager</button>
+        <button type="button" class="nav-item ${active === "feedback" ? "active" : ""}" data-nav="feedback">💬 Feedback & Alerts</button>
+      </div>
+      <div class="sb-foot">
+        <a class="sb-link" href="site.html" target="_blank">↗ Open User Portal</a>
+        <button type="button" class="nav-item" id="chgAdminPw" style="font-size:0.8125rem">🔑 Admin Password</button>
+        <button type="button" class="nav-item nav-danger" id="adminLogout" style="font-size:0.8125rem">→ Sign out</button>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-mobile-brand" style="display:flex;align-items:center;gap:10px">
+          <span class="brand-icon" style="width:30px;height:30px;font-size:0.9rem">⚡</span>
+          <div><strong style="font-size:0.9rem">Admin Console</strong></div>
+        </div>
+        <div class="breadcrumb"><span>Admin</span> / <strong>${crumb}</strong></div>
+        <div class="topbar-right">
+          <span class="pill ac">${E(state.adminEmail)}</span>
+          <button type="button" class="ghost sm" id="thBtn" title="Toggle theme">${isDarkMode() ? "☀️" : "🌙"}</button>
+        </div>
+      </header>
+      <main class="content">${bodyHtml}</main>
+    </div>
+
+    <nav class="bottom-nav">
+      <button type="button" class="bnav-btn ${active === "overview" ? "active" : ""}" data-nav="overview"><span>📊</span>Overview</button>
+      <button type="button" class="bnav-btn ${active === "users" ? "active" : ""}" data-nav="users"><span>👥</span>Users</button>
+      <button type="button" class="bnav-btn ${active === "modules" ? "active" : ""}" data-nav="modules"><span>🧩</span>Quizzes</button>
+      <button type="button" class="bnav-btn ${active === "feedback" ? "active" : ""}" data-nav="feedback"><span>💬</span>Feedback</button>
+    </nav>
+  </div>`;
+
+      g("thBtn").onclick = toggleTheme;
+      g("adminLogout").onclick = async () => { await api("/api/admin/logout", { method: "POST" }).catch(() => { }); renderLogin(); };
+      g("chgAdminPw").onclick = openAdminPasswordModal;
+      $.querySelectorAll("[data-nav]").forEach(btn => { btn.onclick = () => navigate(btn.dataset.nav); });
+    }
+
+    function navigate(page) {
+      currentPage = page;
+      if (page === "overview") renderOverview();
+      else if (page === "users") renderUsers();
+      else if (page === "modules") renderModules();
+      else if (page === "feedback") renderFeedback();
+    }
+
+    /* ===================== ADMIN LOGIN ===================== */
+    function renderLogin() {
+      $.innerHTML = `
+  <div class="admin-auth">
+    <div class="auth-box">
+      <span class="admin-tag">⚡ Admin Console</span>
+      <h1 style="font-size:1.5rem;margin-bottom:6px">Administrator Sign In</h1>
+      <p style="color:var(--mu);font-size:0.875rem;margin-bottom:22px">Manage staff training progress, quiz modules, and learner feedback.</p>
+      <div class="f"><label class="f-lbl" for="aEm">Admin email</label><input id="aEm" type="email" placeholder="Admin email" autocomplete="username"></div>
+      <div class="f"><label class="f-lbl" for="aPw">Password</label><input id="aPw" type="password" placeholder="Enter admin password" autocomplete="current-password"></div>
+      <div id="aErr" class="msg"></div>
+      <button id="aGo" class="full">Sign in to Console →</button>
+    </div>
+  </div>`;
+
+      const submit = async () => {
+        try {
+          await api("/api/admin/login", { method: "POST", body: JSON.stringify({ email: g("aEm").value.trim(), password: g("aPw").value }) });
+          await refreshAdminData();
+          navigate("overview");
+        } catch (e) { showNotice("aErr", e.message, "bad"); }
+      };
+      g("aGo").onclick = submit;
+      $.querySelectorAll("input").forEach(i => i.addEventListener("keydown", e => { if (e.key === "Enter") submit(); }));
+    }
+
+    function openAdminPasswordModal() {
+      openModal("Change Admin Password", `
+    <div class="f"><label class="f-lbl" for="apCur">Current password</label><input id="apCur" type="password"></div>
+    <div class="f"><label class="f-lbl" for="apNew">New password (min 12 chars)</label><input id="apNew" type="password"></div>
+    <div id="apMsg" class="msg"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px">
+      <button type="button" class="sec" onclick="closeModal()">Cancel</button>
+      <button type="button" id="apSave">Update Password</button>
+    </div>
+  `, () => {
+        g("apSave").onclick = async () => {
+          try {
+            await api("/api/admin/password", { method: "PUT", body: JSON.stringify({ currentPassword: g("apCur").value, newPassword: g("apNew").value }) });
+            showNotice("apMsg", "Admin password updated.", "ok");
+            setTimeout(closeModal, 900);
+          } catch (e) { showNotice("apMsg", e.message, "bad"); }
+        };
+      });
+    }
+
+    /* ===================== 1. OVERVIEW ===================== */
+    function renderOverview() {
+      const st = computeOrgStats();
+      const completedUsers = st.users.filter(u => u.status === "completed").length;
+      const topicEntries = Object.entries(st.topicAgg)
+        .map(([k, [c, n]]) => ({ k, label: TOPICS[k], pct: pc(c, n), c, n }))
+        .sort((a, b) => a.pct - b.pct);
+      const recent = st.allAttempts.slice().sort((a, b) => b.at - a.at).slice(0, 7);
+
+      const body = `
+    <div class="page-head">
+      <div><h1>Organisation Overview</h1><p>Live compliance snapshot from MySQL (pass threshold: ${st.passMark}%).</p></div>
+      <div class="head-actions">
+        <button type="button" class="sec sm" id="refBtn">↻ Refresh</button>
+        <button type="button" class="sm" id="expAllBtn">⬇ Export Org Report (CSV)</button>
+      </div>
+    </div>
+    <div id="ovMsg" class="msg"></div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-lbl">Registered Staff</div><div class="kpi-val">${st.users.length}</div><div class="kpi-sub">${completedUsers} completed all modules</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Overall Pass Rate</div><div class="kpi-val" style="color:${st.passRate >= 80 ? "var(--ok)" : (st.passRate >= 60 ? "var(--warn)" : "var(--tx)")}">${st.totalAttempts ? st.passRate + "%" : "—"}</div><div class="kpi-sub">Attempts ≥ ${st.passMark}%</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Org Average Score</div><div class="kpi-val">${st.totalAttempts ? st.orgAvg + "%" : "—"}</div><div class="kpi-sub">Across ${st.totalAttempts} total attempt${st.totalAttempts === 1 ? "" : "s"}</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Alert Subscribers</div><div class="kpi-val">${st.subscribers.length}</div><div class="kpi-sub">${st.feedbacks.length} feedback submission${st.feedbacks.length === 1 ? "" : "s"}</div></div>
+    </div>
+
+    <div class="split-grid" style="margin-bottom:20px">
+      <div class="card">
+        <div class="sec-head"><h2>Module Performance</h2><button type="button" class="ghost sm" id="goModMgr">Manage modules →</button></div>
+        <div class="table-wrap" style="box-shadow:none">
+          <table>
+            <thead><tr><th>Module</th><th>Attempts</th><th>Avg Score</th><th>Pass Rate</th></tr></thead>
+            <tbody>
+              ${st.modStats.map(m => {
+        const avg = m.attempts ? Math.round(m.sumPct / m.attempts) : null;
+        const pr = m.attempts ? pc(m.passed, m.attempts) : null;
+        return `<tr>
+                  <td style="font-weight:600">${E(m.icon)} ${E(m.title)}</td>
+                  <td>${m.attempts}</td>
+                  <td>${avg !== null ? `<strong>${avg}%</strong>` : `<span style="color:var(--mu)">—</span>`}</td>
+                  <td>${pr !== null ? `<span class="pill ${pr >= 80 ? "ok" : (pr >= 60 ? "warn" : "bad")}">${pr}%</span>` : `<span style="color:var(--mu)">—</span>`}</td>
+                </tr>`;
+      }).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-head"><h2>Org-Wide Topic Risk</h2><span class="pill">Weakest first</span></div>
+        ${topicEntries.length ? topicEntries.map(t => {
+        const cls = t.pct >= 80 ? "ok" : (t.pct >= 60 ? "warn" : "bad");
+        return `<div style="margin-bottom:13px">
+            <div style="display:flex;justify-content:space-between;font-size:0.8125rem;font-weight:600;margin-bottom:4px">
+              <span>${E(t.label)}</span><span>${t.pct}% <span style="color:var(--mu);font-weight:400">(${t.c}/${t.n})</span></span>
+            </div>
+            <div class="bar-wrap"><div class="bar-fill ${cls}" style="width:${t.pct}%"></div></div>
+          </div>`;
+      }).join("") : `<p style="color:var(--mu);font-size:0.875rem">No quiz data yet.</p>`}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head"><h2>Recent Quiz Activity</h2></div>
+      ${recent.length ? recent.map(a => `
+        <div class="list-row">
+          <div><strong>${E(a.user.name)}</strong> <span style="color:var(--mu)">(${E(a.user.org || "No org")})</span><div style="font-size:0.75rem;color:var(--mu)">${E(a.modTitle)} · ${fd(a.at)}</div></div>
+          <span class="pill ${a.pct >= st.passMark ? "ok" : (a.pct >= 60 ? "warn" : "bad")}">${a.s}/${a.t} (${a.pct}%)</span>
+        </div>`).join("") : `<p style="color:var(--mu);font-size:0.875rem">No attempts recorded yet.</p>`}
+    </div>`;
+
+      renderShell("overview", "Overview", body);
+      g("goModMgr").onclick = () => navigate("modules");
+      g("refBtn").onclick = async () => { await refreshAdminData(); renderOverview(); };
+      g("expAllBtn").onclick = () => {
+        if (!st.allAttempts.length) { showNotice("ovMsg", "No attempt data to export yet.", "bad"); return; }
+        const rows = [["Name", "Email", "Organisation", "Role", "Module", "Score", "Total", "Percent", "Passed", "Date"]];
+        st.allAttempts.forEach(a => rows.push([a.user.name, a.user.email, a.user.org || "", a.user.role || "", a.modTitle, a.s, a.t, a.pct, a.pct >= st.passMark ? "Yes" : "No", new Date(a.at).toISOString()]));
+        downloadCSV("org-cyber-awareness-report.csv", rows);
+      };
+    }
+
+    /* ===================== 2. USERS & PROGRESS ===================== */
+    function renderUsers() {
+      const st = computeOrgStats();
+      const q = uSearch.trim().toLowerCase();
+      const filtered = st.users.filter(u => {
+        const matchText = !q || [u.profile.name, u.profile.email, u.profile.org, u.profile.role].some(x => String(x || "").toLowerCase().includes(q));
+        const matchFilter = uFilter === "all" ||
+          (uFilter === "completed" && u.status === "completed") ||
+          (uFilter === "in_progress" && u.status === "in_progress") ||
+          (uFilter === "not_started" && u.status === "not_started") ||
+          (uFilter === "subscribed" && u.profile.subscribed);
+        return matchText && matchFilter;
+      });
+
+      const body = `
+    <div class="page-head">
+      <div><h1>Users & Progress</h1><p>${st.users.length} registered account${st.users.length === 1 ? "" : "s"} in MySQL.</p></div>
+      <div class="head-actions"><button type="button" class="sec sm" id="uExpBtn">⬇ Export Users CSV</button></div>
+    </div>
+    <div id="uMsg" class="msg"></div>
+
+    <div class="toolbar">
+      <input id="uQ" placeholder="Search by name, email, organisation or role..." value="${E(uSearch)}">
+      <select id="uF">
+        <option value="all" ${uFilter === "all" ? "selected" : ""}>All users (${st.users.length})</option>
+        <option value="completed" ${uFilter === "completed" ? "selected" : ""}>Completed all</option>
+        <option value="in_progress" ${uFilter === "in_progress" ? "selected" : ""}>In progress</option>
+        <option value="not_started" ${uFilter === "not_started" ? "selected" : ""}>Not started</option>
+        <option value="subscribed" ${uFilter === "subscribed" ? "selected" : ""}>Subscribed to alerts</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      ${filtered.length ? `<table>
+        <thead><tr><th>User</th><th>Organisation</th><th>Modules Passed</th><th>Avg Score</th><th>Alerts</th><th style="text-align:right">Actions</th></tr></thead>
+        <tbody>
+          ${filtered.map(u => `<tr>
+            <td><div style="font-weight:600">${E(u.profile.name)}</div><div style="font-size:0.75rem;color:var(--mu)">${E(u.profile.email)}</div></td>
+            <td><div>${E(u.profile.org || "—")}</div><div style="font-size:0.75rem;color:var(--mu)">${E(u.profile.role || "")}</div></td>
+            <td><span class="pill ${u.status === "completed" ? "ok" : (u.status === "in_progress" ? "warn" : "")}">${u.passedMods}/${u.totalMods}</span></td>
+            <td>${u.avg !== null ? `<strong>${u.avg}%</strong> <span style="font-size:0.75rem;color:var(--mu)">(${u.attempts.length})</span>` : `<span style="color:var(--mu)">—</span>`}</td>
+            <td>${u.profile.subscribed ? `<span class="pill ac">Subscribed</span>` : `<span style="color:var(--mu);font-size:0.75rem">Off</span>`}</td>
+            <td style="text-align:right;white-space:nowrap">
+              <button type="button" class="sec xs" data-inspect="${u.id}">Inspect</button>
+              <button type="button" class="danger xs" data-deluser="${u.id}">Delete</button>
+            </td>
+          </tr>`).join("")}
+        </tbody>
+      </table>` : `<div style="padding:24px;color:var(--mu);text-align:center">No matching users found.</div>`}
+    </div>`;
+
+      renderShell("users", "Users & Progress", body);
+      g("uQ").oninput = e => { uSearch = e.target.value; renderUsers(); g("uQ").focus(); g("uQ").setSelectionRange(uSearch.length, uSearch.length); };
+      g("uF").onchange = e => { uFilter = e.target.value; renderUsers(); };
+      g("uExpBtn").onclick = () => {
+        const rows = [["Name", "Email", "Org", "Role", "Modules Passed", "Total Modules", "Attempts", "Avg Score %", "Subscribed"]];
+        filtered.forEach(u => rows.push([u.profile.name, u.profile.email, u.profile.org || "", u.profile.role || "", u.passedMods, u.totalMods, u.attempts.length, u.avg ?? "", u.profile.subscribed ? "Yes" : "No"]));
+        downloadCSV("cyber-portal-users.csv", rows);
+      };
+
+      $.querySelectorAll("[data-inspect]").forEach(btn => { btn.onclick = () => openUserModal(Number(btn.dataset.inspect), st); });
+      $.querySelectorAll("[data-deluser]").forEach(btn => {
+        btn.onclick = async () => {
+          if (!confirm("Delete this user account and all their quiz history?")) return;
+          await api(`/api/admin/users/${btn.dataset.deluser}`, { method: "DELETE" });
+          await refreshAdminData();
+          renderUsers();
+          showNotice("uMsg", "User account deleted.", "ok");
+        };
+      });
+    }
+
+    function openUserModal(userId, st) {
+      const u = st.users.find(x => x.id === userId);
+      if (!u) return;
+      const modMap = Object.fromEntries(st.modules.map(m => [m.id, m.t]));
+
+      openModal(`User Report — ${u.profile.name}`, `
+    <div style="margin-bottom:16px;font-size:0.875rem;color:var(--tx-2)">
+      <strong>Email:</strong> ${E(u.profile.email)}<br>
+      <strong>Org / Role:</strong> ${E([u.profile.org, u.profile.role].filter(Boolean).join(" · ") || "—")}<br>
+      <strong>Progress:</strong> ${u.passedMods}/${u.totalMods} modules passed · Average: ${u.avg !== null ? u.avg + "%" : "—"}
+    </div>
+    <h3 style="font-size:0.9375rem;margin-bottom:10px">Attempt History (${u.attempts.length})</h3>
+    ${u.attempts.length ? `<div class="table-wrap" style="margin-bottom:16px">
+      <table>
+        <thead><tr><th>Module</th><th>Score</th><th>Date</th><th>Feedback</th></tr></thead>
+        <tbody>
+          ${u.attempts.slice().reverse().map(a => {
+        const pct = pc(a.s, a.t);
+        return `<tr><td style="font-weight:600">${E(modMap[a.p] || a.p)}</td><td><span class="pill ${pct >= st.passMark ? "ok" : "bad"}">${a.s}/${a.t} (${pct}%)</span></td><td style="color:var(--mu)">${fd(a.at)}</td><td style="color:var(--mu);font-size:0.75rem">${a.fb ? `${a.fb.r}/5 · ${E(a.fb.d)}` : "—"}</td></tr>`;
+      }).join("")}
+        </tbody>
+      </table>
+    </div>` : `<p style="color:var(--mu);margin-bottom:16px">No attempts recorded yet.</p>`}
+    <div style="display:flex;justify-content:space-between;gap:8px">
+      <button type="button" class="danger sm" id="resetUserProg">Reset Progress</button>
+      <button type="button" class="sec sm" onclick="closeModal()">Close</button>
+    </div>
+  `, () => {
+        g("resetUserProg").onclick = async () => {
+          if (!confirm("Clear all quiz attempts for this user?")) return;
+          await api(`/api/admin/users/${userId}/attempts`, { method: "DELETE" });
+          await refreshAdminData();
+          closeModal();
+          renderUsers();
+          showNotice("uMsg", "User progress reset.", "ok");
+        };
+      });
+    }
+
+    /* ===================== 3. QUIZ & MODULE MANAGER ===================== */
+    function renderModules() {
+      const { modules, upcoming, settings } = state;
+      if (!selectedModId || !modules.some(m => m.id === selectedModId)) selectedModId = modules[0] ? modules[0].id : null;
+      const activeMod = modules.find(m => m.id === selectedModId);
+
+      const body = `
+    <div class="page-head">
+      <div><h1>Quiz & Module Manager</h1><p>Edit modules, questions, pass mark, and sync Threat Desk briefs. Changes save directly to MySQL.</p></div>
+      <div class="head-actions">
+        <button type="button" class="sec sm" id="syncFeedBtn">↻ Sync Threat Desk Feed</button>
+        <button type="button" class="sm" id="addModBtn">+ New Module</button>
+      </div>
+    </div>
+    <div id="mMsg" class="msg"></div>
+
+    <div class="card" style="margin-bottom:20px">
+      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end">
+        <div style="width:160px"><label class="f-lbl" for="setPass">Pass Threshold (%)</label><input id="setPass" type="number" min="10" max="100" value="${settings.passMark}"></div>
+        <div style="width:180px"><label class="f-lbl" for="setDraw">Questions per Quiz</label><input id="setDraw" type="number" min="1" max="50" value="${settings.drawCount}"></div>
+        <button type="button" id="saveSetBtn">Save Portal Settings</button>
+      </div>
+    </div>
+
+    <div class="split-grid mod-mgr" style="margin-bottom:20px">
+      <div class="card">
+        <div class="sec-head"><h2>Modules (${modules.length})</h2></div>
+        ${modules.map(m => `
+          <button type="button" class="mod-tab ${m.id === selectedModId ? "active" : ""}" data-selmod="${E(m.id)}">
+            <span><strong>${E(m.icon)} ${E(m.t)}</strong><br><span class="mod-tab-sub">${m.q.length} questions${m.status ? ` · ${E(m.status)}` : ""}</span></span>
+            <span>›</span>
+          </button>`).join("")}
+      </div>
+
+      <div class="card">
+        ${activeMod ? `
+          <div class="sec-head" style="flex-wrap:wrap">
+            <div><h2>${E(activeMod.icon)} ${E(activeMod.t)}</h2><p style="font-size:0.8125rem;color:var(--mu)">${E(activeMod.d)}</p></div>
+            <div class="head-actions">
+              <button type="button" class="sec xs" id="editModBtn">Edit Info</button>
+              <button type="button" class="danger xs" id="delModBtn">Delete Module</button>
+              <button type="button" class="xs" id="addQBtn">+ Add Question</button>
+            </div>
+          </div>
+
+          ${activeMod.q.length ? activeMod.q.map((q, idx) => `
+            <div class="q-item">
+              <div class="q-item-head">
+                <div>
+                  <span class="pill ac" style="margin-bottom:6px">Q${idx + 1} · ${E(TOPICS[q.topic] || q.topic)}</span>
+                  <span class="pill ${q.level === "Hard" ? "bad" : (q.level === "Medium" ? "warn" : "ok")}" style="margin-bottom:6px">${E(q.level || "Easy")}</span>
+                  <div style="font-weight:600;margin-top:4px">${E(q.prompt)}</div>
+                </div>
+                <div style="display:flex;gap:6px;flex-shrink:0">
+                  <button type="button" class="sec xs" data-editq="${q.id}">Edit</button>
+                  <button type="button" class="danger xs" data-delq="${q.id}">Delete</button>
+                </div>
+              </div>
+              <div style="font-size:0.8125rem;color:var(--tx-2);margin-top:6px">
+                ${q.options.map((opt, oi) => `<div style="${oi === q.correctIndex ? "color:var(--ok);font-weight:600" : ""}">${oi === q.correctIndex ? "✓" : "•"} ${E(opt)}</div>`).join("")}
+              </div>
+              <div style="font-size:0.75rem;color:var(--mu);margin-top:6px">💡 ${E(q.explanation)}</div>
+              ${q.sources ? `<div style="font-size:0.75rem;color:var(--mu);margin-top:4px">🔗 ${E(q.sources)}</div>` : ""}
+            </div>
+          `).join("") : `<p style="color:var(--mu)">No questions in this module yet.</p>`}
+        ` : `<p style="color:var(--mu)">Select or create a module to edit questions.</p>`}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head"><h2>Upcoming Quiz Notices</h2><button type="button" class="sec sm" id="addUpBtn">+ Add Notice</button></div>
+      ${upcoming.length ? upcoming.map(u => `
+        <div class="list-row">
+          <div><strong>${E(u.title)}</strong> <span style="color:var(--mu);font-size:0.8125rem">· ${E(u.release)}</span></div>
+          <button type="button" class="danger xs" data-delup="${u.id}">Remove</button>
+        </div>`).join("") : `<p style="color:var(--mu);font-size:0.875rem">No upcoming quizzes scheduled.</p>`}
+    </div>`;
+
+      renderShell("modules", "Quiz Manager", body);
+
+      g("saveSetBtn").onclick = async () => {
+        const passMark = parseInt(g("setPass").value, 10) || 80;
+        const drawCount = parseInt(g("setDraw").value, 10) || 7;
+        await api("/api/admin/settings", { method: "PUT", body: JSON.stringify({ passMark, drawCount }) });
+        await refreshAdminData();
+        showNotice("mMsg", `Portal settings saved (Pass: ${state.settings.passMark}%, Questions/Quiz: ${state.settings.drawCount}).`, "ok");
+      };
+
+      $.querySelectorAll("[data-selmod]").forEach(b => { b.onclick = () => { selectedModId = b.dataset.selmod; renderModules(); }; });
+      g("addModBtn").onclick = () => openModuleModal(null);
+
+      g("syncFeedBtn").onclick = async () => {
+        const btn = g("syncFeedBtn");
+        btn.disabled = true;
+        btn.textContent = "Syncing…";
+        try {
+          const res = await api("/api/admin/import-threat-desk", { method: "POST", body: JSON.stringify({}) });
+          await refreshAdminData();
+          renderModules();
+          showNotice("mMsg", `Synced ${res.imported} threat briefs from Threat Desk.`, "ok");
+        } catch (e) {
+          showNotice("mMsg", e.message, "bad");
+        } finally {
+          if (g("syncFeedBtn")) { g("syncFeedBtn").disabled = false; g("syncFeedBtn").textContent = "↻ Sync Threat Desk Feed"; }
+        }
+      };
+
+      if (activeMod) {
+        g("editModBtn").onclick = () => openModuleModal(activeMod);
+        g("delModBtn").onclick = async () => {
+          if (!confirm(`Delete module "${activeMod.t}" and all its questions?`)) return;
+          await api(`/api/admin/modules/${activeMod.id}`, { method: "DELETE" });
+          await refreshAdminData();
+          selectedModId = state.modules[0] ? state.modules[0].id : null;
+          renderModules();
+          showNotice("mMsg", "Module deleted.", "ok");
+        };
+        g("addQBtn").onclick = () => openQuestionModal(activeMod.id, null);
+        $.querySelectorAll("[data-editq]").forEach(b => {
+          b.onclick = () => openQuestionModal(activeMod.id, activeMod.q.find(x => x.id === Number(b.dataset.editq)));
+        });
+        $.querySelectorAll("[data-delq]").forEach(b => {
+          b.onclick = async () => {
+            if (!confirm("Delete this question?")) return;
+            await api(`/api/admin/questions/${b.dataset.delq}`, { method: "DELETE" });
+            await refreshAdminData();
+            renderModules();
+          };
+        });
+      }
+
+      g("addUpBtn").onclick = () => {
+        openModal("Add Upcoming Quiz Notice", `
+      <div class="f"><label class="f-lbl" for="upT">Quiz Title</label><input id="upT" placeholder="e.g. Cloud Security Essentials"></div>
+      <div class="f"><label class="f-lbl" for="upR">Release Window</label><input id="upR" placeholder="e.g. Coming in Q2"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="sec" onclick="closeModal()">Cancel</button><button type="button" id="upSave">Add Notice</button></div>
+    `, () => {
+          g("upSave").onclick = async () => {
+            const title = g("upT").value.trim(), release = g("upR").value.trim();
+            if (!title || !release) return;
+            await api("/api/admin/upcoming", { method: "POST", body: JSON.stringify({ title, release }) });
+            await refreshAdminData();
+            closeModal();
+            renderModules();
+          };
+        });
+      };
+
+      $.querySelectorAll("[data-delup]").forEach(b => {
+        b.onclick = async () => {
+          await api(`/api/admin/upcoming/${b.dataset.delup}`, { method: "DELETE" });
+          await refreshAdminData();
+          renderModules();
+        };
+      });
+    }
+
+    function openModuleModal(existing) {
+      openModal(existing ? "Edit Module" : "Create New Module", `
+    <div class="form-grid-2">
+      <div class="f"><label class="f-lbl" for="mmIcon">Icon (Emoji)</label><input id="mmIcon" value="${E(existing ? existing.icon : "🔐")}"></div>
+      <div class="f"><label class="f-lbl" for="mmTitle">Title</label><input id="mmTitle" value="${E(existing ? existing.t : "")}" placeholder="e.g. Remote Work Security"></div>
+    </div>
+    <div class="f"><label class="f-lbl" for="mmDesc">Short Description</label><input id="mmDesc" value="${E(existing ? existing.d : "")}" placeholder="e.g. Safe habits for hybrid teams"></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="sec" onclick="closeModal()">Cancel</button><button type="button" id="mmSave">Save Module</button></div>
+  `, () => {
+        g("mmSave").onclick = async () => {
+          const icon = g("mmIcon").value.trim() || "📘", title = g("mmTitle").value.trim(), description = g("mmDesc").value.trim();
+          if (!title) return;
+          if (existing) {
+            await api(`/api/admin/modules/${existing.id}`, { method: "PUT", body: JSON.stringify({ icon, title, description }) });
+          } else {
+            const created = await api("/api/admin/modules", { method: "POST", body: JSON.stringify({ icon, title, description }) });
+            selectedModId = created.id;
+          }
+          await refreshAdminData();
+          closeModal();
+          renderModules();
+          showNotice("mMsg", existing ? "Module updated." : "New module created.", "ok");
+        };
+      });
+    }
+
+    function openQuestionModal(modId, existing) {
+      const q = existing || { level: "Easy", prompt: "", options: ["", "", "", ""], correctIndex: 0, explanation: "", sources: "", topic: "PF" };
+      openModal(existing ? "Edit Question" : "Add Question", `
+    <div class="f"><label class="f-lbl" for="qmText">Question Prompt</label><textarea id="qmText" rows="2">${E(q.prompt)}</textarea></div>
+    <div class="form-grid-2">
+      <div class="f"><label class="f-lbl" for="qmO0">Option A</label><input id="qmO0" value="${E(q.options[0] || "")}"></div>
+      <div class="f"><label class="f-lbl" for="qmO1">Option B</label><input id="qmO1" value="${E(q.options[1] || "")}"></div>
+      <div class="f"><label class="f-lbl" for="qmO2">Option C</label><input id="qmO2" value="${E(q.options[2] || "")}"></div>
+      <div class="f"><label class="f-lbl" for="qmO3">Option D</label><input id="qmO3" value="${E(q.options[3] || "")}"></div>
+    </div>
+    <div class="form-grid-2">
+      <div class="f"><label class="f-lbl" for="qmAns">Correct Answer</label>
+        <select id="qmAns">
+          <option value="0" ${q.correctIndex === 0 ? "selected" : ""}>Option A</option>
+          <option value="1" ${q.correctIndex === 1 ? "selected" : ""}>Option B</option>
+          <option value="2" ${q.correctIndex === 2 ? "selected" : ""}>Option C</option>
+          <option value="3" ${q.correctIndex === 3 ? "selected" : ""}>Option D</option>
+        </select>
+      </div>
+      <div class="f"><label class="f-lbl" for="qmLevel">Difficulty Level</label>
+        <select id="qmLevel">
+          <option value="Easy" ${q.level === "Easy" ? "selected" : ""}>Easy</option>
+          <option value="Medium" ${q.level === "Medium" ? "selected" : ""}>Medium</option>
+          <option value="Hard" ${q.level === "Hard" ? "selected" : ""}>Hard</option>
+        </select>
+      </div>
+    </div>
+    <div class="f"><label class="f-lbl" for="qmTopic">Topic Category</label>
+      <select id="qmTopic">${Object.entries(TOPICS).map(([k, lbl]) => `<option value="${k}" ${q.topic === k ? "selected" : ""}>${E(lbl)}</option>`).join("")}</select>
+    </div>
+    <div class="f"><label class="f-lbl" for="qmExp">Explanation (shown after submit)</label><textarea id="qmExp" rows="2">${E(q.explanation)}</textarea></div>
+    <div class="f"><label class="f-lbl" for="qmSrc">Sources (optional, one per line)</label><textarea id="qmSrc" rows="2" placeholder="Title – https://...">${E(q.sources || "")}</textarea></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="sec" onclick="closeModal()">Cancel</button><button type="button" id="qmSave">Save Question</button></div>
+  `, () => {
+        g("qmSave").onclick = async () => {
+          const prompt = g("qmText").value.trim();
+          const options = [0, 1, 2, 3].map(i => g("qmO" + i).value.trim());
+          if (!prompt || options.some(o => !o)) return;
+          const payload = {
+            level: g("qmLevel").value,
+            prompt,
+            options,
+            correctIndex: Number(g("qmAns").value),
+            explanation: g("qmExp").value.trim(),
+            sources: g("qmSrc").value.trim(),
+            topic: g("qmTopic").value
+          };
+          if (existing) await api(`/api/admin/questions/${existing.id}`, { method: "PUT", body: JSON.stringify(payload) });
+          else await api(`/api/admin/modules/${modId}/questions`, { method: "POST", body: JSON.stringify(payload) });
+          await refreshAdminData();
+          closeModal();
+          renderModules();
+          showNotice("mMsg", "Question saved.", "ok");
+        };
+      });
+    }
+
+    /* ===================== 4. FEEDBACK & SUBSCRIBERS ===================== */
+    function renderFeedback() {
+      const st = computeOrgStats();
+      const fbs = st.feedbacks.filter(f => fbModFilter === "all" || f.p === fbModFilter);
+      const avgRating = st.feedbacks.length ? (st.feedbacks.reduce((s, f) => s + (f.fb.r || 0), 0) / st.feedbacks.length).toFixed(1) : "—";
+      const diffCounts = { "Too easy": 0, "About right": 0, "Too hard": 0 };
+      st.feedbacks.forEach(f => { if (diffCounts[f.fb.d] !== undefined) diffCounts[f.fb.d]++; });
+
+      const body = `
+    <div class="page-head"><div><h1>Feedback & Email Subscribers</h1><p>Review learner ratings, difficulty feedback, and quiz alert subscribers.</p></div></div>
+    <div id="fbMsg" class="msg"></div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-lbl">Average Rating</div><div class="kpi-val">${avgRating}${avgRating !== "—" ? " / 5" : ""}</div><div class="kpi-sub">${st.feedbacks.length} total rating${st.feedbacks.length === 1 ? "" : "s"}</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Difficulty: About Right</div><div class="kpi-val">${diffCounts["About right"]}</div><div class="kpi-sub">Easy: ${diffCounts["Too easy"]} · Hard: ${diffCounts["Too hard"]}</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Alert Subscribers</div><div class="kpi-val">${st.subscribers.length}</div><div class="kpi-sub">Opted into upcoming quiz alerts</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Opt-In Rate</div><div class="kpi-val">${st.users.length ? pc(st.subscribers.length, st.users.length) + "%" : "—"}</div><div class="kpi-sub">Of ${st.users.length} registered staff</div></div>
+    </div>
+
+    <div class="split-grid eq">
+      <div class="card">
+        <div class="sec-head" style="flex-wrap:wrap">
+          <h2>Learner Feedback (${fbs.length})</h2>
+          <select id="fbModSel" style="width:auto;min-width:170px">
+            <option value="all">All modules</option>
+            ${st.modules.map(m => `<option value="${E(m.id)}" ${fbModFilter === m.id ? "selected" : ""}>${E(m.t)}</option>`).join("")}
+          </select>
+        </div>
+        ${fbs.length ? fbs.map(f => `
+          <div class="q-item">
+            <div class="q-item-head">
+              <div><strong>${E(f.user.name)}</strong> <span style="color:var(--mu);font-size:0.75rem">· ${E(f.modTitle)}</span></div>
+              <div style="display:flex;gap:6px"><span class="pill ac">★ ${f.fb.r}/5</span><span class="pill">${E(f.fb.d)}</span></div>
+            </div>
+            <p style="font-size:0.875rem;color:var(--tx-2)">${f.fb.c ? E(f.fb.c) : "<em style='color:var(--mu)'>No written comment</em>"}</p>
+            <div style="font-size:0.75rem;color:var(--mu);margin-top:6px">${fd(f.fb.at || f.at)}</div>
+          </div>`).join("") : `<p style="color:var(--mu);font-size:0.875rem">No feedback submissions yet.</p>`}
+      </div>
+
+      <div class="card">
+        <div class="sec-head" style="flex-wrap:wrap">
+          <h2>Quiz Alert Subscribers (${st.subscribers.length})</h2>
+          <div class="head-actions">
+            <button type="button" class="sec xs" id="copyEmails">📋 Copy Emails</button>
+            <button type="button" class="sec xs" id="expSubs">⬇ Export CSV</button>
+          </div>
+        </div>
+        ${st.subscribers.length ? st.subscribers.map(u => `
+          <div class="list-row">
+            <div><div style="font-weight:600">${E(u.profile.name)}</div><div style="font-size:0.75rem;color:var(--mu)">${E(u.profile.email)} · ${E(u.profile.org || "—")}</div></div>
+            <button type="button" class="ghost xs" data-unsub="${u.id}">Unsubscribe</button>
+          </div>`).join("") : `<p style="color:var(--mu);font-size:0.875rem">No users have subscribed to quiz alerts yet.</p>`}
+      </div>
+    </div>`;
+
+      renderShell("feedback", "Feedback & Alerts", body);
+
+      g("fbModSel").onchange = e => { fbModFilter = e.target.value; renderFeedback(); };
+      g("copyEmails").onclick = () => {
+        const list = st.subscribers.map(u => u.profile.email).join(", ");
+        if (!list) { showNotice("fbMsg", "No subscriber emails to copy.", "bad"); return; }
+        navigator.clipboard?.writeText(list).then(() => showNotice("fbMsg", "Subscriber emails copied to clipboard.", "ok")).catch(() => showNotice("fbMsg", list, "ok"));
+      };
+      g("expSubs").onclick = () => {
+        const rows = [["Name", "Email", "Organisation", "Role"]];
+        st.subscribers.forEach(u => rows.push([u.profile.name, u.profile.email, u.profile.org || "", u.profile.role || ""]));
+        downloadCSV("quiz-alert-subscribers.csv", rows);
+      };
+      $.querySelectorAll("[data-unsub]").forEach(b => {
+        b.onclick = async () => {
+          await api(`/api/admin/users/${b.dataset.unsub}/unsubscribe`, { method: "PUT" });
+          await refreshAdminData();
+          renderFeedback();
+          showNotice("fbMsg", "User unsubscribed from quiz alerts.", "ok");
+        };
+      });
+    }
+
+    /* ===================== INIT ===================== */
+    (async function init() {
+      try {
+        const savedTheme = localStorage.getItem("cap_theme");
+        if (savedTheme === "light" || savedTheme === "dark") document.documentElement.dataset.theme = savedTheme;
+      } catch { }
+      try {
+        await refreshAdminData();
+        navigate("overview");
+      } catch {
+        renderLogin();
+      }
+    })();
+  </script>
+</body>
+
+</html>

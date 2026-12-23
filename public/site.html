@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Cyber Awareness Portal</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --tx: #0f172a;
+  --tx-2: #334155;
+  --mu: #64748b;
+  --bd: #e2e8f0;
+  --bd-strong: #cbd5e1;
+  --ac: #1d4ed8;
+  --ac-hover: #1e40af;
+  --ac-tx: #ffffff;
+  --ac-soft: #eff6ff;
+  --ac-soft-tx: #1d4ed8;
+  --ok: #15803d;
+  --ok-bar: #16a34a;
+  --ok-soft: #dcfce7;
+  --warn: #b45309;
+  --warn-bar: #d97706;
+  --warn-soft: #fef3c7;
+  --bad: #dc2626;
+  --bad-soft: #fee2e2;
+  --sh: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --sh-md: 0 4px 12px -2px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --sidebar-w: 256px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --surface-2: #1e293b;
+    --tx: #f8fafc;
+    --tx-2: #cbd5e1;
+    --mu: #94a3b8;
+    --bd: #1e293b;
+    --bd-strong: #334155;
+    --ac: #3b82f6;
+    --ac-hover: #2563eb;
+    --ac-tx: #ffffff;
+    --ac-soft: rgba(59, 130, 246, 0.16);
+    --ac-soft-tx: #60a5fa;
+    --ok: #4ade80;
+    --ok-bar: #22c55e;
+    --ok-soft: rgba(34, 197, 94, 0.15);
+    --warn: #fbbf24;
+    --warn-bar: #f59e0b;
+    --warn-soft: rgba(245, 158, 11, 0.15);
+    --bad: #f87171;
+    --bad-soft: rgba(248, 113, 113, 0.15);
+    --sh: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --sh-md: 0 6px 20px rgba(0, 0, 0, 0.4);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #131c31;
+  --surface-2: #1e293b;
+  --tx: #f8fafc;
+  --tx-2: #cbd5e1;
+  --mu: #94a3b8;
+  --bd: #1e293b;
+  --bd-strong: #334155;
+  --ac: #3b82f6;
+  --ac-hover: #2563eb;
+  --ac-tx: #ffffff;
+  --ac-soft: rgba(59, 130, 246, 0.16);
+  --ac-soft-tx: #60a5fa;
+  --ok: #4ade80;
+  --ok-bar: #22c55e;
+  --ok-soft: rgba(34, 197, 94, 0.15);
+  --warn: #fbbf24;
+  --warn-bar: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.15);
+  --bad: #f87171;
+  --bad-soft: rgba(248, 113, 113, 0.15);
+  --sh: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --sh-md: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; min-height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--tx);
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p { margin: 0; }
+a { color: var(--ac-soft-tx); text-decoration: none; font-weight: 500; }
+a:hover { text-decoration: underline; }
+
+button {
+  font: inherit; font-weight: 600; font-size: 0.875rem; background: var(--ac); color: var(--ac-tx);
+  border: 1px solid transparent; border-radius: var(--radius-sm); padding: 9px 16px; min-height: 40px;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+button:hover:not(:disabled) { background: var(--ac-hover); color: var(--ac-tx); }
+button:active:not(:disabled) { transform: scale(0.985); }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+button.sec { background: var(--surface); color: var(--tx); border-color: var(--bd-strong); }
+button.sec:hover:not(:disabled) { background: var(--surface-2); color: var(--tx); border-color: var(--mu); }
+button.ghost { background: transparent; color: var(--mu); border-color: transparent; padding: 6px 10px; min-height: 34px; }
+button.ghost:hover:not(:disabled) { background: var(--surface-2); color: var(--tx); }
+button.link-btn { background: transparent; color: var(--ac-soft-tx); border: 0; padding: 0; min-height: auto; font-size: 0.8125rem; font-weight: 600; }
+button.link-btn:hover:not(:disabled) { background: transparent; color: var(--ac-soft-tx); text-decoration: underline; }
+button.sm { padding: 6px 12px; min-height: 34px; font-size: 0.8125rem; }
+button.full { width: 100%; }
+
+.f { margin-bottom: 16px; }
+.f-lbl-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.f-lbl { display: block; font-size: 0.8125rem; font-weight: 600; color: var(--tx); margin-bottom: 6px; }
+.f-lbl-row .f-lbl { margin-bottom: 0; }
+.f-help { font-size: 0.75rem; color: var(--mu); margin-top: 4px; }
+.input-wrap { position: relative; display: flex; align-items: center; }
+.input-icon { position: absolute; left: 12px; color: var(--mu); pointer-events: none; display: flex; align-items: center; }
+.pw-toggle { position: absolute; right: 8px; background: transparent; color: var(--mu); border: 0; padding: 4px 6px; min-height: 28px; font-size: 0.8125rem; }
+.pw-toggle:hover:not(:disabled) { background: var(--surface-2); color: var(--tx); }
+input, select, textarea {
+  width: 100%; font: inherit; font-size: 0.875rem; padding: 10px 12px; border: 1px solid var(--bd-strong);
+  border-radius: var(--radius-sm); background: var(--surface); color: var(--tx);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.input-wrap input { padding-left: 38px; }
+.input-wrap input.has-toggle { padding-right: 42px; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ac); box-shadow: 0 0 0 3px var(--ac-soft); }
+textarea { resize: vertical; }
+
+.sub-box {
+  display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px;
+  border: 1px solid var(--bd); border-radius: var(--radius-sm); background: var(--bg);
+  cursor: pointer; margin-bottom: 16px; transition: border-color 0.15s ease, background 0.15s ease;
+}
+.sub-box:hover { border-color: var(--ac); background: var(--ac-soft); }
+.sub-box input[type="checkbox"] { width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--ac); flex-shrink: 0; cursor: pointer; }
+.sub-box-text strong { display: block; font-size: 0.8125rem; color: var(--tx); }
+.sub-box-text span { display: block; font-size: 0.75rem; color: var(--mu); margin-top: 2px; }
+
+.email-preview {
+  background: var(--bg); border: 1px solid var(--bd); border-radius: var(--radius-sm);
+  padding: 12px 14px; margin-top: 10px; font-size: 0.8125rem; color: var(--tx-2);
+}
+.email-preview-meta { font-size: 0.75rem; color: var(--mu); padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--bd); }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 5px; font-size: 0.75rem; font-weight: 600;
+  padding: 3px 10px; border-radius: 999px; background: var(--surface-2); color: var(--mu); white-space: nowrap;
+}
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+.pill.ac { background: var(--ac-soft); color: var(--ac-soft-tx); }
+
+.card { background: var(--surface); border: 1px solid var(--bd); border-radius: var(--radius); padding: 20px; box-shadow: var(--sh); }
+.card.miss { border-color: var(--bad); box-shadow: 0 0 0 3px var(--bad-soft); }
+
+.bar-wrap { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--ac); border-radius: 999px; transition: width 0.3s ease; }
+.bar-fill.ok { background: var(--ok-bar); }
+.bar-fill.warn { background: var(--warn-bar); }
+.bar-fill.bad { background: var(--bad); }
+
+.msg { margin: 12px 0; font-size: 0.875rem; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--ac-soft); color: var(--ac-soft-tx); border: 1px solid transparent; }
+.msg.bad { background: var(--bad-soft); color: var(--bad); font-weight: 500; }
+.msg.ok { background: var(--ok-soft); color: var(--ok); font-weight: 500; }
+.msg:empty { display: none; }
+
+.avatar {
+  width: 36px; height: 36px; border-radius: 999px; background: var(--ac-soft); color: var(--ac-soft-tx);
+  font-weight: 700; font-size: 0.8125rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.avatar.lg { width: 72px; height: 72px; font-size: 1.5rem; }
+
+.auth-shell { min-height: 100vh; display: grid; grid-template-columns: 1fr; background: var(--bg); }
+.auth-hero {
+  display: none; background: linear-gradient(155deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%);
+  color: #ffffff; padding: 48px; flex-direction: column; justify-content: space-between;
+}
+.auth-hero-brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.125rem; }
+.auth-hero-badge { width: 40px; height: 40px; border-radius: 10px; background: rgba(255, 255, 255, 0.14); display: inline-flex; align-items: center; justify-content: center; }
+.auth-hero-content { max-width: 440px; }
+.auth-hero h1 { font-size: 2.25rem; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
+.auth-hero p { color: rgba(255, 255, 255, 0.82); font-size: 1rem; margin-bottom: 28px; }
+.auth-checks { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.auth-checks li { display: flex; align-items: center; gap: 10px; font-size: 0.9375rem; color: rgba(255, 255, 255, 0.95); }
+.auth-hero-foot { font-size: 0.8125rem; color: rgba(255, 255, 255, 0.65); }
+
+.auth-main { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 16px 40px; }
+.auth-mobile-top { width: 100%; max-width: 440px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.auth-card { width: 100%; max-width: 440px; background: var(--surface); border: 1px solid var(--bd); border-radius: 16px; padding: 28px 24px; box-shadow: var(--sh-md); }
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--surface-2); padding: 4px; border-radius: 10px; margin-bottom: 22px; }
+button.auth-tab { background: transparent; color: var(--mu); border: 0; border-radius: 7px; min-height: 36px; padding: 6px 12px; font-size: 0.875rem; font-weight: 600; }
+button.auth-tab:hover:not(:disabled) { background: transparent; color: var(--tx); }
+button.auth-tab.active, button.auth-tab.active:hover:not(:disabled) { background: var(--surface); color: var(--tx); box-shadow: var(--sh); }
+.auth-card h2 { font-size: 1.5rem; letter-spacing: -0.02em; margin-bottom: 6px; }
+.auth-card .sub { color: var(--mu); font-size: 0.875rem; margin-bottom: 20px; }
+.auth-switch { text-align: center; margin-top: 16px; font-size: 0.8125rem; color: var(--mu); }
+.auth-note { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--bd); font-size: 0.75rem; color: var(--mu); }
+
+@media (min-width: 960px) {
+  .auth-shell { grid-template-columns: 1.05fr 1fr; }
+  .auth-hero { display: flex; }
+  .auth-mobile-top { display: none; }
+  .auth-card { padding: 34px 32px; }
+}
+
+.app-shell { min-height: 100vh; display: flex; background: var(--bg); }
+.sidebar {
+  display: none; width: var(--sidebar-w); flex-shrink: 0; background: var(--surface);
+  border-right: 1px solid var(--bd); position: fixed; top: 0; bottom: 0; left: 0; flex-direction: column; z-index: 30;
+}
+.sb-brand { display: flex; align-items: center; gap: 10px; padding: 20px 20px 18px; border-bottom: 1px solid var(--bd); }
+.brand-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--ac); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.brand-text strong { display: block; font-size: 0.9375rem; line-height: 1.2; color: var(--tx); }
+.brand-text span { display: block; font-size: 0.75rem; color: var(--mu); }
+
+.sb-menu { padding: 18px 12px; flex: 1; }
+.sb-label { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; color: var(--mu); padding: 0 12px 8px; }
+button.nav-item {
+  width: 100%; justify-content: flex-start; background: transparent; color: var(--tx-2);
+  border: 0; border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 4px; font-weight: 500;
+}
+button.nav-item:hover:not(:disabled) { background: var(--surface-2); color: var(--tx); }
+button.nav-item.active, button.nav-item.active:hover:not(:disabled) { background: var(--ac-soft); color: var(--ac-soft-tx); font-weight: 600; }
+
+.sb-foot { padding: 14px 12px; border-top: 1px solid var(--bd); }
+.sb-user { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: var(--radius-sm); cursor: pointer; transition: background 0.15s ease; }
+.sb-user:hover { background: var(--surface-2); }
+.sb-user-info { min-width: 0; flex: 1; }
+.sb-user-info strong { display: block; font-size: 0.875rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb-user-info span { display: block; font-size: 0.75rem; color: var(--mu); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb-signout { width: 100%; justify-content: flex-start; margin-top: 6px; color: var(--mu); font-size: 0.8125rem; padding: 8px 10px; min-height: 36px; }
+
+.main-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-bottom: 76px; }
+.topbar {
+  position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--bd);
+  padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.topbar-mobile-brand { display: flex; align-items: center; gap: 10px; }
+.breadcrumb { display: none; font-size: 0.8125rem; color: var(--mu); align-items: center; gap: 6px; }
+.breadcrumb strong { color: var(--tx); font-weight: 600; }
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.user-chip {
+  display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; border-radius: 999px;
+  border: 1px solid var(--bd); background: var(--surface); cursor: pointer; font-size: 0.8125rem; font-weight: 600; color: var(--tx);
+}
+.user-chip .chip-name { display: none; }
+.user-chip:hover { background: var(--surface-2); }
+
+.content { width: 100%; max-width: 1160px; margin: 0 auto; padding: 20px 16px 32px; }
+
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: var(--surface);
+  border-top: 1px solid var(--bd); display: grid; grid-template-columns: repeat(5, 1fr);
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); gap: 4px;
+}
+button.bnav-btn {
+  flex-direction: column; gap: 3px; padding: 6px 4px; min-height: 52px; background: transparent;
+  color: var(--mu); border: 0; border-radius: 10px; font-size: 0.6875rem; font-weight: 600;
+}
+button.bnav-btn:hover:not(:disabled) { background: var(--surface-2); color: var(--tx); }
+button.bnav-btn.active, button.bnav-btn.active:hover:not(:disabled) { background: var(--ac-soft); color: var(--ac-soft-tx); }
+
+@media (min-width: 960px) {
+  .sidebar { display: flex; }
+  .main-wrap { margin-left: var(--sidebar-w); padding-bottom: 0; }
+  .topbar { padding: 14px 28px; }
+  .topbar-mobile-brand { display: none; }
+  .breadcrumb { display: flex; }
+  .user-chip .chip-name { display: inline; }
+  .content { padding: 28px 28px 48px; }
+  .bottom-nav { display: none; }
+}
+
+.page-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.page-head h1 { font-size: 1.5rem; letter-spacing: -0.02em; margin-bottom: 4px; }
+.page-head p { color: var(--mu); font-size: 0.875rem; }
+.head-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 24px; }
+@media (min-width: 768px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+.kpi-card { background: var(--surface); border: 1px solid var(--bd); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--sh); }
+.kpi-lbl { font-size: 0.75rem; font-weight: 600; color: var(--mu); margin-bottom: 6px; }
+.kpi-val { font-size: 1.625rem; font-weight: 700; letter-spacing: -0.02em; color: var(--tx); line-height: 1.15; }
+.kpi-sub { font-size: 0.75rem; color: var(--mu); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.split-grid { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+@media (min-width: 1024px) {
+  .split-grid { grid-template-columns: 1.7fr 1fr; }
+  .split-grid.quiz-layout { grid-template-columns: 1fr 300px; }
+}
+.sticky-col { position: sticky; top: 82px; }
+.sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.sec-head h2 { font-size: 1.0625rem; font-weight: 700; }
+
+.mod-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 640px) { .mod-grid { grid-template-columns: 1fr 1fr; } }
+.mod-card { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.mod-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.mod-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--ac-soft); color: var(--ac-soft-tx); display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+.mod-title { font-size: 1rem; font-weight: 700; margin-bottom: 2px; }
+.mod-desc { font-size: 0.8125rem; color: var(--mu); margin-bottom: 10px; }
+.mod-meta { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--mu); margin-bottom: 10px; }
+.mod-score-row { display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 6px; }
+
+.table-wrap { background: var(--surface); border: 1px solid var(--bd); border-radius: var(--radius); overflow-x: auto; box-shadow: var(--sh); }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mu); padding: 12px 16px; border-bottom: 1px solid var(--bd); background: var(--bg); }
+td { padding: 14px 16px; border-bottom: 1px solid var(--bd); font-size: 0.875rem; vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+.desktop-only { display: none; }
+.mobile-only { display: block; }
+@media (min-width: 768px) { .desktop-only { display: block; } .mobile-only { display: none; } }
+
+.q-card { margin-bottom: 16px; }
+.q-num { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; color: var(--mu); text-transform: uppercase; margin-bottom: 8px; }
+.q-text { font-size: 1rem; font-weight: 600; margin-bottom: 14px; line-height: 1.45; }
+label.opt {
+  display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1.5px solid var(--bd);
+  border-radius: var(--radius-sm); margin-bottom: 8px; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
+}
+label.opt:last-of-type { margin-bottom: 0; }
+label.opt:hover { border-color: var(--ac); background: var(--ac-soft); }
+label.opt input { width: auto; margin: 3px 0 0; accent-color: var(--ac); flex-shrink: 0; }
+label.opt.ok { border-color: var(--ok-bar); background: var(--ok-soft); color: var(--ok); font-weight: 500; }
+label.opt.bad { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+
+.exp { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--bg); border-left: 3px solid var(--ac); font-size: 0.8125rem; color: var(--tx-2); }
+.exp.hidden { display: none; }
+
+.q-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+button.q-pill {
+  width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--bd-strong); background: var(--surface);
+  color: var(--tx-2); font-weight: 600; font-size: 0.8125rem; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; min-height: 34px;
+}
+button.q-pill:hover:not(:disabled) { background: var(--surface-2); color: var(--tx); }
+button.q-pill.done, button.q-pill.done:hover:not(:disabled) { background: var(--ac); color: #fff; border-color: var(--ac); }
+
+.res-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+.res-score-box { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.res-big { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+
+.list-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--bd); }
+.list-row:first-child { padding-top: 0; }
+.list-row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 0 16px; }
+@media (min-width: 640px) { .form-grid-2 { grid-template-columns: 1fr 1fr; } }
+.profile-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.profile-banner-left { display: flex; align-items: center; gap: 16px; }
+button:focus-visible, a:focus-visible, .q-pill:focus-visible, label.opt:focus-within { outline: 2px solid var(--ac); outline-offset: 2px; }
+@media print { .sidebar, .topbar, .bottom-nav, .no-print { display: none !important; } .main-wrap { margin: 0 !important; } }
+
+/* === THREAT DESK RADAR & BRIEF === */
+.rad-wrap { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center; margin-bottom: 24px; }
+@media (min-width: 960px) { .rad-wrap { grid-template-columns: 1fr 420px; } }
+.rad-box {
+  position: relative; aspect-ratio: 1; width: 100%; max-width: 420px; margin: 0 auto; border-radius: 50%;
+  background: radial-gradient(circle, #0d2d4d 0%, #0a2540 100%); border: 1px solid #1f4b78; overflow: hidden;
+}
+.rad-sweep {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(143, 211, 255, 0.28), rgba(143, 211, 255, 0) 65deg, transparent 360deg);
+  animation: radSpin 6s linear infinite; pointer-events: none;
+}
+@keyframes radSpin { to { transform: rotate(360deg); } }
+.rad-box svg { position: relative; z-index: 2; width: 100%; height: 100%; display: block; }
+.rad-blip { cursor: pointer; }
+.rad-blip circle.c { transition: r 0.15s; }
+.rad-blip:hover circle.c { r: 9; }
+.rad-ping { animation: radPing 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes radPing { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(3); } }
+.rad-tip {
+  position: absolute; z-index: 5; pointer-events: none; background: #fff; color: #06203a; border-radius: 8px;
+  padding: 6px 10px; font-size: 0.75rem; font-weight: 700; max-width: 220px;
+  transform: translate(-50%, -125%); opacity: 0; transition: opacity 0.15s;
+}
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+button.chip {
+  background: var(--surface); color: var(--tx-2); border: 1px solid var(--bd-strong);
+  border-radius: 999px; padding: 5px 13px; min-height: 32px; font-size: 0.8125rem;
+}
+button.chip.on { background: var(--ac); color: #fff; border-color: var(--ac); }
+.brief-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+@media (min-width: 640px) { .brief-facts { grid-template-columns: repeat(4, 1fr); } }
+.brief-fact { background: var(--bg); border: 1px solid var(--bd); border-radius: var(--radius-sm); padding: 12px; }
+.brief-fact b { display: block; font-size: 1.25rem; color: var(--tx); }
+.brief-fact span { font-size: 0.75rem; color: var(--mu); }
+.brief-tl { list-style: none; padding: 0; margin: 10px 0 0; border-left: 2px solid var(--ac); padding-left: 16px; }
+.brief-tl li { margin-bottom: 12px; font-size: 0.875rem; color: var(--tx-2); }
+.brief-tl b { display: block; color: var(--ac-soft-tx); font-size: 0.8125rem; }
+</style>
+</head>
+<body>
+<div id="app">
+  <p style="padding:24px;color:var(--mu)">Loading…</p>
+  <noscript><p style="padding:24px">This portal needs JavaScript enabled to run.</p></noscript>
+</div>
+
+<script>
+const T = {
+  PH: ["Phishing & email", "Check the sender, links and attachments before acting, and report suspicious emails."],
+  PW: ["Passwords & MFA", "Use unique passphrases, a password manager and MFA on every account."],
+  MW: ["Malware & backups", "Never open unexpected files, and keep tested offline backups."],
+  NW: ["Networks & updates", "Avoid public WiFi for sensitive logins and install updates promptly."],
+  SE: ["Social engineering", "Verify callers and messages through a known channel; never share codes or passwords."],
+  PF: ["Payment fraud", "Confirm payment or bank-detail changes by phone on a known number."],
+  PD: ["Physical & devices", "Politely challenge strangers and never plug in unknown USB drives."]
+};
+
+const CATS = {
+  cyber: { n: "Cyber attacks & breaches", s: "Cyber", c: "#8fd3ff" },
+  fraud: { n: "Fraud & scams", s: "Fraud", c: "#ff5c8a" },
+  geo: { n: "Geopolitical & physical", s: "Geopolitical", c: "#c9b6ff" },
+  nature: { n: "Natural hazards", s: "Natural", c: "#7fe0b0" }
+};
+const ST = { live: "Live", upcoming: "Upcoming", past: "Past" };
+let rCat = "all", rSt = "all";
+
+const AVATAR_COLORS = [
+  ["#eff6ff", "#1d4ed8"],
+  ["#dcfce7", "#15803d"],
+  ["#fef3c7", "#b45309"],
+  ["#f3e8ff", "#7e22ce"],
+  ["#fce7f3", "#be185d"]
+];
+
+let P = [];       // Manual Training Modules from MySQL (/api/portal-data)
+let THREATS = []; // Threat Desk AI feed from /api/threat-feed (or /items.json)
+let UPCOMING_QUIZZES = [];
+let PASS = 80;
+let DRAW = 7;
+let mine = { profile: null, attempts: [] };
+let lastOrd = {};
+
+const $ = document.getElementById("app");
+const L = "ABCD";
+const g = i => document.getElementById(i);
+const E = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pc = (c, n) => n ? Math.round(100 * c / n) : 0;
+const nq = p => p.q.length;
+const passed = id => (mine.attempts || []).some(a => a.p === id && pc(a.s, a.t) >= PASS);
+const fd = t => new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+const initials = n => (n || "U").trim().split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
+const firstName = n => (n || "").trim().split(/\s+/)[0] || "there";
+
+function formatSources(src) {
+  if (!src) return "";
+  return String(src)
+    .split(/\n+/)
+    .map(line => line.trim())
+    .filter(Boolean)
+    .map(line => {
+      const m = line.match(/(https?:\/\/\S+)/);
+      if (!m) return `<div>• ${E(line)}</div>`;
+      const url = m[1];
+      const label = line.replace(url, "").replace(/[–—-]\s*$/, "").trim() || url;
+      return `<div>• <a href="${E(url)}" target="_blank" rel="noopener noreferrer">${E(label)} ↗</a></div>`;
+    })
+    .join("");
+}
+
+function levelPill(lvl) {
+  const cls = lvl === "Easy" ? "ok" : (lvl === "Hard" ? "bad" : "warn");
+  return `<span class="pill ${cls}">${E(lvl || "Easy")}</span>`;
+}
+async function api(url, opts = {}) {
+  const res = await fetch(url, {
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
+    ...opts
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || "Request failed");
+  return data;
+}
+
+async function loadPortalData() {
+  const data = await api("/api/portal-data");
+  P = data.modules || [];
+  UPCOMING_QUIZZES = data.upcoming || [];
+  PASS = data.settings?.passMark || 80;
+  DRAW = data.settings?.drawCount || 7;
+}
+
+async function loadThreatFeed() {
+  try {
+    const data = await api("/api/threat-feed");
+    THREATS = Array.isArray(data) ? data : [];
+    return;
+  } catch (e) {}
+  try {
+    const res = await fetch("items.json", { credentials: "same-origin", cache: "no-cache" });
+    if (res.ok) {
+      const data = await res.json();
+      THREATS = Array.isArray(data) ? data : [];
+      return;
+    }
+  } catch (e) {}
+  THREATS = [];
+}
+
+async function refreshMe() {
+  const data = await api("/api/me");
+  mine = { profile: data.profile, attempts: data.attempts || [] };
+}
+
+const msg = (id, t, type = "") => {
+  const e = g(id);
+  if (e) { e.className = "msg" + (type ? " " + type : ""); e.textContent = t; }
+};
+
+const shuffle = a => {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
+function shuffleDifferent(len, prevOrder) {
+  const base = Array.from({ length: len }, (_, j) => j);
+  let next = shuffle(base);
+  if (Array.isArray(prevOrder) && prevOrder.length === len && len > 1) {
+    let tries = 0;
+    while (next.every((v, idx) => v === prevOrder[idx]) && tries < 10) { next = shuffle(base); tries++; }
+    if (next.every((v, idx) => v === prevOrder[idx])) [next[0], next[1]] = [next[1], next[0]];
+  }
+  return next;
+}
+
+function isDarkMode() {
+  return document.documentElement.dataset.theme === "dark" ||
+    (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+}
+function toggleTheme() {
+  const next = isDarkMode() ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("cap_theme", next); } catch (e) {}
+  const btn = g("thBtn");
+  if (btn) btn.textContent = next === "dark" ? "☀️" : "🌙";
+}
+
+function avatarStyle() {
+  const idx = (mine.profile && typeof mine.profile.avatarIdx === "number") ? mine.profile.avatarIdx : 0;
+  const [bg, fg] = AVATAR_COLORS[idx % AVATAR_COLORS.length];
+  return `background:${bg};color:${fg}`;
+}
+
+function getStats() {
+  const A = mine.attempts || [];
+  const completedCount = P.filter(p => passed(p.id)).length;
+  const avg = A.length ? Math.round(A.reduce((x, a) => x + pc(a.s, a.t), 0) / A.length) : 0;
+  let bestScore = 0, bestMod = "No attempts yet";
+  A.forEach(a => {
+    const s = pc(a.s, a.t);
+    if (s >= bestScore) {
+      bestScore = s;
+      const m = P.find(x => x.id === a.p);
+      bestMod = m ? m.t : a.p;
+    }
+  });
+  const ag = {};
+  A.forEach(a => Object.entries(a.tp || {}).forEach(([k, [c, n]]) => {
+    ag[k] = ag[k] || [0, 0]; ag[k][0] += c; ag[k][1] += n;
+  }));
+  const ks = Object.keys(ag).filter(k => T[k]);
+  const focus = ks.filter(k => pc(...ag[k]) < 60);
+  const lastAt = A.length ? fd(A[A.length - 1].at) : "No attempts";
+  return { A, completedCount, avg, bestScore, bestMod, ag, ks, focus, lastAt };
+}
+
+function csv() {
+  if (!mine.attempts.length) { msg("hm", "No attempts to export yet.", "bad"); return; }
+  const r = [["Paper", "Score", "Total", "Percent", "Date"]];
+  mine.attempts.forEach(a => {
+    const p = P.find(x => x.id === a.p);
+    r.push([p ? p.t : a.p, a.s, a.t, pc(a.s, a.t), new Date(a.at).toISOString()]);
+  });
+  const txt = r.map(x => x.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\r\n");
+  const u = URL.createObjectURL(new Blob(["\ufeff" + txt], { type: "text/csv;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = u; a.download = "my-cyber-results.csv"; a.style.display = "none";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 4000);
+}
+
+function bindPwToggles() {
+  $.querySelectorAll("[data-pw-toggle]").forEach(btn => {
+    btn.onclick = () => {
+      const inp = g(btn.dataset.pwToggle);
+      if (!inp) return;
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      btn.textContent = show ? "Hide" : "Show";
+    };
+  });
+}
+
+/* ===================== SHELL ===================== */
+function renderShell(activeNav, breadcrumbHtml, bodyHtml) {
+  window.onbeforeunload = null;
+  const pr = mine.profile || {};
+  const initStr = initials(pr.name);
+  const avSt = avatarStyle();
+  const orgRole = [pr.org, pr.role].filter(Boolean).join(" · ");
+
+  $.innerHTML = `
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <span class="brand-icon">🛡️</span>
+        <div class="brand-text"><strong>Cyber Awareness</strong><span>Training Portal</span></div>
+      </div>
+      <div class="sb-menu">
+        <div class="sb-label">MENU</div>
+        <button type="button" class="nav-item ${activeNav === "dashboard" ? "active" : ""}" data-nav="dashboard">▦ Dashboard</button>
+        <button type="button" class="nav-item ${activeNav === "radar" ? "active" : ""}" data-nav="radar">📡 Threat Radar</button>
+        <button type="button" class="nav-item ${activeNav === "modules" ? "active" : ""}" data-nav="modules">📖 Training Modules</button>
+        <button type="button" class="nav-item ${activeNav === "report" ? "active" : ""}" data-nav="report">📊 My Report</button>
+      </div>
+      <div class="sb-foot">
+        <div class="sb-user" data-nav="profile" title="View profile">
+          <span class="avatar" style="${avSt}">${E(initStr)}</span>
+          <div class="sb-user-info"><strong>${E(pr.name || "")}</strong><span>${E(orgRole)}</span></div>
+        </div>
+        <button type="button" class="ghost sb-signout" id="so">→ Sign out</button>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-mobile-brand">
+          <span class="brand-icon" style="width:32px;height:32px;font-size:0.95rem">🛡️</span>
+          <div class="brand-text"><strong>Cyber Awareness</strong><span>Training Portal</span></div>
+        </div>
+        <div class="breadcrumb">${breadcrumbHtml}</div>
+        <div class="topbar-right">
+          <button type="button" class="ghost sm" id="thBtn" aria-label="Toggle theme">${isDarkMode() ? "☀️" : "🌙"}</button>
+          <div class="user-chip" data-nav="profile">
+            <span class="avatar" style="width:28px;height:28px;font-size:0.75rem;${avSt}">${E(initStr)}</span>
+            <span class="chip-name">${E(pr.name || "")}</span>
+          </div>
+        </div>
+      </header>
+      <main class="content">${bodyHtml}</main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <button type="button" class="bnav-btn ${activeNav === "dashboard" ? "active" : ""}" data-nav="dashboard"><span>▦</span>Dashboard</button>
+      <button type="button" class="bnav-btn ${activeNav === "radar" ? "active" : ""}" data-nav="radar"><span>📡</span>Radar</button>
+      <button type="button" class="bnav-btn ${activeNav === "modules" ? "active" : ""}" data-nav="modules"><span>📖</span>Modules</button>
+      <button type="button" class="bnav-btn ${activeNav === "report" ? "active" : ""}" data-nav="report"><span>📊</span>My Report</button>
+      <button type="button" class="bnav-btn ${activeNav === "profile" ? "active" : ""}" data-nav="profile"><span>👤</span>Profile</button>
+    </nav>
+  </div>`;
+
+  g("thBtn").onclick = toggleTheme;
+  g("so").onclick = async () => { await api("/api/auth/logout", { method: "POST" }).catch(() => {}); welcome("login"); };
+  $.querySelectorAll("[data-nav]").forEach(el => {
+    el.onclick = () => {
+      const dest = el.dataset.nav;
+      if (dest === "dashboard") home();
+      else if (dest === "radar") radarPage();
+      else if (dest === "modules") modulesPage();
+      else if (dest === "report") report();
+      else if (dest === "profile") profilePage();
+    };
+  });
+}
+
+/* ===================== 1. AUTH ===================== */
+function welcome(mode = "login", prefillEmail = "", noticeText = "", noticeType = "") {
+  mine = { profile: null, attempts: [] };
+  const isLogin = mode === "login", isSignup = mode === "signup", isForgot = mode === "forgot";
+
+  let cardInner = "";
+  if (isLogin) {
+    cardInner = `
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" id="tabLogin">Log in</button>
+        <button type="button" class="auth-tab" id="tabSignup">Sign up</button>
+      </div>
+      <h2>Welcome back</h2>
+      <p class="sub">Sign in with your work email and password to continue your training.</p>
+      <div class="f">
+        <label class="f-lbl" for="lem">Work email</label>
+        <div class="input-wrap"><span class="input-icon">✉️</span><input id="lem" type="email" autocomplete="email" placeholder="alex@company.com" value="${E(prefillEmail)}"></div>
+      </div>
+      <div class="f">
+        <div class="f-lbl-row">
+          <label class="f-lbl" for="lpw">Password</label>
+          <button type="button" class="link-btn" id="goForgot">Forgot password?</button>
+        </div>
+        <div class="input-wrap">
+          <span class="input-icon">🔑</span>
+          <input id="lpw" type="password" class="has-toggle" autocomplete="current-password" placeholder="Enter your password">
+          <button type="button" class="pw-toggle" data-pw-toggle="lpw">Show</button>
+        </div>
+      </div>
+      <div id="err" class="msg" role="alert"></div>
+      <button id="loginBtn" class="full">Log in →</button>
+      <div class="auth-switch">Don't have an account? <button type="button" class="link-btn" id="swSignup">Sign up</button></div>
+      <div class="auth-note">🔒 Connected to MySQL database</div>
+    `;
+  } else if (isSignup) {
+    cardInner = `
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab" id="tabLogin">Log in</button>
+        <button type="button" class="auth-tab active" id="tabSignup">Sign up</button>
+      </div>
+      <h2>Create your account</h2>
+      <p class="sub">Enter your details to start your cyber awareness training.</p>
+      <div class="f">
+        <label class="f-lbl" for="nm">Full name</label>
+        <div class="input-wrap"><span class="input-icon">👤</span><input id="nm" autocomplete="name" placeholder="e.g. Alex Taylor"></div>
+      </div>
+      <div class="f">
+        <label class="f-lbl" for="em">Work email</label>
+        <div class="input-wrap"><span class="input-icon">✉️</span><input id="em" type="email" autocomplete="email" placeholder="alex@company.com" value="${E(prefillEmail)}"></div>
+      </div>
+      <div class="form-grid-2">
+        <div class="f"><label class="f-lbl" for="og">Organisation / team</label><div class="input-wrap"><span class="input-icon">🏢</span><input id="og" placeholder="e.g. Operations"></div></div>
+        <div class="f"><label class="f-lbl" for="rl">Role (optional)</label><div class="input-wrap"><span class="input-icon">💼</span><input id="rl" placeholder="e.g. Team Lead"></div></div>
+      </div>
+      <div class="f">
+        <label class="f-lbl" for="spw">Password</label>
+        <div class="input-wrap"><span class="input-icon">🔑</span><input id="spw" type="password" class="has-toggle" autocomplete="new-password" placeholder="At least 10 characters"><button type="button" class="pw-toggle" data-pw-toggle="spw">Show</button></div>
+      </div>
+      <div class="f">
+        <label class="f-lbl" for="spw2">Confirm password</label>
+        <div class="input-wrap"><span class="input-icon">🔑</span><input id="spw2" type="password" class="has-toggle" autocomplete="new-password" placeholder="Re-enter password"><button type="button" class="pw-toggle" data-pw-toggle="spw2">Show</button></div>
+      </div>
+      <label class="sub-box" for="subQuiz">
+        <input type="checkbox" id="subQuiz" checked>
+        <span class="sub-box-text"><strong>Subscribe to upcoming quiz alerts</strong><span>Receive email notifications whenever new cyber awareness quizzes are released.</span></span>
+      </label>
+      <div id="err" class="msg" role="alert"></div>
+      <button id="go" class="full">Create Account →</button>
+      <div class="auth-switch">Already have an account? <button type="button" class="link-btn" id="swLogin">Log in</button></div>
+    `;
+  } else if (isForgot) {
+    cardInner = `
+      <div style="margin-bottom:14px"><button type="button" class="link-btn" id="backLogin">← Back to Log in</button></div>
+      <h2>Reset password</h2>
+      <p class="sub">Request a 6-digit reset code, then enter it with your new password.</p>
+      <div class="f">
+        <label class="f-lbl" for="fem">Registered work email</label>
+        <div class="input-wrap"><span class="input-icon">✉️</span><input id="fem" type="email" autocomplete="email" placeholder="alex@company.com" value="${E(prefillEmail)}"></div>
+      </div>
+      <div class="f">
+        <button type="button" id="reqCodeBtn" class="sec full">Send Reset Code</button>
+      </div>
+      <div class="f">
+        <label class="f-lbl" for="fcode">6-digit reset code</label>
+        <div class="input-wrap"><span class="input-icon">#️⃣</span><input id="fcode" inputmode="numeric" placeholder="Enter 6-digit code"></div>
+      </div>
+      <div class="f">
+        <label class="f-lbl" for="fpw">New password</label>
+        <div class="input-wrap"><span class="input-icon">🔑</span><input id="fpw" type="password" class="has-toggle" autocomplete="new-password" placeholder="At least 10 characters"><button type="button" class="pw-toggle" data-pw-toggle="fpw">Show</button></div>
+      </div>
+      <div class="f">
+        <label class="f-lbl" for="fpw2">Confirm new password</label>
+        <div class="input-wrap"><span class="input-icon">🔑</span><input id="fpw2" type="password" class="has-toggle" autocomplete="new-password" placeholder="Re-enter new password"><button type="button" class="pw-toggle" data-pw-toggle="fpw2">Show</button></div>
+      </div>
+      <div id="err" class="msg" role="alert"></div>
+      <button id="forgotBtn" class="full">Reset Password</button>
+    `;
+  }
+
+  $.innerHTML = `
+  <div class="auth-shell">
+    <section class="auth-hero">
+      <div class="auth-hero-brand"><span class="auth-hero-badge">🛡️</span><span>Cyber Awareness Portal</span></div>
+      <div class="auth-hero-content">
+        <h1>Build a security-aware workforce.</h1>
+        <p>Short, practical training on the threats your people actually face — phishing, fraud, weak passwords and social engineering.</p>
+        <ul class="auth-checks">
+          <li>✓ Live NZ Threat Radar & sourced briefs</li>
+          <li>✓ Clear explanations for every answer once you submit</li>
+          <li>✓ Personal progress report with CSV export</li>
+        </ul>
+      </div>
+      <div class="auth-hero-foot">© 2026 Cyber Awareness Portal. All rights reserved.</div>
+    </section>
+    <section class="auth-main">
+      <div class="auth-mobile-top">
+        <div class="topbar-mobile-brand"><span class="brand-icon" style="width:34px;height:34px">🛡️</span><div class="brand-text"><strong>Cyber Awareness</strong><span>Training Portal</span></div></div>
+        <button type="button" class="ghost sm" id="thBtn">${isDarkMode() ? "☀️" : "🌙"}</button>
+      </div>
+      <div class="auth-card">${cardInner}</div>
+    </section>
+  </div>`;
+
+  if (g("thBtn")) g("thBtn").onclick = toggleTheme;
+  bindPwToggles();
+  if (noticeText) msg("err", noticeText, noticeType);
+
+  if (g("tabLogin")) g("tabLogin").onclick = () => welcome("login");
+  if (g("tabSignup")) g("tabSignup").onclick = () => welcome("signup");
+  if (g("swSignup")) g("swSignup").onclick = () => welcome("signup");
+  if (g("swLogin")) g("swLogin").onclick = () => welcome("login");
+  if (g("backLogin")) g("backLogin").onclick = () => welcome("login");
+  if (g("goForgot")) g("goForgot").onclick = () => welcome("forgot", g("lem") ? g("lem").value.trim() : "");
+
+  if (isLogin) {
+    $.querySelectorAll("input").forEach(i => i.addEventListener("keydown", e => { if (e.key === "Enter") g("loginBtn").click(); }));
+    g("loginBtn").onclick = async () => {
+      const email = g("lem").value.trim(), password = g("lpw").value;
+      if (!email || !password) { msg("err", "Please enter your work email and password.", "bad"); return; }
+      try {
+        await api("/api/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
+        await Promise.all([loadPortalData(), loadThreatFeed(), refreshMe()]);
+        home();
+      } catch (e) { msg("err", e.message, "bad"); }
+    };
+  } else if (isSignup) {
+    $.querySelectorAll("input").forEach(i => i.addEventListener("keydown", e => { if (e.key === "Enter") g("go").click(); }));
+    g("go").onclick = async () => {
+      const name = g("nm").value.trim(), email = g("em").value.trim(), org = g("og").value.trim(), role = g("rl").value.trim();
+      const password = g("spw").value, pw2 = g("spw2").value, subscribed = !!g("subQuiz").checked;
+      if (!name || !email || !org) { msg("err", "Please enter your name, work email, and organisation.", "bad"); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg("err", "Please enter a valid email address.", "bad"); return; }
+      if (password.length < 10) { msg("err", "Password must be at least 10 characters long.", "bad"); return; }
+      if (password !== pw2) { msg("err", "Passwords do not match.", "bad"); return; }
+      try {
+        await api("/api/auth/signup", { method: "POST", body: JSON.stringify({ name, email, org, role, password, subscribed }) });
+        await Promise.all([loadPortalData(), loadThreatFeed(), refreshMe()]);
+        home();
+      } catch (e) { msg("err", e.message, "bad"); }
+    };
+  } else if (isForgot) {
+    $.querySelectorAll("input").forEach(i => i.addEventListener("keydown", e => { if (e.key === "Enter") g("forgotBtn").click(); }));
+    g("reqCodeBtn").onclick = async () => {
+      const email = g("fem").value.trim();
+      if (!email) { msg("err", "Please enter your registered email first.", "bad"); return; }
+      try {
+        const res = await api("/api/auth/request-reset", { method: "POST", body: JSON.stringify({ email }) });
+        msg("err", res.message, "ok");
+      } catch (e) { msg("err", e.message, "bad"); }
+    };
+    g("forgotBtn").onclick = async () => {
+      const email = g("fem").value.trim(), code = g("fcode").value.trim();
+      const newPassword = g("fpw").value, pw2 = g("fpw2").value;
+      if (!email || !code) { msg("err", "Please enter your email and 6-digit reset code.", "bad"); return; }
+      if (newPassword.length < 10) { msg("err", "New password must be at least 10 characters.", "bad"); return; }
+      if (newPassword !== pw2) { msg("err", "Passwords do not match.", "bad"); return; }
+      try {
+        await api("/api/auth/reset-password", { method: "POST", body: JSON.stringify({ email, code, newPassword }) });
+        welcome("login", email, "Password updated! You can now log in.", "ok");
+      } catch (e) { msg("err", e.message, "bad"); }
+    };
+  }
+}
+
+/* ===================== MODULE CARD HELPER (MANUAL MYSQL MODULES) ===================== */
+function moduleCardHtml(p) {
+  const attempts = mine.attempts.filter(x => x.p === p.id);
+  const done = attempts.length > 0;
+  const best = done ? Math.max(...attempts.map(x => pc(x.s, x.t))) : 0;
+  const barCls = best >= 80 ? "ok" : (best >= 60 ? "warn" : "bad");
+
+  return `
+  <div class="card mod-card">
+    <div>
+      <div class="mod-top">
+        <span class="mod-icon">${E(p.icon)}</span>
+        <span class="pill ${passed(p.id) ? "ok" : (done ? "warn" : "")}">${passed(p.id) ? "Passed" : (done ? "In progress" : "Not started")}</span>
+      </div>
+      <div class="mod-title">${E(p.t)}</div>
+      <div class="mod-desc">${E(p.d)}</div>
+      <div class="mod-meta">⏱ ${nq(p)} questions · ~${Math.ceil(nq(p) * 0.7)} min</div>
+      ${done ? `
+        <div class="mod-score-row">
+          <span style="color:var(--mu)">Best score · ${attempts.length} attempt${attempts.length > 1 ? "s" : ""}</span>
+          <strong>${best}%</strong>
+        </div>
+        <div class="bar-wrap"><div class="bar-fill ${barCls}" style="width:${best}%"></div></div>
+      ` : `<div style="font-size:0.75rem;color:var(--mu);padding-top:4px">No attempts yet</div>`}
+    </div>
+    <button class="${done ? "sec" : ""} full" data-p="${E(p.id)}">${done ? "Retake Module" : "Start Module"}</button>
+  </div>`;
+}
+
+/* ===================== THREAT CARD HELPER (AI FEED items.json) ===================== */
+function threatCardHtml(it) {
+  const catInfo = CATS[it.cat] || CATS.cyber;
+  const totalQs = Array.isArray(it.levels) ? it.levels.reduce((sum, lv) => sum + ((lv.qs || []).length), 0) : 0;
+  return `
+  <div class="card mod-card">
+    <div>
+      <div class="mod-top">
+        <span class="pill ac">${E(catInfo.s)}</span>
+        <span class="pill ${it.status === "live" ? "bad" : (it.status === "upcoming" ? "warn" : "")}">${E(ST[it.status] || it.status || "Past")}</span>
+      </div>
+      <div class="mod-title">${E(it.title)}</div>
+      <div class="mod-desc">${E(it.headline || "")}</div>
+      <div class="mod-meta">${E(it.region || "New Zealand")} · ${E(it.period || "")}${totalQs ? ` · ${totalQs} questions` : ""}</div>
+    </div>
+    <button class="full" data-tid="${E(it.id)}">Open Brief →</button>
+  </div>`;
+}
+
+/* ===================== 2. DASHBOARD ===================== */
+function home() {
+  const st = getStats();
+  const pr = mine.profile || {};
+  const recent = st.A.slice().reverse().slice(0, 4);
+
+  const subCard = pr.subscribed ? `
+    <div class="card" style="border-color:var(--ac)">
+      <div class="sec-head" style="margin-bottom:8px"><h2>✉️ Upcoming Quiz Alerts</h2><span class="pill ac">Subscribed</span></div>
+      <p style="font-size:0.8125rem;color:var(--mu)">You're subscribed to email updates at <strong>${E(pr.email || "")}</strong>.</p>
+      <div class="email-preview">
+        <div class="email-preview-meta"><strong>Subject:</strong> New Cyber Awareness Quizzes Coming Soon!<br><strong>To:</strong> ${E(pr.email || "")}</div>
+        Hi ${E(firstName(pr.name))}, new training quizzes are on the way:
+        <ul style="margin:6px 0 0 18px;padding:0">
+          ${UPCOMING_QUIZZES.map(u => `<li><strong>${E(u.title)}</strong> (${E(u.release)})</li>`).join("") || "<li>Check back soon for new releases.</li>"}
+        </ul>
+      </div>
+    </div>
+  ` : `
+    <div class="card">
+      <div class="sec-head" style="margin-bottom:8px"><h2>✉️ Upcoming Quiz Alerts</h2><span class="pill">Not subscribed</span></div>
+      <p style="font-size:0.8125rem;color:var(--mu);margin-bottom:12px">Want email notifications when new quizzes are released?</p>
+      <button type="button" class="sec sm full" id="quickSub">Subscribe to Email Alerts</button>
+    </div>
+  `;
+
+  const body = `
+    <div class="page-head">
+      <div><h1>Welcome back, ${E(firstName(pr.name))}</h1><p>Passed ${st.completedCount} of ${P.length} modules (${PASS}% needed to pass).</p></div>
+      <div class="head-actions">
+        <button type="button" class="sec" id="goRadar">📡 Threat Radar</button>
+        <button type="button" class="sec" id="ex">⬇ Export Results (CSV)</button>
+        <button type="button" id="mr">📊 View My Report</button>
+      </div>
+    </div>
+    <div id="hm" class="msg" role="status"></div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-lbl">Modules passed</div><div class="kpi-val">${st.completedCount}/${P.length}</div><div class="kpi-sub">${pc(st.completedCount, P.length)}% of programme</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Average score</div><div class="kpi-val">${st.A.length ? st.avg + "%" : "—"}</div><div class="kpi-sub">Across ${st.A.length} attempt${st.A.length === 1 ? "" : "s"}</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Best score</div><div class="kpi-val">${st.A.length ? st.bestScore + "%" : "—"}</div><div class="kpi-sub">${E(st.bestMod)}</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Total attempts</div><div class="kpi-val">${st.A.length}</div><div class="kpi-sub">Last: ${st.lastAt}</div></div>
+    </div>
+
+    <div class="split-grid">
+      <div>
+        <div class="sec-head"><h2>Training Modules</h2><a href="#" id="viewAll">View all modules →</a></div>
+        <div class="mod-grid">${P.map(moduleCardHtml).join("")}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        ${subCard}
+        <div class="card">
+          <div class="sec-head" style="margin-bottom:12px"><h2>Priority focus areas</h2></div>
+          ${st.focus.length ? st.focus.map(k => {
+            const pct = pc(...st.ag[k]);
+            return `<div style="margin-bottom:12px">
+              <div style="display:flex;justify-content:space-between;font-size:0.8125rem;font-weight:600;margin-bottom:4px"><span>${T[k][0]}</span><span style="color:var(--bad)">${pct}%</span></div>
+              <div class="bar-wrap"><div class="bar-fill bad" style="width:${pct}%"></div></div>
+            </div>`;
+          }).join("") : `<p style="font-size:0.8125rem;color:var(--mu)">${st.A.length ? "Great work — no topics are currently below 60%." : "Complete a module to see your priority focus areas."}</p>`}
+        </div>
+        <div class="card">
+          <div class="sec-head" style="margin-bottom:12px"><h2>Recent activity</h2></div>
+          ${recent.length ? recent.map(a => {
+            const m = P.find(x => x.id === a.p) || { t: a.p };
+            const s = pc(a.s, a.t);
+            return `<div class="list-row"><div><div style="font-weight:600;font-size:0.8125rem">${E(m.t)}</div><div style="font-size:0.75rem;color:var(--mu)">${fd(a.at)}</div></div><span class="pill ${s >= 80 ? "ok" : (s >= 60 ? "warn" : "bad")}">${s}%</span></div>`;
+          }).join("") : `<p style="font-size:0.8125rem;color:var(--mu)">No attempts recorded yet.</p>`}
+        </div>
+      </div>
+    </div>`;
+
+  renderShell("dashboard", `<span>Home</span> / <strong>Dashboard</strong>`, body);
+  g("goRadar").onclick = radarPage;
+  g("ex").onclick = csv;
+  g("mr").onclick = report;
+  g("viewAll").onclick = e => { e.preventDefault(); modulesPage(); };
+  if (g("quickSub")) {
+    g("quickSub").onclick = async () => {
+      try {
+        await api("/api/me", { method: "PUT", body: JSON.stringify({ ...pr, subscribed: true }) });
+        await refreshMe();
+        home();
+        msg("hm", "Subscribed! You will now receive email alerts for upcoming quizzes.", "ok");
+      } catch (e) { msg("hm", e.message, "bad"); }
+    };
+  }
+  $.querySelectorAll("[data-p]").forEach(b => b.onclick = () => lesson(P.find(p => p.id === b.dataset.p)));
+}
+
+/* ===================== 2B. THREAT RADAR (USES THREATS ONLY) ===================== */
+function radarPage() {
+  const list = THREATS.filter(i =>
+    (rCat === "all" || (i.cat || "cyber") === rCat) &&
+    (rSt === "all" || (i.status || "past") === rSt)
+  );
+  const cnt = st => THREATS.filter(i => (i.status || "past") === st).length;
+
+  const body = `
+    <div class="rad-wrap">
+      <div>
+        <div class="page-head" style="margin-bottom:14px">
+          <div>
+            <h1>Threat Desk Radar</h1>
+            <p>Live AI-updated radar of cyber, fraud, geopolitical, and natural-hazard threats affecting New Zealand (sourced from <code>items.json</code>).</p>
+          </div>
+        </div>
+        <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px">
+          <div class="kpi-card"><div class="kpi-lbl">Live</div><div class="kpi-val" style="color:var(--bad)">${cnt("live")}</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Upcoming</div><div class="kpi-val" style="color:var(--ac-soft-tx)">${cnt("upcoming")}</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Past / Evergreen</div><div class="kpi-val">${cnt("past")}</div></div>
+        </div>
+        <div class="chip-row" id="rCats">
+          <button type="button" class="chip ${rCat === "all" ? "on" : ""}" data-rc="all">All threats</button>
+          ${Object.entries(CATS).map(([k, c]) => `<button type="button" class="chip ${rCat === k ? "on" : ""}" data-rc="${k}">${c.s}</button>`).join("")}
+        </div>
+        <div class="chip-row" id="rSts">
+          ${["all", "live", "upcoming", "past"].map(st => `<button type="button" class="chip ${rSt === st ? "on" : ""}" data-rs="${st}">${st === "all" ? "Any status" : ST[st]}</button>`).join("")}
+        </div>
+      </div>
+      <div class="rad-box" id="radBox">
+        <div class="rad-sweep"></div>
+        <svg id="radSvg" viewBox="0 0 400 400" role="img" aria-label="Threat radar"></svg>
+        <div class="rad-tip" id="radTip"></div>
+      </div>
+    </div>
+
+    <div class="sec-head"><h2>${rCat === "all" ? "All Threat Briefs" : E(CATS[rCat].n)}</h2></div>
+    <div class="mod-grid">
+      ${list.length ? list.map(threatCardHtml).join("") : `<div class="card" style="color:var(--mu)">${THREATS.length ? "No threats match this filter." : "No threat briefs loaded yet. Make sure <code>/api/threat-feed</code> is enabled in server.js or <code>items.json</code> is in <code>public/</code>."}</div>`}
+    </div>`;
+
+  renderShell("radar", `<span>Home</span> / <strong>Threat Radar</strong>`, body);
+
+  $.querySelectorAll("[data-rc]").forEach(b => b.onclick = () => { rCat = b.dataset.rc; radarPage(); });
+  $.querySelectorAll("[data-rs]").forEach(b => b.onclick = () => { rSt = b.dataset.rs; radarPage(); });
+  $.querySelectorAll("[data-tid]").forEach(b => b.onclick = () => {
+    const it = THREATS.find(x => x.id === b.dataset.tid);
+    if (it) threatBriefPage(it);
+  });
+
+  const svg = g("radSvg"), tip = g("radTip"), box = g("radBox");
+  const keys = Object.keys(CATS), R = { live: 62, upcoming: 112, past: 160 };
+  let out = `<circle cx="200" cy="200" r="190" fill="none" stroke="#1f4b78"/>`
+    + [160, 112, 62].map(r => `<circle cx="200" cy="200" r="${r}" fill="none" stroke="#1f4b78" stroke-dasharray="${r === 160 ? "0" : "3 5"}"/>`).join("")
+    + `<path d="M200 10V390M10 200H390" stroke="#1f4b78"/>`;
+
+  keys.forEach((k, q) => {
+    const a = (q * 90 + 45 - 90) * Math.PI / 180;
+    out += `<text x="${200 + Math.cos(a) * 176}" y="${200 + Math.sin(a) * 176 + 4}" text-anchor="middle" fill="${CATS[k].c}" font-size="11" font-weight="700">${CATS[k].s}</text>`;
+  });
+  out += `<text x="206" y="152" fill="#94a3b8" font-size="10">live</text><text x="206" y="102" fill="#94a3b8" font-size="10">upcoming</text><text x="206" y="54" fill="#94a3b8" font-size="10">past</text>`;
+
+  keys.forEach((k, q) => {
+    const its = list.filter(i => (i.cat || "cyber") === k);
+    its.forEach((it, j) => {
+      const span = 70, a = ((q * 90) + 10 + (its.length > 1 ? j * span / (its.length - 1) : span / 2) - 90) * Math.PI / 180;
+      const r = (R[it.status || "past"] || 160) - 14 + (j % 3) * 10;
+      const x = 200 + Math.cos(a) * r, y = 200 + Math.sin(a) * r, c = CATS[k].c;
+      out += `<g class="rad-blip" tabindex="0" role="button" data-id="${E(it.id)}" data-x="${x}" data-y="${y}">
+        ${it.status === "live" ? `<circle class="rad-ping" cx="${x}" cy="${y}" r="6" fill="${c}"/>` : ""}
+        <circle class="c" cx="${x}" cy="${y}" r="6" fill="${c}" stroke="#0a2540" stroke-width="2"/>
+      </g>`;
+    });
+  });
+  svg.innerHTML = out;
+
+  svg.querySelectorAll(".rad-blip").forEach(b => {
+    const it = THREATS.find(i => i.id === b.dataset.id);
+    if (!it) return;
+    const show = () => {
+      const w = box.clientWidth / 400;
+      tip.textContent = it.title;
+      tip.style.left = (+b.dataset.x * w) + "px";
+      tip.style.top = (+b.dataset.y * w) + "px";
+      tip.style.opacity = 1;
+    };
+    b.onmouseenter = show; b.onfocus = show;
+    b.onmouseleave = () => tip.style.opacity = 0; b.onblur = () => tip.style.opacity = 0;
+    b.onclick = () => threatBriefPage(it);
+  });
+}
+
+function threatBriefPage(it) {
+  const facts = Array.isArray(it.facts) ? it.facts : [];
+  const timeline = Array.isArray(it.timeline) ? it.timeline : [];
+  const actions = Array.isArray(it.actions) ? it.actions : [];
+  const sources = Array.isArray(it.sources) ? it.sources : [];
+
+  renderShell("radar", `<span>Home</span> / <span>Threat Radar</span> / <strong>${E(it.title)}</strong>`, `
+    <div class="page-head">
+      <div><h1>${E(it.title)}</h1><p>${E(it.region || "New Zealand")} · ${E(it.period || "")}</p></div>
+      <div class="head-actions"><button type="button" class="sec" id="backRad">← Back to Radar</button></div>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        ${it.cat ? `<span class="pill ac">${E(CATS[it.cat]?.s || it.cat)}</span>` : ""}
+        ${it.status ? `<span class="pill ${it.status === "live" ? "bad" : (it.status === "upcoming" ? "warn" : "")}">${E(ST[it.status] || it.status)}</span>` : ""}
+      </div>
+      ${it.headline ? `<p style="font-size:1.05rem;font-weight:600;margin-bottom:12px">${E(it.headline)}</p>` : ""}
+      ${facts.length ? `<div class="brief-facts">${facts.map(f => `<div class="brief-fact"><b>${E(f.v)}</b><span>${E(f.l)}</span></div>`).join("")}</div>` : ""}
+      ${it.summary ? `<h3 style="font-size:0.95rem;margin-bottom:6px">What happened</h3><p style="color:var(--tx-2);margin-bottom:14px">${E(it.summary)}</p>` : ""}
+      ${timeline.length ? `<h3 style="font-size:0.95rem;margin-bottom:4px">Timeline</h3><ol class="brief-tl">${timeline.map(t => `<li><b>${E(t.d)}</b>${E(t.t)}</li>`).join("")}</ol>` : ""}
+      ${it.why ? `<h3 style="font-size:0.95rem;margin:14px 0 6px">Why it matters</h3><p style="color:var(--tx-2)">${E(it.why)}</p>` : ""}
+      ${actions.length ? `<h3 style="font-size:0.95rem;margin:14px 0 6px">What to do</h3><ul style="margin:0;padding-left:20px;color:var(--tx-2)">${actions.map(a => `<li style="margin-bottom:6px">${E(a)}</li>`).join("")}</ul>` : ""}
+      ${sources.length ? `<h3 style="font-size:0.95rem;margin:14px 0 6px">Sources</h3><ol style="margin:0;padding-left:20px;font-size:0.8125rem">${sources.map(s => `<li style="margin-bottom:4px"><a href="${E(s.u)}" target="_blank" rel="noopener noreferrer">${E(s.t)} ↗</a></li>`).join("")}</ol>${it.checked ? `<p style="font-size:0.75rem;color:var(--mu);margin-top:8px">Sources checked on ${E(it.checked)}.</p>` : ""}` : ""}
+    </div>`);
+
+  g("backRad").onclick = radarPage;
+}
+
+/* ===================== 3. TRAINING MODULES (MANUAL MYSQL) ===================== */
+function modulesPage() {
+  const totalQ = P.reduce((sum, p) => sum + nq(p), 0);
+  const rows = P.map(p => {
+    const attempts = mine.attempts.filter(x => x.p === p.id);
+    const done = attempts.length > 0;
+    const best = done ? Math.max(...attempts.map(x => pc(x.s, x.t))) : null;
+    return `<tr>
+      <td><div style="display:flex;align-items:center;gap:12px"><span class="mod-icon" style="width:36px;height:36px;font-size:1rem">${E(p.icon)}</span><div><div style="font-weight:600">${E(p.t)}</div><div style="font-size:0.75rem;color:var(--mu)">${E(p.d)}</div></div></div></td>
+      <td>${nq(p)}</td>
+      <td><span class="pill ${passed(p.id) ? "ok" : (done ? "warn" : "")}">${passed(p.id) ? "Passed" : (done ? "In progress" : "Not started")}</span></td>
+      <td>${done ? `<strong>${best}%</strong> <span style="color:var(--mu);font-size:0.75rem">· ${attempts.length} attempt${attempts.length > 1 ? "s" : ""}</span>` : `<span style="color:var(--mu)">—</span>`}</td>
+      <td style="text-align:right"><button class="${done ? "sec" : ""} sm" data-p="${E(p.id)}">${done ? "Retake Module" : "Start Module"}</button></td>
+    </tr>`;
+  }).join("");
+
+  const body = `
+    <div class="page-head"><div><h1>Training Modules</h1><p>${P.length} modules · ${totalQ} questions in total. Retake any module at any time.</p></div></div>
+    <div class="table-wrap desktop-only">
+      <table><thead><tr><th>Module</th><th>Questions</th><th>Status</th><th>Best Score</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+    </div>
+    <div class="mod-grid mobile-only">${P.map(moduleCardHtml).join("")}</div>`;
+
+  renderShell("modules", `<span>Home</span> / <strong>Training Modules</strong>`, body);
+  $.querySelectorAll("[data-p]").forEach(b => b.onclick = () => lesson(P.find(p => p.id === b.dataset.p)));
+}
+
+function lesson(p) {
+  const LEVEL_ORDER = { Easy: 1, Medium: 2, Hard: 3 };
+  const counts = {
+    All: p.q.length,
+    Easy: p.q.filter(q => q.level === "Easy").length,
+    Medium: p.q.filter(q => q.level === "Medium").length,
+    Hard: p.q.filter(q => q.level === "Hard").length
+  };
+  const tips = [...new Set(p.q.map(x => x.topic))].filter(k => T[k]).map(k =>
+    `<div class="card" style="margin-bottom:12px"><h2 style="font-size:1rem;margin-bottom:6px">${E(T[k][0])}</h2><p style="color:var(--tx-2)">${E(T[k][1])}</p></div>`
+  ).join("");
+
+  renderShell("modules", `<span>Home</span> / <span>Training Modules</span> / <strong>${E(p.t)}</strong>`, `
+    <div class="page-head">
+      <div><h1>${E(p.t)}</h1><p>Choose your difficulty level, then start the quiz. ${PASS}% needed to pass.</p></div>
+    </div>
+    ${tips}
+    <div class="card" style="margin-bottom:16px">
+      <div class="f" style="margin-bottom:0">
+        <label class="f-lbl" for="lvlSel">Select Difficulty Level</label>
+        <select id="lvlSel" style="max-width:340px">
+          <option value="All">All Levels — Easy → Medium → Hard (${counts.All} questions)</option>
+          ${counts.Easy ? `<option value="Easy">Easy (${counts.Easy} questions)</option>` : ""}
+          ${counts.Medium ? `<option value="Medium">Medium (${counts.Medium} questions)</option>` : ""}
+          ${counts.Hard ? `<option value="Hard">Hard (${counts.Hard} questions)</option>` : ""}
+        </select>
+      </div>
+    </div>
+    <div class="head-actions">
+      <button type="button" id="sq">Start quiz →</button>
+      <button type="button" class="sec" id="lb">← Back</button>
+    </div>`);
+
+  g("sq").onclick = () => {
+    const lvl = g("lvlSel").value;
+    const selectedQ = lvl === "All"
+      ? p.q.slice().sort((a, b) => (LEVEL_ORDER[a.level] || 99) - (LEVEL_ORDER[b.level] || 99))
+      : p.q.filter(q => q.level === lvl);
+    quiz({ ...p, q: selectedQ, selectedLevel: lvl });
+  };
+  g("lb").onclick = modulesPage;
+}
+
+/* ===================== 4. QUIZ & 5. RESULTS ===================== */
+function quiz(p) {
+  const prevOrd = Array.isArray(lastOrd[p.id]) ? lastOrd[p.id] : [];
+  const ord = p.q.map((q, i) => shuffleDifferent(q.options.length, prevOrd[i]));
+  lastOrd[p.id] = ord;
+
+  const body = `
+    <div class="page-head">
+      <div><h1>${E(p.t)}</h1><p>${E(p.d)} · Answer all ${p.q.length} questions, then submit.</p></div>
+      <div class="head-actions"><button type="button" class="sec" id="bk">← Back</button></div>
+    </div>
+    <div id="res" class="msg" role="alert"></div>
+
+    <div class="split-grid quiz-layout">
+      <div id="qList">
+        ${p.q.map((q, i) => `
+          <div class="card q-card" id="c${i}">
+            <div class="q-num" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <span>Question ${i + 1} of ${p.q.length}</span>
+              ${levelPill(q.level)}
+            </div>
+            <div class="q-text">${E(q.prompt)}</div>
+            ${ord[i].map((j, k) => `
+              <label class="opt" data-i="${i}" data-j="${j}">
+                <input type="radio" name="q${i}" value="${j}">
+                <span><strong>${L[k]}.</strong> ${E(q.options[j])}</span>
+              </label>`).join("")}
+          </div>`).join("")}
+      </div>
+
+      <aside class="sticky-col">
+        <div class="card">
+          <h2 style="font-size:1rem;margin-bottom:10px">Your progress</h2>
+          <div style="display:flex;justify-content:space-between;font-size:0.8125rem;margin-bottom:6px"><span style="color:var(--mu)">Answered</span><strong id="prog">0 of ${p.q.length}</strong></div>
+          <div class="bar-wrap"><div class="bar-fill" id="pbar" style="width:0%"></div></div>
+          <div class="q-pills">${p.q.map((_, i) => `<button type="button" class="q-pill" id="jp${i}" data-jump="${i}">${i + 1}</button>`).join("")}</div>
+          <button id="sb" class="full">Submit Answers</button>
+          <p style="font-size:0.75rem;color:var(--mu);margin-top:10px;text-align:center">All questions must be answered before you can submit.</p>
+        </div>
+      </aside>
+    </div>`;
+
+  renderShell("modules", `<span>Home</span> / <span>Training Modules</span> / <strong>${E(p.t)}</strong>`, body);
+  g("bk").onclick = modulesPage;
+  window.onbeforeunload = e => { e.preventDefault(); e.returnValue = ""; };
+
+  $.querySelectorAll("[data-jump]").forEach(btn => {
+    btn.onclick = () => g("c" + btn.dataset.jump).scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  $.querySelectorAll('input[type="radio"]').forEach(r => r.onchange = () => {
+    const answered = p.q.filter((_, i) => {
+      const checked = !!$.querySelector(`input[name=q${i}]:checked`);
+      g("jp" + i).classList.toggle("done", checked);
+      return checked;
+    }).length;
+    g("prog").textContent = `${answered} of ${p.q.length}`;
+    g("pbar").style.width = `${pc(answered, p.q.length)}%`;
+    const card = r.closest(".card");
+    if (card) card.classList.remove("miss");
+  });
+
+  g("sb").onclick = async () => {
+    const a = p.q.map((_, i) => { const r = $.querySelector(`input[name=q${i}]:checked`); return r ? +r.value : -1; });
+    const miss = a.map((v, i) => v < 0 ? i : -1).filter(i => i >= 0);
+    p.q.forEach((_, i) => g("c" + i).classList.toggle("miss", a[i] < 0));
+    if (miss.length) {
+      msg("res", `Please answer every question. ${miss.length} remaining (highlighted below).`, "bad");
+      g("c" + miss[0]).scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    const sbBtn = g("sb");
+    sbBtn.disabled = true;
+    sbBtn.textContent = "Submitting...";
+    let attemptId = null, s = 0;
+    try {
+      const saved = await api("/api/attempts", {
+        method: "POST",
+        body: JSON.stringify({ moduleId: p.id, answers: p.q.map((q, i) => ({ qid: q.id, choice: a[i] })) })
+      });
+      attemptId = saved.id;
+      s = saved.score;
+      const rv = new Map(saved.review.map(r => [r.qid, r]));
+      p = { ...p, q: p.q.map(q => ({ ...q, ...(rv.get(q.id) || {}) })) };
+      await refreshMe();
+    } catch (e) {
+      sbBtn.disabled = false;
+      sbBtn.textContent = "Submit Answers";
+      msg("res", (e && e.message) || "Could not submit your answers. Please try again.", "bad");
+      return;
+    }
+
+    showResults(p, ord, a, s, true, attemptId);
+  };
+}
+
+function showResults(p, ord, a, s, sv, attemptId) {
+  const scorePct = pc(s, p.q.length);
+  const pass = scorePct >= PASS;
+
+  const body = `
+    <div class="page-head"><div><h1>Results</h1><p>${E(p.t)} · Submitted ${fd(Date.now())}</p></div></div>
+    <div class="card res-banner">
+      <div>
+        <div class="res-score-box">
+          <span class="res-big" style="color:${pass ? "var(--ok)" : "var(--warn)"}">${scorePct}%</span>
+          <div>
+            <div style="font-weight:700;font-size:1rem">${s} of ${p.q.length} correct</div>
+            <span class="pill ${pass ? "ok" : "warn"}" style="margin-top:4px">${pass ? "Strong pass" : "Review suggested"}</span>
+          </div>
+        </div>
+        <p style="font-size:0.8125rem;color:var(--mu);margin-top:10px">
+          Check the explanations below for the questions you missed.${sv ? "" : " (Warning: score could not be saved to the server.)"}
+        </p>
+      </div>
+      <div class="head-actions">
+        <button type="button" id="vr">View My Report →</button>
+        <button type="button" class="sec" id="bm">Back to Modules</button>
+      </div>
+    </div>
+
+    <div class="split-grid quiz-layout">
+      <div>
+        <div class="sec-head"><h2>Answer review</h2></div>
+        ${p.q.map((q, i) => `
+  <div class="card q-card">
+    <div class="q-num" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <span>Question ${i + 1} of ${p.q.length}</span>
+      ${levelPill(q.level)}
+    </div>
+    <div class="q-text">${E(q.prompt)}</div>
+    ${ord[i].map((j, k) => {
+      const cls = j === q.correctIndex ? "ok" : (j === a[i] ? "bad" : "");
+      return `<label class="opt ${cls}" style="cursor:default">
+        <input type="radio" disabled ${j === a[i] ? "checked" : ""}>
+        <span><strong>${L[k]}.</strong> ${E(q.options[j])}${j === q.correctIndex ? " — ✓ " + (j === a[i] ? "your answer, correct" : "correct answer") : (j === a[i] ? " — ✗ your answer" : "")}</span></label>`;
+    }).join("")}
+    <div class="exp">
+      <div>💡 ${E(q.explanation)}</div>
+      ${q.sources ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--bd);font-size:0.75rem"><strong>Sources:</strong>${formatSources(q.sources)}</div>` : ""}
+    </div>
+  </div>`).join("")}
+      </div>
+
+      <aside class="sticky-col">
+        <div class="card" id="fb">
+          <h2 style="font-size:1rem;margin-bottom:4px">Module feedback</h2>
+          <p style="font-size:0.75rem;color:var(--mu);margin-bottom:14px">Optional — helps improve future training.</p>
+          <div class="f"><label class="f-lbl" for="fr">Rating (1–5)</label><select id="fr"><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Okay</option><option value="2">2 - Fair</option><option value="1">1 - Poor</option></select></div>
+          <div class="f"><label class="f-lbl" for="fd">Difficulty</label><select id="fd"><option>About right</option><option>Too easy</option><option>Too hard</option></select></div>
+          <div class="f"><label class="f-lbl" for="fc">Comments or topics you'd like added</label><textarea id="fc" rows="3" placeholder="Share any thoughts..."></textarea></div>
+          <div id="fm" class="msg" role="alert"></div>
+          <button id="fs" class="full">Send Feedback</button>
+        </div>
+      </aside>
+    </div>`;
+
+  renderShell("modules", `<span>Home</span> / <span>Training Modules</span> / <span>${E(p.t)}</span> / <strong>Results</strong>`, body);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  g("vr").onclick = report;
+  g("bm").onclick = modulesPage;
+  g("fs").onclick = async () => {
+    if (!attemptId) { msg("fm", "Attempt was not saved.", "bad"); return; }
+    try {
+      await api(`/api/attempts/${attemptId}/feedback`, {
+        method: "POST",
+        body: JSON.stringify({ rating: +g("fr").value, difficulty: g("fd").value, comment: g("fc").value.slice(0, 500) })
+      });
+      await refreshMe();
+      g("fb").innerHTML = `<div class="msg ok" style="margin:0">✓ Thank you for your feedback!</div>`;
+    } catch (e) { msg("fm", e.message, "bad"); }
+  };
+}
+
+/* ===================== 6. MY REPORT ===================== */
+function report() {
+  const st = getStats();
+  const pr = mine.profile || {};
+  const remaining = P.length - st.completedCount;
+
+  const body = `
+    <div class="page-head">
+      <div><h1>My Report</h1><p>${E([pr.name, pr.org, pr.role].filter(Boolean).join(" · "))}</p></div>
+      <div class="head-actions">
+        <button type="button" class="sec" id="bd">← Back to Dashboard</button>
+        <button type="button" id="ex">⬇ Export Results (CSV)</button>
+        ${P.length && P.every(x => passed(x.id)) ? '<button type="button" id="cert">🎓 Print certificate</button>' : ""}
+      </div>
+    </div>
+    <div id="hm" class="msg" role="status"></div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-lbl">Attempts</div><div class="kpi-val">${st.A.length}</div><div class="kpi-sub">Across ${new Set(st.A.map(a => a.p)).size} module${new Set(st.A.map(a => a.p)).size === 1 ? "" : "s"}</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Average score</div><div class="kpi-val">${st.A.length ? st.avg + "%" : "—"}</div><div class="kpi-sub">Mean of all attempts</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Best score</div><div class="kpi-val">${st.A.length ? st.bestScore + "%" : "—"}</div><div class="kpi-sub">${E(st.bestMod)}</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Focus areas</div><div class="kpi-val" style="color:${st.focus.length ? "var(--warn)" : "var(--ok)"}">${st.focus.length}</div><div class="kpi-sub">Below 60% mastery</div></div>
+    </div>
+
+    <div class="split-grid" style="margin-bottom:24px">
+      <div class="card">
+        <div class="sec-head"><h2>Topic mastery</h2></div>
+        ${st.ks.length ? st.ks.sort((a, b) => pc(...st.ag[b]) - pc(...st.ag[a])).map(k => {
+          const pct = pc(...st.ag[k]);
+          const cls = pct >= 80 ? "ok" : (pct >= 60 ? "warn" : "bad");
+          return `<div style="margin-bottom:16px">
+            <div style="display:flex;justify-content:space-between;font-size:0.875rem;font-weight:600;margin-bottom:5px"><span>${T[k][0]}</span><span>${pct}% (${st.ag[k][0]}/${st.ag[k][1]})</span></div>
+            <div class="bar-wrap"><div class="bar-fill ${cls}" style="width:${pct}%"></div></div>
+            ${pct < 80 ? `<div style="font-size:0.75rem;color:var(--mu);margin-top:4px">${T[k][1]}</div>` : ""}
+          </div>`;
+        }).join("") : `<p style="color:var(--mu);font-size:0.875rem">No attempts recorded yet.</p>`}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card" style="${st.focus.length ? "border-color:var(--warn-bar)" : ""}">
+          <h2 style="font-size:1rem;margin-bottom:8px">Priority focus areas</h2>
+          ${st.focus.length ? `<p style="font-size:0.8125rem;color:var(--tx-2)">Retake modules covering <strong>${st.focus.map(k => T[k][0]).join(" and ")}</strong>.</p>`
+          : `<p style="font-size:0.8125rem;color:var(--mu)">${st.A.length ? "All assessed topics are at 60% or above." : "Complete a module to identify focus areas."}</p>`}
+        </div>
+        <div class="card">
+          <h2 style="font-size:1rem;margin-bottom:6px">Recommended next step</h2>
+          <p style="font-size:0.8125rem;color:var(--mu);margin-bottom:14px">${remaining > 0 ? `${remaining} module${remaining === 1 ? " is" : "s are"} still to pass.` : "You have completed all modules!"}</p>
+          <button type="button" class="full" id="goMod">Go to Training Modules →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-head"><h2>Attempt history</h2></div>
+    <div class="table-wrap">
+      ${st.A.length ? `<table>
+        <thead><tr><th>Module</th><th>Date</th><th>Score</th><th>Feedback</th></tr></thead>
+        <tbody>
+          ${st.A.slice().reverse().map(a => {
+            const m = P.find(x => x.id === a.p) || { t: a.p };
+            const f = a.fb, s = pc(a.s, a.t);
+            return `<tr><td style="font-weight:600">${E(m.t)}</td><td style="color:var(--mu)">${fd(a.at)}</td><td><span class="pill ${s >= 80 ? "ok" : (s >= 60 ? "warn" : "bad")}">${a.s}/${a.t} (${s}%)</span></td><td style="color:var(--mu)">${f ? `${f.r}/5 · ${E(f.d)}` : "—"}</td></tr>`;
+          }).join("")}
+        </tbody>
+      </table>` : `<div style="padding:20px;color:var(--mu);font-size:0.875rem">Nothing here yet.</div>`}
+    </div>`;
+
+  renderShell("report", `<span>Home</span> / <strong>My Report</strong>`, body);
+  g("bd").onclick = home;
+  g("ex").onclick = csv;
+  g("goMod").onclick = modulesPage;
+  if (g("cert")) g("cert").onclick = cert;
+}
+
+function cert() {
+  const pr = mine.profile || {};
+  renderShell("report", `<span>Home</span> / <strong>Certificate</strong>`, `
+    <div class="card" style="text-align:center;padding:48px 24px;max-width:720px;margin:0 auto">
+      <div style="font-size:3rem">🛡️</div>
+      <p style="color:var(--mu);margin:8px 0">Certificate of completion</p>
+      <h1 style="font-size:2rem;margin-bottom:8px">${E(pr.name || "")}</h1>
+      <p>${E(pr.org || "")} passed all ${P.length} Cyber Awareness modules at ${PASS}% or higher.</p>
+      <p style="color:var(--mu);margin-top:12px;font-size:0.8125rem">Issued ${fd(Date.now())}</p>
+      <div class="head-actions no-print" style="justify-content:center;margin-top:24px"><button type="button" id="pr">Print</button><button type="button" class="sec" id="cb">Back</button></div>
+    </div>`);
+  g("pr").onclick = () => window.print();
+  g("cb").onclick = report;
+}
+
+/* ===================== 7. MY PROFILE ===================== */
+function profilePage() {
+  const pr = mine.profile || {};
+  const parts = (pr.name || "").trim().split(/\s+/);
+  const fName = parts[0] || "", lName = parts.slice(1).join(" ");
+
+  const body = `
+    <div class="page-head"><div><h1>My Profile</h1><p>Manage your personal information and account preferences.</p></div></div>
+    <div class="card profile-banner">
+      <div class="profile-banner-left">
+        <span class="avatar lg" style="${avatarStyle()}">${E(initials(pr.name))}</span>
+        <div>
+          <h2 style="font-size:1.25rem;margin-bottom:2px">${E(pr.name || "")}</h2>
+          <div style="font-size:0.875rem;color:var(--mu)">${E([pr.role, pr.org].filter(Boolean).join(" · "))}</div>
+          <div style="font-size:0.75rem;color:var(--ac-soft-tx);margin-top:4px;font-weight:500">Cyber Awareness Training Portal</div>
+        </div>
+      </div>
+      <button type="button" class="sec" id="chgAv">Change avatar</button>
+    </div>
+
+    <div class="split-grid">
+      <div class="card">
+        <h2 style="font-size:1.0625rem;margin-bottom:4px">Personal information</h2>
+        <p style="font-size:0.8125rem;color:var(--mu);margin-bottom:18px">Keep your profile details up to date.</p>
+        <div class="form-grid-2">
+          <div class="f"><label class="f-lbl" for="pf">First name</label><input id="pf" value="${E(fName)}"></div>
+          <div class="f"><label class="f-lbl" for="pl">Last name</label><input id="pl" value="${E(lName)}"></div>
+        </div>
+        <div class="f">
+          <label class="f-lbl" for="pe">Work email</label>
+          <input id="pe" type="email" value="${E(pr.email || "")}" disabled>
+          <div class="f-help">Work email is your account login identifier.</div>
+        </div>
+        <div class="form-grid-2">
+          <div class="f"><label class="f-lbl" for="prl">Job title</label><input id="prl" value="${E(pr.role || "")}" placeholder="e.g. Team Lead"></div>
+          <div class="f"><label class="f-lbl" for="po">Department / Organisation</label><input id="po" value="${E(pr.org || "")}" placeholder="e.g. Operations"></div>
+        </div>
+        <label class="sub-box" for="pSub">
+          <input type="checkbox" id="pSub" ${pr.subscribed ? "checked" : ""}>
+          <span class="sub-box-text"><strong>Subscribed to upcoming quiz alerts</strong><span>Get email notifications when new cyber awareness quizzes are published.</span></span>
+        </label>
+        <div id="pmsg" class="msg" role="status"></div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px">
+          <button type="button" class="sec" id="pCancel">Cancel</button>
+          <button type="button" id="pSave">Save changes</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:1.0625rem;margin-bottom:4px">Account security</h2>
+        <p style="font-size:0.8125rem;color:var(--mu);margin-bottom:16px">Update your password or sign out.</p>
+        <div style="padding-bottom:16px;border-bottom:1px solid var(--bd);margin-bottom:16px">
+          <div class="f"><label class="f-lbl" for="cpw">Current password</label><input id="cpw" type="password" autocomplete="current-password" placeholder="Current password"></div>
+          <div class="f"><label class="f-lbl" for="npw">New password</label><input id="npw" type="password" autocomplete="new-password" placeholder="At least 10 characters"></div>
+          <div class="f"><label class="f-lbl" for="npw2">Confirm new password</label><input id="npw2" type="password" autocomplete="new-password" placeholder="Re-enter new password"></div>
+          <div id="pwmsg" class="msg" role="status"></div>
+          <button type="button" class="full" id="pwSave">Update Password</button>
+        </div>
+        <button type="button" class="sec sm" id="so2">→ Sign out</button>
+      </div>
+    </div>`;
+
+  renderShell("profile", `<span>Home</span> / <strong>Profile</strong>`, body);
+
+  g("chgAv").onclick = async () => {
+    const nextIdx = ((pr.avatarIdx || 0) + 1) % AVATAR_COLORS.length;
+    await api("/api/me", { method: "PUT", body: JSON.stringify({ ...pr, avatarIdx: nextIdx }) }).catch(() => {});
+    await refreshMe();
+    profilePage();
+  };
+  g("pCancel").onclick = profilePage;
+  g("pSave").onclick = async () => {
+    const full = [g("pf").value.trim(), g("pl").value.trim()].filter(Boolean).join(" ");
+    const org = g("po").value.trim();
+    if (!full || !org) { msg("pmsg", "First name and organisation are required.", "bad"); return; }
+    try {
+      await api("/api/me", {
+        method: "PUT",
+        body: JSON.stringify({ name: full, org, role: g("prl").value.trim(), avatarIdx: pr.avatarIdx || 0, subscribed: !!g("pSub").checked })
+      });
+      await refreshMe();
+      profilePage();
+      msg("pmsg", "Profile changes saved.", "ok");
+    } catch (e) { msg("pmsg", e.message, "bad"); }
+  };
+  g("pwSave").onclick = async () => {
+    const currentPassword = g("cpw").value, newPassword = g("npw").value, np2 = g("npw2").value;
+    if (newPassword.length < 10) { msg("pwmsg", "New password must be at least 10 characters.", "bad"); return; }
+    if (newPassword !== np2) { msg("pwmsg", "New passwords do not match.", "bad"); return; }
+    try {
+      await api("/api/me/password", { method: "PUT", body: JSON.stringify({ currentPassword, newPassword }) });
+      g("cpw").value = ""; g("npw").value = ""; g("npw2").value = "";
+      msg("pwmsg", "Password updated successfully.", "ok");
+    } catch (e) { msg("pwmsg", e.message, "bad"); }
+  };
+  g("so2").onclick = () => g("so").click();
+}
+
+async function init() {
+  try {
+    const savedTheme = localStorage.getItem("cap_theme");
+    if (savedTheme === "light" || savedTheme === "dark") document.documentElement.dataset.theme = savedTheme;
+  } catch (e) {}
+  try {
+    await Promise.all([loadPortalData(), loadThreatFeed(), refreshMe()]);
+    home();
+  } catch (e) {
+    welcome("login");
+  }
+}
+
+init();
+</script>
+</body>
+</html>
