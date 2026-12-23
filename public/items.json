@@ -1,5 +1,292 @@
 [
  {
+  "id": "mitel-micollab-exploited-2026",
+  "title": "Mitel MiCollab: eight flaws exploited, public PoC out",
+  "cat": "cyber",
+  "status": "live",
+  "region": "New Zealand",
+  "period": "17 - 23 Dec 2026",
+  "date": "2026-12-18",
+  "headline": "Mitel has confirmed attacks on eight MiCollab and MiVB SVI flaws. Public proof-of-concept code for two flaws in the advisory appeared on 20 December. Fixes are out.",
+  "summary": "Mitel advisory MISA-2026-0015 (Revision 3.0, 17 December 2026) discloses 15 flaws in MiCollab and MiVB SVI and confirms active exploitation of eight. CISA added those eight to its Known Exploited Vulnerabilities (KEV) catalog on 18 December. On 20 December, public proof-of-concept code labelled for CVE-2026-146888 and CVE-2026-155121 was posted on GitHub. ForeThreat has not verified that the code works. Affected versions are MiCollab 10.3 (10.3.0.18) and earlier, and MiVB SVI R2.1.0.9-5 and earlier. The fixes are MiCollab 10.3 HF1 (10.3.0.105) and MiVB SVI R2.1.0.9-6. Patching does not show whether a system was already compromised, so teams should also check logs.",
+  "timeline": [
+   {
+    "d": "2 Dec",
+    "t": "Mitel first issues advisory MISA-2026-0015. Early revisions listed no fixed versions and no CVE IDs."
+   },
+   {
+    "d": "10 Dec",
+    "t": "Mitel updates the advisory for hardening script compatibility (Revision 2.0)."
+   },
+   {
+    "d": "17 Dec",
+    "t": "Mitel publishes Revision 3.0. It discloses 15 vulnerabilities with CVSS scores, confirms active exploitation of eight, and releases security updates."
+   },
+   {
+    "d": "18 Dec",
+    "t": "CISA adds the eight exploited Mitel CVEs to KEV, with a federal civilian agency remediation due date of 21 December. All 15 CVE records are published on CVE.org."
+   },
+   {
+    "d": "20 Dec",
+    "t": "Public proof-of-concept code labelled for CVE-2026-146888 and CVE-2026-155121 is published on GitHub. Mitel has not confirmed exploitation of CVE-2026-155121."
+   }
+  ],
+  "facts": [
+   {
+    "l": "Flaws in advisory MISA-2026-0015",
+    "v": "15"
+   },
+   {
+    "l": "Flaws Mitel confirmed as exploited",
+    "v": "8"
+   },
+   {
+    "l": "CVE-2026-146868 (file upload, MiCollab and MiVB SVI)",
+    "v": "CVSS 9.9, exploited"
+   },
+   {
+    "l": "CVE-2026-146888 (unauthenticated command injection in AWV)",
+    "v": "CVSS 9.0, exploited, in KEV, public PoC"
+   },
+   {
+    "l": "CVE-2026-155121 (unauthenticated command injection in NPM)",
+    "v": "CVSS 10.0, exploitation not confirmed, public PoC"
+   },
+   {
+    "l": "Affected versions",
+    "v": "MiCollab 10.3 (10.3.0.18) and earlier; MiVB SVI R2.1.0.9-5 and earlier"
+   },
+   {
+    "l": "Fixed versions",
+    "v": "MiCollab 10.3 HF1 (10.3.0.105); MiVB SVI R2.1.0.9-6"
+   }
+  ],
+  "why": "Mitel says exploiting these flaws together can significantly amplify their impact. Systems reachable from untrusted networks face the highest immediate risk. Unauthenticated command injection flaws now have public proof-of-concept code, although ForeThreat has not verified that it works. A patch closes the hole but does not show whether someone already used it.",
+  "actions": [
+   "List every MiCollab and MiVB SVI system you run or depend on, with the exact version and whether it is reachable from the internet or other untrusted networks. If a phone or IT provider looks after it, ask them for the version.",
+   "Where possible, save MiCollab, AWV, NPM and admin logs before upgrading. CISA guidance says patching may jeopardise the availability of artifacts.",
+   "Upgrade MiCollab to 10.3 HF1 (10.3.0.105) or later and MiVB SVI to R2.1.0.9-6 or later. Do the internet-facing systems first. Upgrading closes all 15 flaws, not just the eight in KEV.",
+   "If you cannot upgrade straight away, apply the hardening in Mitel KB000129466 as an interim step. It is service impacting and needs a customer or partner login, so contact your Mitel partner if needed. Record who accepted the impact.",
+   "Review web server, AWV conferencing and NPM logs for unexpected file uploads, unauthorised conference creation, unexpected requests or odd command execution. Check admin accounts for any you do not recognise.",
+   "If you confirm a compromise, treat it as an incident and not a routine patch ticket. Change admin and service credentials used by the system after the review."
+  ],
+  "sources": [
+   {
+    "t": "ForeThreat - Mitel confirms active exploitation of eight MiCollab and MiVB SVI flaws in MISA-2026-0015 (18 Dec 2026, updated 20 Dec 2026)",
+    "u": "https://forethreat.com/news/mitel-micollab-misa-2026-0015/"
+   },
+   {
+    "t": "Rescana - Mitel MiCollab and MiVB SVI Exploited, No Patch Yet (MISA-2026-0015): Harden Now (3 Dec 2026, updated 19 Dec 2026)",
+    "u": "https://www.rescana.com/post/mitel-micollab-and-mivb-svi-exploited-no-patch-yet-misa-2026-0015-harden-now"
+   },
+   {
+    "t": "Cyber Unit - Mitel MiCollab Vulnerabilities Exploited (21 Dec 2026)",
+    "u": "https://cyberunit.com/insights/mitel-micollab-vulnerabilities-exploited/"
+   }
+  ],
+  "levels": [
+   {
+    "name": "Easy",
+    "qs": [
+     {
+      "q": "How many of the 15 flaws in Mitel advisory MISA-2026-0015 has Mitel confirmed as actively exploited?",
+      "o": [
+       "Five",
+       "Eight",
+       "Fifteen",
+       "Seven"
+      ],
+      "a": 1,
+      "e": "Mitel confirmed active exploitation of eight flaws. It has not confirmed exploitation of the other seven.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "Which MiCollab release contains the fixes?",
+      "o": [
+       "10.3 (10.3.0.18)",
+       "R2.1.0.9-5",
+       "10.3 HF1 (10.3.0.105)",
+       "R2.1.0.9-6"
+      ],
+      "a": 2,
+      "e": "MiCollab 10.3 HF1 (10.3.0.105) or later is the fixed release. 10.3.0.18 and earlier are affected. R2.1.0.9-6 is the fixed MiVB SVI release, not a MiCollab one.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "What did CISA do on 18 December 2026?",
+      "o": [
+       "Added the eight exploited Mitel CVEs to its Known Exploited Vulnerabilities catalog",
+       "Withdrew the Mitel advisory",
+       "Published a working exploit for MiCollab",
+       "Said no Mitel flaws were being exploited"
+      ],
+      "a": 0,
+      "e": "CISA added the eight Mitel vulnerabilities Mitel confirmed as exploited to KEV on 18 December, with a due date of 21 December for federal civilian agencies.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "What appeared on GitHub on 20 December 2026?",
+      "o": [
+       "A Mitel patch for MiVB SVI",
+       "A CISA list of attacker addresses",
+       "A list of compromised organisations",
+       "Proof-of-concept code labelled for CVE-2026-146888 and CVE-2026-155121"
+      ],
+      "a": 3,
+      "e": "Two repositories carry the CVE IDs in their names. ForeThreat has not independently verified that the code works.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Medium",
+    "qs": [
+     {
+      "q": "What is the status of CVE-2026-155121 (CVSS 10.0)?",
+      "o": [
+       "Mitel confirmed it is exploited and it is in KEV",
+       "It was fixed in an earlier advisory only",
+       "It affects only MiVB SVI",
+       "Public PoC code is labelled for it, but Mitel has not confirmed exploitation and it is not in KEV"
+      ],
+      "a": 3,
+      "e": "It is an unauthenticated command injection in NPM. Exploitation is not confirmed and it is not in KEV, but the same fixed releases close it.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "What condition does CVE-2026-146888, the AWV command injection, require?",
+      "o": [
+       "The attacker knows an active conference call identifier",
+       "The attacker has local admin rights on the server",
+       "The attacker already has a valid admin password",
+       "The attacker is on the same Wi-Fi as the server"
+      ],
+      "a": 0,
+      "e": "It is an unauthenticated remote command injection that needs prior knowledge of an active conference call identifier.",
+      "s": [
+       0,
+       2
+      ]
+     },
+     {
+      "q": "Which exploited flaw affects both MiCollab and MiVB SVI?",
+      "o": [
+       "CVE-2026-146888",
+       "CVE-2026-146868",
+       "CVE-2026-155117",
+       "CVE-2026-146879"
+      ],
+      "a": 1,
+      "e": "CVE-2026-146868 (CVSS 9.9) lets an authenticated attacker upload a crafted file and run code in the web server context. Mitel's severity table lists MiVB SVI only under this CVE.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "What does Mitel say about the extra hardening in KB000129466?",
+      "o": [
+       "It replaces the need to upgrade",
+       "It only applies to MiVB SVI",
+       "It restricts access to selected interfaces from untrusted networks and is service impacting",
+       "It is public and needs no login"
+      ],
+      "a": 2,
+      "e": "The hardening is an extra layer and an interim option, but it is service impacting. The article requires a customer or partner login.",
+      "s": [
+       0,
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hard",
+    "qs": [
+     {
+      "q": "A NZ firm's MiCollab is on 10.3.0.18 and reachable from the internet. Its IT provider can upgrade tonight. What is the best plan?",
+      "o": [
+       "Upgrade and do nothing else, since the patch removes any intruder",
+       "Wait until the public PoC code is confirmed to work",
+       "Save the MiCollab, AWV and NPM logs first, upgrade to 10.3 HF1 (10.3.0.105), then review the logs and admin accounts for compromise",
+       "Apply only the KB000129466 hardening and skip the upgrade"
+      ],
+      "a": 2,
+      "e": "A patch closes the hole but does not show earlier use. CISA guidance says to collect evidence before patching when possible. Mitel says to upgrade, and the hardening is an extra, service-impacting layer.",
+      "s": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "q": "A colleague suggests patching only for the eight CVEs in KEV. What does the source advise?",
+      "o": [
+       "Ignore the other seven because they are not exploited",
+       "Do nothing until CISA adds the other seven",
+       "Patch only the AWV component",
+       "Upgrade to the fixed releases, which close all 15 flaws, including critical unauthenticated ones outside KEV"
+      ],
+      "a": 3,
+      "e": "The seven non-KEV flaws include unauthenticated critical command injection (CVSS 9.8 to 10.0), and they are fixed in the same releases.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "Your MiVB SVI is on R2.1.0.9-5 and the upgrade cannot happen this week. What is the most sensible interim step?",
+      "o": [
+       "Apply the KB000129466 hardening, accept and record the service impact, and plan the upgrade to R2.1.0.9-6",
+       "Leave it as is, because MiVB SVI is not affected",
+       "Delete conference accounts and keep the version",
+       "Upgrade MiCollab only"
+      ],
+      "a": 0,
+      "e": "R2.1.0.9-5 and earlier are affected. The hardening is an interim measure, it is service impacting, and it should be replaced by the upgrade.",
+      "s": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "q": "After upgrading, your provider says 'all done'. What should you still do?",
+      "o": [
+       "Nothing, because the vulnerabilities are closed",
+       "Check logs for unexpected uploads, conference creation or command execution, review admin accounts, and treat any confirmed hit as an incident",
+       "Wait for a public PoC to be verified",
+       "Only record the new version number"
+      ],
+      "a": 1,
+      "e": "Recording the installed version is useful proof of the patch. But the patch does not show whether the system was used earlier, so the logs and accounts need a look.",
+      "s": [
+       0,
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "checked": "2026-12-23",
+  "quizReviewed": false
+ },
+ {
   "id": "nz-breach-wave-2026",
   "title": "NZ breach wave: suppliers in the firing line",
   "cat": "cyber",
