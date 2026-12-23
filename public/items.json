@@ -1,5 +1,511 @@
 [
  {
+  "id": "teams-it-support-impersonation-nz",
+  "title": "Fake IT support on Microsoft Teams used to steal SharePoint and OneDrive data",
+  "cat": "cyber",
+  "status": "live",
+  "region": "New Zealand",
+  "period": "21 - 23 Dec 2026",
+  "date": "2026-12-21",
+  "headline": "NCSC NZ is getting several reports of attackers posing as IT support in external Teams chats and calls. They talk staff into granting remote access, then use the session to reach SharePoint and OneDrive files.",
+  "summary": "On 21 December 2026 the National Cyber Security Centre (NCSC) published an alert (TLP Clear) saying it is receiving several reports of threat actors misusing Microsoft Teams to impersonate IT support and gain unauthorised access to organisational information. Multiple staff in organisations are being targeted. The actors set up accounts in external Microsoft 365 tenants, use display names that look like IT support teams, helpdesks or service providers, and start unsolicited Teams chats or calls. They claim to be dealing with a technical issue, security alert or required system update. They try to get the employee to start a remote support session with Microsoft Quick Assist or another remote monitoring and management tool. With that access they may steal authentication tokens from the existing Microsoft 365 session, then access and download files from SharePoint Online and OneDrive for Business. NCSC says this does not need a software vulnerability in Teams. It relies on trusted communication channels, legitimate remote support tools and existing authenticated sessions. NCSC asks organisations using Microsoft 365 to review their external Teams settings, remote support arrangements, identity protections and monitoring.",
+  "timeline": [
+   {
+    "d": "21 Dec",
+    "t": "NCSC publishes the alert at 3:00PM, rated TLP Clear, and lists it as its latest alert on its home page."
+   }
+  ],
+  "facts": [
+   {
+    "l": "NCSC alert published",
+    "v": "21 December 2026 (TLP Clear)"
+   },
+   {
+    "l": "Software vulnerability in Teams needed",
+    "v": "No"
+   },
+   {
+    "l": "Remote tool named in the alert",
+    "v": "Microsoft Quick Assist"
+   },
+   {
+    "l": "Data stores reached through the hijacked session",
+    "v": "SharePoint Online and OneDrive for Business"
+   }
+  ],
+  "why": "A stolen session token may let an attacker reach Microsoft 365 without the password or the multifactor authentication (MFA) step. NCSC says token misuse can first look like normal user activity, especially where monitoring focuses on successful or failed sign-ins. One compromised account may also reach many SharePoint sites and shared documents, so the harm can go well beyond the first person contacted.",
+  "actions": [
+   "Check your Teams admin settings for external communication. Where practical, restrict it to approved domains, block untrusted or unnecessary external domains, and review settings for unmanaged Teams users, personal Microsoft accounts and trial-only tenants. Weigh this against real external collaboration needs.",
+   "Review Continuous Access Evaluation (CAE) in Microsoft Entra ID and make sure it is not unnecessarily disabled.",
+   "Tell staff that an unsolicited Teams chat or call from 'IT support' outside your organisation should not be trusted just because it came through Teams, and that they should not start a Quick Assist or other remote support session because of it.",
+   "Ask your security team or IT provider to watch for the sequence NCSC describes: an unsolicited Teams contact, then remote support activity, then unusual SharePoint downloads. Compare Teams, Entra, endpoint and Microsoft 365 audit logs, and review your remote support arrangements."
+  ],
+  "sources": [
+   {
+    "t": "NCSC NZ - Threat actors exploiting Microsoft Teams to gain access to SharePoint and OneDrive data (21 Dec 2026)",
+    "u": "https://www.ncsc.govt.nz/alerts/threat-actors-exploiting-microsoft-teams-to-gain-access-to-sharepoint-and-onedrive-data/"
+   },
+   {
+    "t": "NCSC NZ - Welcome to the National Cyber Security Centre, latest alerts list (printed 23 Dec 2026)",
+    "u": "https://www.ncsc.govt.nz/"
+   }
+  ],
+  "levels": [
+   {
+    "name": "Easy",
+    "qs": [
+     {
+      "q": "Which remote support tool does NCSC name as one the attackers try to get staff to start?",
+      "o": [
+       "Microsoft Quick Assist",
+       "Microsoft Purview audit",
+       "Microsoft Entra audit logs",
+       "Microsoft Defender XDR"
+      ],
+      "a": 0,
+      "e": "NCSC says the actor tries to get the employee to start a remote support session using Microsoft Quick Assist or another remote monitoring and management tool.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Does this activity need an exploited software vulnerability in Microsoft Teams?",
+      "o": [
+       "Yes, attackers exploit a flaw in the Teams client that lets their chats bypass external tenant restrictions and run code on the victim's device",
+       "No, it relies on trusted communication channels, legitimate remote support tools and existing authenticated sessions",
+       "Yes, but only through Quick Assist, which has an unpatched flaw",
+       "Partly, because attackers need a Teams zero-day to start the chat, though the rest relies on legitimate tools"
+      ],
+      "a": 1,
+      "e": "NCSC says the activity does not require exploiting a software vulnerability in Teams.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Who do the attackers pose as when they contact staff?",
+      "o": [
+       "Microsoft account security staff, messaging from inside your own organisation's tenant after stealing an administrator's credentials",
+       "Senior executives and finance managers, using spoofed internal email addresses to request urgent payments",
+       "IT support teams, helpdesks or service providers, using accounts in external Microsoft 365 tenants",
+       "NCSC analysts, using personal Microsoft accounts to ask staff to install a security update"
+      ],
+      "a": 2,
+      "e": "The actors use display names that resemble legitimate IT support teams, helpdesks or service providers, from external tenants.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Which stores of information does the hijacked session let the attackers reach?",
+      "o": [
+       "Exchange Online mailboxes and shared calendars only",
+       "Teams meeting recordings and chat history only",
+       "Files saved locally on the employee's laptop only",
+       "SharePoint Online and OneDrive for Business"
+      ],
+      "a": 3,
+      "e": "The alert says the sessions can be used to access and download information in SharePoint Online and OneDrive for Business.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Medium",
+    "qs": [
+     {
+      "q": "Why might an attacker get into Microsoft 365 without the password or an MFA prompt?",
+      "o": [
+       "They exploit a flaw in Entra ID that lets remote support tools switch off MFA for any account on the device they control",
+       "They guess passwords from earlier breaches and rely on staff approving the MFA prompt without checking it",
+       "They use a Teams vulnerability that disables conditional access for the whole tenant while the chat is open",
+       "They use an existing logged-in session or a stolen session token, so no new password or MFA challenge is needed"
+      ],
+      "a": 3,
+      "e": "NCSC says a usable stolen token may allow access without repeating the original password or MFA challenge. This is called session hijacking or token theft.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Which log source should show Quick Assist execution and other remote access activity?",
+      "o": [
+       "Endpoint telemetry",
+       "Microsoft Purview audit, which covers SharePoint and OneDrive file events",
+       "Microsoft Entra sign-in logs, which cover unusual IP addresses and devices",
+       "Microsoft Entra audit logs, which cover account and authentication method changes"
+      ],
+      "a": 0,
+      "e": "NCSC lists endpoint telemetry for Quick Assist execution, remote access activity and suspicious processes. The other sources cover different activity.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Which source covers account changes, authentication method changes and session revocation?",
+      "o": [
+       "Microsoft Entra sign-in logs, which show unusual IP addresses and devices",
+       "Microsoft Entra audit logs",
+       "Microsoft Purview audit, which shows file access and download events",
+       "Microsoft Defender XDR, which correlates identity, endpoint and cloud activity"
+      ],
+      "a": 1,
+      "e": "NCSC lists Entra audit logs for account changes, authentication method changes and session revocation. Sign-in logs cover IP addresses, devices, locations and session activity.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Which pattern does NCSC say security teams should pay particular attention to?",
+      "o": [
+       "Repeated failed password sign-ins from overseas, then new inbox forwarding rules and large email attachments sent to personal addresses",
+       "A phishing email with a malicious link, then macro execution and ransomware encrypting file servers",
+       "An unsolicited Teams contact followed by remote support activity and unusual SharePoint downloads",
+       "Mass Teams messages from internal accounts, then new guest users being added and Exchange mailboxes being exported"
+      ],
+      "a": 2,
+      "e": "NCSC says no single indicator necessarily establishes compromise. The sequence of unsolicited Teams contact, remote support activity and unusual SharePoint downloads is what to watch.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hard",
+    "qs": [
+     {
+      "q": "A staff member at a NZ firm says a 'Helpdesk' account from an unfamiliar tenant messaged them on Teams about a security alert and asked them to start Quick Assist. They have not started it. What is the best response?",
+      "o": [
+       "Wait until Quick Assist is actually started before acting, since NCSC advises action only once remote support activity appears in endpoint logs, then reset the user's password",
+       "Treat it as the pattern NCSC describes, tell the user not to start the session, and check Teams for other staff contacted from that tenant",
+       "Treat it as a harmless mistake because no session started, ask the user to delete the chat, and take no further action",
+       "Ask the user to reply to the helpdesk account to verify who they are, and start Quick Assist only if they are given a ticket number"
+      ],
+      "a": 1,
+      "e": "This matches the alert: unsolicited external Teams contact, a claimed security alert, and a Quick Assist request. NCSC says multiple staff are targeted and suggests monitoring external Teams communications. Token misuse can look like normal activity, so waiting for sign-in alerts is risky.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Your team sees Quick Assist run on a laptop after an external Teams chat. Then the same user downloads many SharePoint files. Entra sign-in logs show nothing unusual. What is the best conclusion?",
+      "o": [
+       "No compromise, because Entra sign-in logs show nothing unusual and the downloads came from the user's own authenticated account, so no action is needed",
+       "Likely a Teams software vulnerability, so wait for Microsoft to release a patch before investigating further",
+       "A false alarm, since legitimate remote support tools like Quick Assist are not used in these attacks",
+       "Possible compromise, because token misuse can look like normal user activity, so investigate across Teams, Entra, endpoint and audit logs"
+      ],
+      "a": 3,
+      "e": "NCSC says activity using a stolen token may resemble legitimate activity, especially where monitoring focuses on sign-ins. The sequence of Teams contact, remote support and downloads is the signal. Consequences can also reach beyond the first user.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "An admin wants to lower the risk, but staff still work with outside partners on Teams. Which plan best fits the NCSC advice?",
+      "o": [
+       "Block all external Teams communication permanently for everyone with no exceptions, and disable Continuous Access Evaluation so sessions are not re-checked during working hours",
+       "Leave external Teams settings unchanged and rely on staff training alone to spot fake helpdesk names",
+       "Keep external access open to all tenants, including personal accounts and trial-only tenants, and tell staff to be careful",
+       "Restrict external Teams communication where practical, block untrusted domains, and check Continuous Access Evaluation in Entra is not unnecessarily disabled"
+      ],
+      "a": 3,
+      "e": "NCSC recommends a layered approach: restrict external Teams communication where operationally practical while balancing legitimate collaboration, and review CAE in Entra ID. A stolen token may avoid MFA, so relying on MFA alone is not enough.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "A user tells you they let a caller from 'IT support' into their laptop yesterday via Quick Assist. Which investigation best fits the NCSC advice?",
+      "o": [
+       "Correlate Teams external contact, Entra sign-in and audit logs, endpoint Quick Assist activity, and Purview SharePoint and OneDrive download events",
+       "Search email gateway logs for phishing links and scan the laptop for Teams vulnerabilities, then wait for a Microsoft patch before reviewing any SharePoint activity",
+       "Review only Entra sign-in logs for failed logins and impossible travel, and close the case if nothing unusual is found",
+       "Check only the endpoint for Quick Assist activity and uninstall the tool, since SharePoint and OneDrive files cannot be reached through the user's session"
+      ],
+      "a": 0,
+      "e": "NCSC says investigators should correlate information across Teams, Entra, endpoint security tools and Microsoft 365 audit logs. Each source covers a different part of the activity.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   }
+  ],
+  "checked": "2026-12-23",
+  "quizReviewed": false
+ },
+ {
+  "id": "servicenow-ai-platform-sandbox-escape-2026",
+  "title": "ServiceNow AI Platform: unauthenticated sandbox escape exploited",
+  "cat": "cyber",
+  "status": "live",
+  "region": "Global",
+  "period": "17 - 25 Dec 2026",
+  "date": "2026-12-22",
+  "headline": "CISA has added CVE-2026-138442, a critical ServiceNow AI Platform flaw, to its KEV catalog. An unauthenticated attacker can run code on an affected instance. ServiceNow reports limited exploitation before it fixed the issue.",
+  "summary": "CVE-2026-138442 is an unsafe reflection flaw (CWE-470) in the ServiceNow AI Platform. An unauthenticated remote attacker can use it to get past script sandbox restrictions and run arbitrary code on an affected instance. ServiceNow rates it CVSS 4.0 9.3 (Critical). ServiceNow published the CVE on 17 December 2026. CISA added it to its Known Exploited Vulnerabilities (KEV) catalog on 22 December. ServiceNow says it saw limited exploitation before the fix and told affected customers directly. ServiceNow has already updated hosted instances and has given the update to partners and self-hosted customers. The vendor's CVE record lists fixed releases for each release family (for example Zurich Patch 10 Hot Fix 4b, Patch 12, Patch 12a and Patch 13). ServiceNow article KB3241765 shows which fixed release applies to your family. KEV marks this entry as needing forensic triage. The KEV due date is 25 December 2026.",
+  "timeline": [
+   {
+    "d": "17 Dec",
+    "t": "ServiceNow's PSIRT publishes CVE-2026-138442."
+   },
+   {
+    "d": "22 Dec",
+    "t": "CISA adds CVE-2026-138442 to the KEV catalog, based on evidence of active exploitation."
+   },
+   {
+    "d": "25 Dec",
+    "t": "KEV due date for the required action."
+   }
+  ],
+  "facts": [
+   {
+    "l": "CVE ID",
+    "v": "CVE-2026-138442"
+   },
+   {
+    "l": "Severity (CVSS 4.0)",
+    "v": "9.3 (Critical)"
+   },
+   {
+    "l": "Added to CISA KEV",
+    "v": "22 December 2026"
+   },
+   {
+    "l": "KEV due date",
+    "v": "25 December 2026"
+   },
+   {
+    "l": "Known ransomware campaign use (KEV)",
+    "v": "Unknown"
+   },
+   {
+    "l": "Vendor article for fixed releases",
+    "v": "KB3241765"
+   }
+  ],
+  "why": "The flaw can be reached over the network with no login and no user action, and it can give an attacker full control over the instance's data and availability. ServiceNow says it has seen limited exploitation, so some instances may already have been touched. ServiceNow has fixed hosted instances, but self-hosted customers have to apply the update themselves. KEV also marks this entry as needing forensic triage, so applying the update alone is not enough.",
+  "actions": [
+   "Work out how each ServiceNow instance you use is run: hosted by ServiceNow, self-hosted, or looked after by a partner. For self-hosted or partner-run instances, get the exact release family and patch level.",
+   "Open ServiceNow KB3241765, find the fixed release for your release family, and apply it or upgrade to a patched release. Zurich Patch 13 is one of the listed fixed Zurich releases, not the only one.",
+   "Check which instances are exposed to the internet, then review instance logs for signs of compromise as part of forensic triage. Also check whether ServiceNow has contacted you directly about exploitation."
+  ],
+  "sources": [
+   {
+    "t": "CISA - CISA Adds Two Known Exploited Vulnerabilities to Catalog (22 Dec 2026)",
+    "u": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+   },
+   {
+    "t": "Wasteland Labs - ServiceNow AI Platform Sandbox Escape (CVE-2026-138442) Exploited in the Wild (22 Dec 2026)",
+    "u": "https://wasteland.me/intel/CVE-2026-138442"
+   },
+   {
+    "t": "PatchBriefing - Unauthenticated Sandbox Escape in ServiceNow AI Platform Exploited in the Wild (CVE-2026-138442) (22 Dec 2026)",
+    "u": "https://patchbriefing.com/critical/actively-exploited-flaw-in-servicenow-ai-platform-what-we-know-so-far"
+   }
+  ],
+  "levels": [
+   {
+    "name": "Easy",
+    "qs": [
+     {
+      "q": "What does CVE-2026-138442 let an unauthenticated remote attacker do on an affected ServiceNow AI Platform instance?",
+      "o": [
+       "Reset admin passwords for other users, but only after the attacker has first logged in",
+       "Read exported reports from the instance, but without being able to run any code on it",
+       "Bypass script sandbox restrictions and run arbitrary code on the affected instance",
+       "Redirect users to a fake login page, but only if they first click a link in an email"
+      ],
+      "a": 2,
+      "e": "It is an unsafe reflection flaw that lets an unauthenticated attacker escape the script sandbox and run arbitrary code.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "What CVSS 4.0 score does ServiceNow give CVE-2026-138442?",
+      "o": [
+       "9.3 (Critical)",
+       "8.1 (High)",
+       "7.5 (High)",
+       "10.0 (Critical)"
+      ],
+      "a": 0,
+      "e": "ServiceNow rates it CVSS 4.0 9.3 (Critical).",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "On what date did CISA add CVE-2026-138442 to its KEV catalog?",
+      "o": [
+       "17 December 2026",
+       "25 December 2026",
+       "20 December 2026",
+       "22 December 2026"
+      ],
+      "a": 3,
+      "e": "CISA added it on 22 December 2026. ServiceNow published the CVE earlier, on 17 December.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "What is the KEV due date for CVE-2026-138442?",
+      "o": [
+       "22 December 2026",
+       "25 December 2026",
+       "31 December 2026",
+       "17 December 2026"
+      ],
+      "a": 1,
+      "e": "The KEV due date is 25 December 2026.",
+      "s": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Medium",
+    "qs": [
+     {
+      "q": "Who has to apply the ServiceNow update themselves for CVE-2026-138442?",
+      "o": [
+       "Customers on hosted instances, because ServiceNow only supplies the fix on request",
+       "Self-hosted customers, because ServiceNow has already updated hosted instances",
+       "Nobody, because ServiceNow has applied the fix to every kind of instance",
+       "Only customers that ServiceNow notified directly about exploitation"
+      ],
+      "a": 1,
+      "e": "ServiceNow says it has already updated hosted instances and has provided the update to partners and self-hosted customers, who must apply it.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "KEV lists known ransomware campaign use for this flaw as \"Unknown\". What does that mean?",
+      "o": [
+       "Ransomware groups have been ruled out, so the flaw is lower priority than other KEV entries and can wait for routine patching cycles",
+       "CISA has confirmed ransomware groups are using it, but has not yet named which campaigns are responsible",
+       "Ransomware use is not known either way, and the flaw is still exploited and needs fixing",
+       "The flaw has not been exploited in the wild yet, because KEV only shows Unknown when no exploitation evidence has been collected"
+      ],
+      "a": 2,
+      "e": "\"Unknown\" means ransomware use is not known. The flaw is still confirmed as exploited, and the KEV entry stands.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "Zurich Patch 13 is mentioned for this flaw. Which statement is correct?",
+      "o": [
+       "It is one of several fixed Zurich releases listed, so check KB3241765 for your own family",
+       "It is the only fixed Zurich release, so every Zurich instance must move to Patch 13 whatever its current patch level",
+       "It is a release that ServiceNow applied to hosted instances only, so self-hosted customers must wait for a different fix",
+       "It is a workaround setting rather than a release, so customers should enable it as described in KB3241765 instead of upgrading"
+      ],
+      "a": 0,
+      "e": "The vendor record lists fixed releases for each family. For Zurich these include Patch 10 Hot Fix 4b, Patch 12, Patch 12a and Patch 13. KB3241765 shows which applies to you.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "CISA's BOD 26-04 covers this flaw's KEV deadline. Who is it binding on?",
+      "o": [
+       "All organisations worldwide that use ServiceNow, because KEV due dates are legally enforceable on every customer of an affected vendor",
+       "US Federal Civilian Executive Branch agencies, while CISA encourages everyone to prioritise KEV flaws",
+       "Only ServiceNow and its hosting partners, who must have every customer instance patched by the due date",
+       "US state and local governments and private critical infrastructure operators, but not federal agencies, which follow separate rules"
+      ],
+      "a": 1,
+      "e": "BOD 26-04 applies only to US federal civilian agencies, but CISA encourages all organisations to prioritise KEV vulnerabilities.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hard",
+    "qs": [
+     {
+      "q": "A NZ company runs its own ServiceNow instance on the Brazil release family, reachable from the internet. What is the best plan?",
+      "o": [
+       "Wait for NVD to finish its analysis, then patch, because the CVE is still awaiting analysis",
+       "Assume ServiceNow has already fixed it, because hosted instances were updated first",
+       "Apply the update and treat the matter as closed, since patching shows nobody got in",
+       "Check KB3241765 for the fixed Brazil release, apply it, then review logs for compromise"
+      ],
+      "a": 3,
+      "e": "Self-hosted customers must apply the update themselves. KB3241765 gives the fixed release per family, and KEV requires forensic triage, so logs should be checked too.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "A NZ firm's ServiceNow instance is fully hosted by ServiceNow. What is a sensible response this week?",
+      "o": [
+       "Confirm the instance is hosted, check whether ServiceNow has contacted you, and review your logs",
+       "Do nothing, since hosted instances are already updated, so there is no need to check for contact from ServiceNow or review any logs",
+       "Download the fixed release from KB3241765 and install it yourself on the hosted instance before the weekend",
+       "Wait for ServiceNow to publish a separate advisory, because limited exploitation means customers need not review logs yet"
+      ],
+      "a": 0,
+      "e": "ServiceNow has deployed the update to hosted instances and told affected customers directly. The firm should still confirm its status and check its logs, as KEV requires forensic triage.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "A NZ manager says the 25 December deadline is for US agencies, so the team can wait. What is the best reply?",
+      "o": [
+       "Agree: the deadline only applies to US agencies, and KEV entries matter to NZ firms only once ransomware use has been confirmed",
+       "Disagree: the deadline is legally binding on NZ firms that use ServiceNow, so they face penalties from CISA if they miss 25 December",
+       "Agree: ServiceNow has already updated hosted instances, so no NZ firm of any kind needs to take any action on this flaw",
+       "Disagree: the deadline binds only US agencies, but the flaw is exploited, so prioritise the fix"
+      ],
+      "a": 3,
+      "e": "BOD 26-04 binds only US federal civilian agencies. CISA still encourages all organisations to prioritise KEV flaws, and this one has confirmed exploitation.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "A NZ firm's ServiceNow instance is run by an outside partner. The firm wants to know if it is covered. What should it ask?",
+      "o": [
+       "Nothing, because partner-run instances are always updated by ServiceNow itself and only self-hosted customers need to check their status",
+       "Which release family and patch level the instance is on, whether the fix is applied, and whether it is exposed to the internet",
+       "Only whether ServiceNow has published the CVE, since the 9.3 score applies equally to every instance and the details do not matter",
+       "Whether the partner has enabled the script sandbox, since turning it on removes the need to apply a fixed release, even if the instance is internet-exposed"
+      ],
+      "a": 1,
+      "e": "ServiceNow has provided the update to partners and self-hosted customers. The firm needs the release, the fix status and the internet exposure, which stakeholders are responsible for checking.",
+      "s": [
+       1,
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "checked": "2026-12-23",
+  "quizReviewed": false
+ },
+ {
   "id": "mitel-micollab-exploited-2026",
   "title": "Mitel MiCollab: eight flaws exploited, public PoC out",
   "cat": "cyber",
