@@ -1,5 +1,564 @@
 [
  {
+  "id": "cisco-asa-ftd-vpn-rce-2026",
+  "title": "Cisco ASA and FTD VPN flaw (CVSS 10.0) is being exploited, and NCSC NZ has listed an alert",
+  "cat": "cyber",
+  "status": "live",
+  "region": "New Zealand",
+  "period": "16 - 24 Dec 2026",
+  "date": "2026-12-21",
+  "headline": "Cisco says attackers are exploiting CVE-2026-131524, a CVSS 10.0 flaw in the VPN web server of Cisco Secure Firewall ASA and FTD software. There is no workaround, so affected firewalls need a fixed release and a check for earlier compromise.",
+  "summary": "On 16 December 2026 Cisco published an advisory for CVE-2026-131524 (CVSS 10.0). A remote attacker with no login could run code as root on a vulnerable Cisco Secure Firewall ASA or FTD device, or crash it. The flaw is in the VPN web server. A device is vulnerable if it runs an affected release and has SSL VPN enabled, or IKEv2 remote-access VPN with client services enabled. Cisco's Product Security Incident Response Team became aware of active exploitation in November 2026. Cisco has not said who is behind the attacks, how many organisations were hit, when the attacks began, or what they achieved. The fix shipped on 16 September in a scheduled hardening release, but the flaw only got its own CVE and public advisory in December. CISA added it to its Known Exploited Vulnerabilities catalog on 16 December and asked for forensic triage. The NCSC home page lists an alert for CVE-2026-131524 dated 17 December 2026. Cisco also disclosed four more SSL VPN flaws, which the September releases do not cover. Cisco says there is no workaround for any of the five flaws. Updating removes the flaw but not an intruder who already used it, so a firewall that sat exposed and unpatched needs a review as well as an update.",
+  "timeline": [
+   {
+    "d": "16 Sep",
+    "t": "The fix for CVE-2026-131524 ships in a scheduled Cisco hardening release."
+   },
+   {
+    "d": "Nov",
+    "t": "Cisco's PSIRT becomes aware of active exploitation of the flaw."
+   },
+   {
+    "d": "16 Dec",
+    "t": "Cisco publishes its advisory, and CISA adds CVE-2026-131524 to the Known Exploited Vulnerabilities catalog."
+   },
+   {
+    "d": "17 Dec",
+    "t": "NCSC NZ lists its vulnerability alert for CVE-2026-131524 affecting Cisco Secure Firewall ASA and FTD."
+   },
+   {
+    "d": "19 Dec",
+    "t": "CISA's deadline for US federal civilian agencies to patch and do forensic triage."
+   },
+   {
+    "d": "Jan 2027",
+    "t": "Cisco plans FTD releases 7.4.13 and 7.6.11. These are not out yet."
+   }
+  ],
+  "facts": [
+   {
+    "l": "Exploited flaw",
+    "v": "CVE-2026-131524, CVSS 10.0, remote code execution as root or a device crash"
+   },
+   {
+    "l": "Vulnerable when",
+    "v": "An affected release has SSL VPN enabled, or IKEv2 remote-access VPN with client services enabled"
+   },
+   {
+    "l": "Exploitation",
+    "v": "Cisco PSIRT became aware in November 2026. Who, how many and when the attacks began are not stated"
+   },
+   {
+    "l": "CISA KEV",
+    "v": "Added 16 December 2026, with a federal patch deadline of 19 December"
+   },
+   {
+    "l": "Workaround",
+    "v": "None, according to Cisco"
+   },
+   {
+    "l": "Not affected",
+    "v": "Secure Firewall Management Center (FMC)"
+   },
+   {
+    "l": "Four other SSL VPN flaws",
+    "v": "CVE-2026-131525 (7.4), CVE-2026-131527 (6.8), CVE-2026-131526 (5.3), CVE-2026-131529 (5.3). Cisco is not aware of malicious use"
+   },
+   {
+    "l": "Fixed releases for all five flaws",
+    "v": "ASA 9.20.4.54, 9.22.3.50, 9.24.10.3. FTD hot fixes 7.4.12-HZ-3, 7.6.10-ES-1, 10.1.1-F-2, 10.1.1-E-1"
+   }
+  ],
+  "why": "The flaw needs no login and gives root control of a firewall that sits at the edge of the network. Cisco says it is being exploited. Cisco also says there is no workaround, so a device that cannot be updated stays exposed. A firewall patched in September is protected from this flaw, but it can still need newer updates for the four other VPN flaws. A device that was exposed and unpatched may already have been used by an attacker, and updating does not remove that.",
+  "actions": [
+   "List every Cisco ASA and FTD device and check whether SSL VPN, or IKEv2 remote-access VPN with client services, is enabled. Use the Cisco Software Checker to match each build to the advisories.",
+   "Install the fixed releases: ASA 9.20.4.54, 9.22.3.50 or 9.24.10.3, or the FTD hot fixes 7.4.12-HZ-3, 7.6.10-ES-1, 10.1.1-F-2 or 10.1.1-E-1. These cover all five flaws.",
+   "Plan a migration for devices on release trains with no fixed build listed (ASA 9.18 and earlier, 9.23; FTD 7.2 and earlier, 7.7, 10.0), because there is no workaround.",
+   "Review any firewall that was exposed and unpatched for signs of compromise, since updating does not remove an intruder. Treat CISA's forensic triage advice as a guide.",
+   "Do not rely on certificate-only authentication to cover the exploited flaw. That exception applies to the four SSL VPN flaws only."
+  ],
+  "sources": [
+   {
+    "t": "NCSC NZ - Welcome to the National Cyber Security Centre, latest alerts list (printed 24 Dec 2026)",
+    "u": "https://www.ncsc.govt.nz/"
+   },
+   {
+    "t": "The Hacker News - Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls (16 Dec 2026)",
+    "u": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
+   },
+   {
+    "t": "SecurityWeek - Code Execution Flaw in Cisco Firewalls Exploited in Attacks (17 Dec 2026)",
+    "u": "https://www.securityweek.com/code-execution-flaw-in-cisco-firewalls-exploited-in-attacks/"
+   }
+  ],
+  "levels": [
+   {
+    "name": "Easy",
+    "qs": [
+     {
+      "q": "What CVSS score is CVE-2026-131524 given?",
+      "o": [
+       "9.8",
+       "8.6",
+       "10.0",
+       "7.4, the same score as the highest-rated of the four other SSL VPN flaws, which is high but not critical"
+      ],
+      "a": 2,
+      "e": "Both articles give CVE-2026-131524 a CVSS score of 10. The 7.4 belongs to the authentication bypass CVE-2026-131525.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "Which Cisco features must be enabled for a device on an affected release to be vulnerable to CVE-2026-131524?",
+      "o": [
+       "SSL VPN, or IKEv2 remote-access VPN with client services",
+       "Only the Secure Firewall Management Center web interface",
+       "Site-to-site IPsec tunnels and cloud-delivered management",
+       "Only certificate authentication with SCEP enrollment disabled"
+      ],
+      "a": 0,
+      "e": "Cisco says only devices with SSL VPN, or IKEv2 remote-access VPN with client services, enabled are vulnerable.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "Which Cisco product is NOT affected by the five flaws disclosed in December?",
+      "o": [
+       "Cisco Secure Firewall ASA software",
+       "Cisco Secure Firewall FTD software",
+       "Cisco Secure Access, the cloud service, before it was fixed",
+       "Secure Firewall Management Center (FMC)"
+      ],
+      "a": 3,
+      "e": "FMC is not affected. Cisco Secure Access was affected but has been fixed in the cloud.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "What date does the NCSC home page give for its alert on CVE-2026-131524 affecting Cisco Secure Firewall ASA and FTD?",
+      "o": [
+       "11 December 2026",
+       "17 December 2026",
+       "21 December 2026",
+       "24 December 2026"
+      ],
+      "a": 1,
+      "e": "The NCSC latest alerts list shows the Cisco alert on 17 December 2026. The 21 December alert is about Microsoft Teams.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Medium",
+    "qs": [
+     {
+      "q": "A firewall was updated and is now on a fixed release. What does that tell you about whether an attacker already got in?",
+      "o": [
+       "Nothing is left to check, because installing a fixed release also removes any persistence an attacker planted, so the device can be treated as clean straight away",
+       "Updating removes the flaw, not an intruder, so a device that was exposed and unpatched still needs a review",
+       "It shows the device was never attacked, because only unpatched firewalls were targeted and any updated one stayed safe",
+       "Only the Secure Firewall Management Center needs a review, since the exploited flaw sits in FMC rather than in the firewall itself"
+      ],
+      "a": 1,
+      "e": "The Hacker News says updating removes the flaw, not an intruder who already used it, so an exposed, unpatched firewall needs a review as well as an update.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "A firewall installed the September hardening release. Which statement is correct?",
+      "o": [
+       "It is protected against all five flaws, because the September release was the fix for every CVE in the December advisory and nothing further is needed",
+       "It is not protected against CVE-2026-131524, because the fix only arrived with the December advisory and the September release predates it",
+       "It is protected against the four other flaws but still vulnerable to CVE-2026-131524, which needs a separate December patch",
+       "It is protected against CVE-2026-131524 but can still need newer updates for four other VPN flaws"
+      ],
+      "a": 3,
+      "e": "The September release fixed CVE-2026-131524. It does not cover the four SSL VPN flaws disclosed alongside it, so a firewall patched in September can still need newer updates.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "Which statement correctly separates the exploited flaw from the four other SSL VPN flaws?",
+      "o": [
+       "CVE-2026-131524 is exploited, while Cisco says it is not aware of malicious use of the other four",
+       "All five flaws are being exploited in the wild, but only CVE-2026-131524 has a CVSS score of 10.0 and a CISA deadline",
+       "CVE-2026-131524 only affects FTD devices, while the four other flaws affect ASA devices running SSL VPN and have a Cisco workaround",
+       "The four other flaws are the ones being exploited in the wild, while CVE-2026-131524 was found in testing and has no known attacks against it"
+      ],
+      "a": 0,
+      "e": "Cisco's PSIRT became aware of exploitation of CVE-2026-131524 in November. For the other four, Cisco says it is not aware of public announcements or malicious use. Cisco has not said who is behind the attacks.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "A team says its tunnel groups all use certificate authentication with SCEP enrollment disabled. What does that change?",
+      "o": [
+       "It removes exposure to all five flaws, including the exploited CVE-2026-131524, so no update is needed for those tunnel groups",
+       "It removes exposure to the exploited CVE-2026-131524 only, while the four other SSL VPN flaws still apply to the device",
+       "It removes exposure to the four SSL VPN flaws only, not to the exploited CVE-2026-131524",
+       "It changes nothing at all, because certificate-only authentication has no bearing on any of the five flaws and Cisco lists no exceptions for it"
+      ],
+      "a": 2,
+      "e": "The certificate-authentication exception applies to the four SSL VPN flaws only, not to the exploited one.",
+      "s": [
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hard",
+    "qs": [
+     {
+      "q": "A NZ council runs an ASA on 9.20.4.49, installed in September. It has SSL VPN on, with a tunnel group using LDAP logins. What is the best next step?",
+      "o": [
+       "Move to 9.20.4.54, because September's release fixes the exploited flaw but not the four newer SSL VPN flaws",
+       "Stay on 9.20.4.49, because LDAP logins mean the SSL VPN flaws do not apply and the September release already covers the exploited flaw",
+       "Apply a workaround such as disabling LDAP logins on the tunnel group, since Cisco's advisory describes this as a way to avoid all five flaws",
+       "Wait for the FTD 7.4.13 release in January 2027, because that is the next release that will fix these flaws on ASA devices"
+      ],
+      "a": 0,
+      "e": "ASA 9.20.4.49 is one of the September fixes for CVE-2026-131524. The four SSL VPN flaws apply where tunnel groups use interactive authentication such as LDAP, and the first fixed release for 9.20 is 9.20.4.54. Cisco says there is no workaround.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "A NZ retailer's ASA on the 9.22 train has IKEv2 remote-access VPN with client services on. It was exposed and unpatched through November and early December. What should the team do?",
+      "o": [
+       "Update to 9.22.3.50 only, because the update removes any intruder who used the flaw and no further review of the firewall is needed",
+       "Disable IKEv2 client services as a workaround and skip the update, since Cisco says this removes the risk for all five flaws",
+       "Update to 9.22.3.50 and also review the firewall for signs of compromise, because updating does not remove an intruder",
+       "Review the firewall for compromise but hold off updating, because the 9.22 train has no fixed build and the team must wait for the January 2027 releases"
+      ],
+      "a": 2,
+      "e": "IKEv2 remote-access VPN with client services is a vulnerable configuration. 9.22.3.50 is the first fixed release, and updating does not remove an intruder, so the exposed device also needs a review.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "A NZ clinic's FTD firewall runs release 7.2 and has SSL VPN on. The admin proposes applying the 7.4.12-HZ-3 hot fix. What is the right conclusion?",
+      "o": [
+       "Apply it now, because hot fixes are valid for any FTD release train",
+       "Wait for 7.4.13 in January 2027, because 7.2 devices cannot be exposed until then",
+       "Switch every tunnel group to certificate authentication, which Cisco lists as a workaround for the exploited flaw",
+       "Plan a move to a fixed release, because 7.2 and earlier has no fixed build and Cisco says there is no workaround"
+      ],
+      "a": 3,
+      "e": "FTD 7.2 and earlier is a migrate train with no fixed build listed. Cisco says there is no workaround, and the certificate exception covers only the four SSL VPN flaws, so the device stays exposed until it moves.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "An IT manager says all their ASA tunnel groups use certificates with SCEP disabled, so they are unaffected by the whole Cisco notice. The ASA is on an affected release with SSL VPN enabled. Which reply is best?",
+      "o": [
+       "Agree: certificate authentication with SCEP disabled protects against every flaw in the notice, so the manager can skip both the update and any review of the device",
+       "Partly agree: the exception covers the exploited flaw but not the four others, so the manager only needs to update for the lesser SSL VPN flaws",
+       "Disagree: that exception covers only the four SSL VPN flaws, so the exploited flaw still needs a fixed release and a compromise check",
+       "Disagree: the exception is valid, but the manager must still check that Secure Firewall Management Center is patched, because that is where the exploited flaw sits"
+      ],
+      "a": 2,
+      "e": "The certificate exception applies to the four SSL VPN flaws only. CVE-2026-131524 still affects an affected release with SSL VPN enabled, and FMC is not affected.",
+      "s": [
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "checked": "2026-12-24",
+  "quizReviewed": false
+ },
+ {
+  "id": "movable-type-exploited-2026",
+  "title": "Six Apart Movable Type: unauthenticated RCE and data leak flaws exploited",
+  "cat": "cyber",
+  "status": "live",
+  "region": "Global",
+  "period": "23 - 24 Dec 2026",
+  "date": "2026-12-23",
+  "headline": "CISA has added two Six Apart Movable Type flaws to its list of exploited vulnerabilities. One lets an unauthenticated attacker run commands on the web server through mt-wizard.cgi. The other leaks information through the Data API. The pages disagree on fixed versions, so check Six Apart's advisory.",
+  "summary": "On 23 December 2026 CISA added two Six Apart Movable Type flaws to its Known Exploited Vulnerabilities (KEV) list. CVE-2026-125615 is an OS command injection. An unauthenticated remote attacker can send a crafted request to mt-wizard.cgi and run arbitrary operating system commands on the web server. It is rated CVSS 3.0 9.8 (Critical). Alfasado PowerCMS is also affected (7.00-7.2, 6.00-6.84 and 5.00-5.44). CVE-2026-144980 is an observable discrepancy bug in the Data API. A remote attacker who is not logged in can obtain sensitive information. It is rated 8.7 (CVSS 4.0). One source says the vendor has seen attacks on it, and that the same release also fixes a remote code execution flaw (CVE-2026-139968) and an SQL injection flaw (CVE-2026-154040) in the Listing Framework. The sources give different fixed versions. One page lists 9.3.2, 9.0.12 and 8.8.8 for CVE-2026-125615. The other lists 9.3.3, 9.0.13 and 8.8.9 (Premium 2.21) for CVE-2026-144980. Check the Six Apart advisory before choosing a version. The vendor says its own cloud edition is already updated and MovableType.net is not affected. Anyone who runs Movable Type or PowerCMS themselves should check their versions, patch, and block or remove access to mt-wizard.cgi.",
+  "timeline": [
+   {
+    "d": "1 Dec",
+    "t": "Six Apart advisory at sixapart.jp is dated 2026/12/01, as linked from the Patchwire page for CVE-2026-125615."
+   },
+   {
+    "d": "22 Dec",
+    "t": "Fixed Movable Type versions 9.3.3, 9.0.13 and 8.8.9 (Premium 2.21) are dated 22 December 2026 (vendor), per NamiQ."
+   },
+   {
+    "d": "23 Dec",
+    "t": "CISA adds CVE-2026-125615 (mt-wizard.cgi command injection) and CVE-2026-144980 (Data API information disclosure) to its KEV list."
+   },
+   {
+    "d": "26 Dec",
+    "t": "CISA's due date for US federal agencies to fix both flaws."
+   }
+  ],
+  "facts": [
+   {
+    "l": "CVE-2026-125615",
+    "v": "OS command injection in mt-wizard.cgi; CVSS 3.0 9.8 Critical; no authentication needed; exploited (CISA KEV)"
+   },
+   {
+    "l": "CVE-2026-144980",
+    "v": "Data API information disclosure (CWE-203); 8.7 on CVSS 4.0; remote, no login; exploited (CISA KEV)"
+   },
+   {
+    "l": "Fixed versions given for CVE-2026-125615",
+    "v": "9.3.2, 9.0.12, 8.8.8 (per the CVE record, as cited by Patchwire)"
+   },
+   {
+    "l": "Fixed versions given for CVE-2026-144980",
+    "v": "9.3.3, 9.0.13, 8.8.9; Premium 2.21 (vendor, 22 Dec 2026, per NamiQ)"
+   },
+   {
+    "l": "PowerCMS affected (Alfasado)",
+    "v": "7.00-7.2, 6.00-6.84, 5.00-5.44"
+   },
+   {
+    "l": "CISA due date (US federal agencies)",
+    "v": "26 December 2026"
+   },
+   {
+    "l": "Not affected",
+    "v": "Vendor-run cloud edition (already updated) and MovableType.net, per NamiQ"
+   }
+  ],
+  "why": "CVE-2026-125615 needs no login and lets an attacker run commands on the web server. Patchwire says any internet-facing Movable Type or PowerCMS site is at risk of full server takeover. For CVE-2026-144980 the vendor says it has seen attacks, and the same release fixes remote code execution and SQL injection flaws in the Listing Framework. NamiQ says every version from 5.1 on is affected, including end-of-life ones. Workarounds are temporary, and upgrading is the only full fix. An update does not show whether someone got in first, so logs need checking too.",
+  "actions": [
+   "List every self-hosted Movable Type, Movable Type Premium, AMI and PowerCMS install, including old test or staging copies. Read the edition and version from the product itself.",
+   "Confirm the fixed versions against Six Apart's advisory, because the pages give 9.3.2/9.0.12/8.8.8 and 9.3.3/9.0.13/8.8.9 (Premium 2.21). Update, and apply Alfasado's fixes for PowerCMS.",
+   "Until you are patched, block or remove access to mt-wizard.cgi. It is a setup script and should not be reachable after install.",
+   "If you do not use the Data API, remove the execute permission from mt-data-api.cgi or delete it. Limit mt.cgi and mt-data-api.cgi to trusted IP addresses. The vendor calls both steps temporary.",
+   "Search web server logs for unexpected requests to mt-wizard.cgi and mt-data-api.cgi. If you find any, treat the server as possibly compromised.",
+   "Back up the database before updating and install into a new directory rather than overwriting, as the vendor advises. For the AMI edition, follow the vendor's update guide."
+  ],
+  "sources": [
+   {
+    "t": "Patchwire - Movable Type mt-wizard.cgi command injection exploited, added to CISA KEV (CVSS 9.8) (23 Dec 2026)",
+    "u": "https://patchwire.news/p/f6af9e7528c075e3-movable-type-mt-wizard-cgi-command-injection-exploited-added.html"
+   },
+   {
+    "t": "NamiQ - Six Apart Movable Type, CVE-2026-144980: on CISA's exploited list (23 Dec 2026)",
+    "u": "https://namiq.io/insights/six-apart-movable-type-cve-2026-144980"
+   }
+  ],
+  "levels": [
+   {
+    "name": "Easy",
+    "qs": [
+     {
+      "q": "Which script is targeted by the command injection flaw CVE-2026-125615?",
+      "o": [
+       "mt-data-api.cgi",
+       "mt.cgi",
+       "mt-wizard.cgi",
+       "mt-install.cgi"
+      ],
+      "a": 2,
+      "e": "Patchwire says an unauthenticated remote attacker can send a crafted request to mt-wizard.cgi and run operating system commands on the web server.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "Which organisation added both Movable Type flaws to its Known Exploited Vulnerabilities list on 23 December 2026?",
+      "o": [
+       "CISA",
+       "Six Apart",
+       "JVN",
+       "Alfasado"
+      ],
+      "a": 0,
+      "e": "Both pages say CISA added the flaws to its KEV list on 23 December 2026.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "What CVSS 3.0 score does Patchwire give CVE-2026-125615?",
+      "o": [
+       "7.5",
+       "8.7",
+       "6.9",
+       "9.8"
+      ],
+      "a": 3,
+      "e": "Patchwire lists CVE-2026-125615 as CVSS 3.0 9.8 Critical. The 8.7 figure is the CVSS 4.0 score for the Data API flaw, and 6.9 is the score for two other flaws.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "Which Alfasado product is also affected by the mt-wizard.cgi flaw?",
+      "o": [
+       "MovableType.net",
+       "PowerCMS",
+       "Quantum CatDV Server",
+       "Movable Type cloud edition"
+      ],
+      "a": 1,
+      "e": "Patchwire says PowerCMS from Alfasado is also affected: 7.00-7.2, 6.00-6.84 and 5.00-5.44.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Medium",
+    "qs": [
+     {
+      "q": "Which statement correctly separates the two flaws?",
+      "o": [
+       "Both are command injection flaws in mt-wizard.cgi, but only one is on the CISA list",
+       "CVE-2026-125615 is command injection in mt-wizard.cgi; CVE-2026-144980 is an information leak in the Data API",
+       "CVE-2026-125615 is an information leak in the Data API; CVE-2026-144980 is command injection in mt-wizard.cgi",
+       "Both are Data API information leaks, but only one has been exploited in the wild"
+      ],
+      "a": 1,
+      "e": "CVE-2026-125615 is OS command injection in mt-wizard.cgi. CVE-2026-144980 is an observable discrepancy (information disclosure) in the Data API. Both are on the CISA KEV list.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "Which fixed versions does NamiQ list for CVE-2026-144980?",
+      "o": [
+       "9.3.2, 9.0.12 and 8.8.8 (Premium 2.20)",
+       "9.3.3, 9.0.12 and 8.8.8 (Premium 2.21), the same branch releases the CVE record gives for the mt-wizard.cgi flaw",
+       "9.3.2, 9.0.13 and 8.8.9 (Premium 2.21)",
+       "9.3.3, 9.0.13 and 8.8.9 (Premium 2.21)"
+      ],
+      "a": 3,
+      "e": "NamiQ gives 9.3.3, 9.0.13 and 8.8.9 (Premium 2.21) as fixed for CVE-2026-144980. Patchwire gives 9.3.2, 9.0.12 and 8.8.8 for CVE-2026-125615. The two pages differ, so confirm against Six Apart's advisory.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "Why is disabling mt-data-api.cgi not a complete answer to CVE-2026-144980?",
+      "o": [
+       "The vendor calls the workarounds temporary and says upgrading is the only full fix",
+       "The vendor says the script is switched back on automatically by the next Movable Type update",
+       "The vendor says disabling it only works on the AMI edition and not on self-hosted installs",
+       "The vendor says the leak comes from mt-wizard.cgi, so the Data API script makes no difference"
+      ],
+      "a": 0,
+      "e": "NamiQ says the vendor calls the workarounds temporary and upgrading is the only full fix.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "Which setup needs no action from the customer for CVE-2026-144980?",
+      "o": [
+       "A self-hosted install with mt.cgi and mt-data-api.cgi limited to trusted IP addresses",
+       "An AMI edition install that is reachable from the internet",
+       "The vendor-run cloud edition, which the vendor says is already updated",
+       "An old 8.0.x release that has reached end of life"
+      ],
+      "a": 2,
+      "e": "NamiQ says vendor-run cloud and MovableType.net need no action. Self-hosted and AMI installs, even with limited exposure, still need updating, and end-of-life versions are still affected.",
+      "s": [
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hard",
+    "qs": [
+     {
+      "q": "A NZ firm runs self-hosted Movable Type on a release older than the fixed ones. mt-wizard.cgi is still reachable from the internet and they cannot patch today. What is the best response?",
+      "o": [
+       "Wait for the 26 December CISA date, because it is the point at which the flaw becomes exploitable",
+       "Limit only mt-data-api.cgi to trusted IP addresses, since that script is the one the exploited flaws use",
+       "Block or remove access to mt-wizard.cgi now, check web logs for unexpected requests to it, then update",
+       "Treat it as low risk, because the flaw needs a login and the setup script is only used at install time"
+      ],
+      "a": 2,
+      "e": "Patchwire says to block or remove access to mt-wizard.cgi until patched and to check servers for signs of compromise. The flaw needs no login, it is already exploited, and 26 December is only a US federal due date.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "A NZ council runs a PowerCMS 6.50 site and assumes it is safe because the advisory talks about Movable Type. What is the right reading?",
+      "o": [
+       "PowerCMS 6.00-6.84 is listed as affected, so apply Alfasado's fixes and block mt-wizard.cgi until then",
+       "PowerCMS is only affected on the 7.x line, so 6.50 needs nothing beyond a routine update",
+       "PowerCMS is covered by the Movable Type cloud update, so Six Apart has already fixed it for the council",
+       "PowerCMS is affected only by the Data API leak, so disabling mt-data-api.cgi is enough"
+      ],
+      "a": 0,
+      "e": "Patchwire lists PowerCMS 7.00-7.2, 6.00-6.84 and 5.00-5.44 as affected by the mt-wizard.cgi flaw and says to apply PowerCMS vendor fixes. Blocking mt-wizard.cgi is the stop-gap.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "A NZ company still runs Movable Type 8.0.x, which is end of life, and thinks it is not covered by the advisory. What should it do?",
+      "o": [
+       "Do nothing for now, because end-of-life releases fall outside the advisory and only the supported 9.3, 9.0 and 8.8 lines are affected by these two flaws",
+       "Treat it as affected, apply the workarounds now, and plan the move to a fixed release such as 8.8.9",
+       "Block mt-wizard.cgi only and skip the Data API steps, since 8.0.x is too old to be exploited",
+       "Wait until CISA's 26 December due date, since KEV entries apply only to US federal agencies, then decide on an upgrade"
+      ],
+      "a": 1,
+      "e": "NamiQ says every version from 5.1 on is affected, including end-of-life ones. Fixes exist only in 9.3.3, 9.0.13 and 8.8.9 (Premium 2.21). Old releases outside the fixed lines should be mitigated now and upgraded.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "A NZ team patched to 9.3.2 for the mt-wizard.cgi flaw. It then reads that CVE-2026-144980 lists 9.3.3 as fixed. What is the sensible next step?",
+      "o": [
+       "Treat 9.3.2 as sufficient, because it already fixes the more serious flaw, and take no further action on the Data API issue",
+       "Roll back to 9.0.12, since the version in the CVE record for the first flaw is the safe one for both vulnerabilities",
+       "Remove mt-wizard.cgi and treat the Data API flaw as low risk, since it only discloses information and needs no further checking of logs or access",
+       "Check Six Apart's advisory for the right version, and until then limit or disable mt-data-api.cgi and check its logs"
+      ],
+      "a": 3,
+      "e": "The pages give different fixed versions: 9.3.2 for CVE-2026-125615 and 9.3.3 for CVE-2026-144980. NamiQ lists fixes only in 9.3.3, 9.0.13 and 8.8.9. Confirm in the vendor advisory, use the Data API workarounds meanwhile, and check logs for mt-data-api.cgi requests.",
+      "s": [
+       0,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "checked": "2026-12-24",
+  "quizReviewed": false
+ },
+ {
   "id": "teams-it-support-impersonation-nz",
   "title": "Fake IT support on Microsoft Teams used to steal SharePoint and OneDrive data",
   "cat": "cyber",
