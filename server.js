@@ -609,32 +609,30 @@ const CAT_TOPIC = { cyber: "NW", fraud: "PF", geo: "SE", nature: "PD" };
 // Threat feed: the daily GitHub job commits public/items.json, which ships with the app.
 // If THREAT_FEED_URL is set (for example the raw GitHub URL of public/items.json), that is used instead.
 async function loadThreatFeed() {
-  if (process.env.THREAT_FEED_URL) {
-    const r = await fetch(process.env.THREAT_FEED_URL);
-    if (!r.ok) throw new Error(`feed ${r.status}`);
-    return r.json();
+  const url = process.env.THREAT_FEED_URL;
+  if (url) {
+    try {
+      // FEED_TOKEN is only needed if the GitHub repo is private
+      const headers = process.env.FEED_TOKEN ? { Authorization: `Bearer ${process.env.FEED_TOKEN}` } : {};
+      const r = await fetch(url, { headers, signal: AbortSignal.timeout(15000) });
+      if (!r.ok) throw new Error(`feed ${r.status}`);
+      return await r.json();
+    } catch (e) {
+      console.error("Could not read THREAT_FEED_URL, using the local file:", e.message);
+    }
   }
   return JSON.parse(await require("fs").promises.readFile(path.join(__dirname, "public", "items.json"), "utf8"));
 }
 
-app.post("/api/admin/import-threat-desk", requireAdmin, async (req, res) => {
-  let items = req.body.items;
+// One import at a time, so the timer and the admin button cannot insert the same questions twice
+let importQueue = Promise.resolve();
+function importThreats(items) {
+  const run = importQueue.then(() => doImport(items));
+  importQueue = run.catch(() => {});
+  return run;
+}
 
-  if (!Array.isArray(items)) {
-    try {
-      if (req.body.url) {
-        const r = await fetch(req.body.url);
-        if (!r.ok) return bad(res, `Could not fetch feed (${r.status}).`, 502);
-        items = await r.json();
-      } else {
-        items = await loadThreatFeed();
-      }
-    } catch (e) {
-      return bad(res, "Could not load the threat feed.", 502);
-    }
-  }
-  if (!Array.isArray(items)) return bad(res, "Invalid items.json format.");
-
+async function doImport(items) {
   let imported = 0;
   for (const it of items) {
     if (!it || !it.id || !it.title || !Array.isArray(it.levels)) continue;
@@ -705,7 +703,37 @@ app.post("/api/admin/import-threat-desk", requireAdmin, async (req, res) => {
     }
     imported++;
   }
-  res.json({ ok: true, imported });
+  return imported;
+}
+
+async function autoSync() {
+  try {
+    const items = await loadThreatFeed();
+    if (Array.isArray(items)) console.log(`Auto sync: ${await importThreats(items)} briefs checked.`);
+  } catch (e) {
+    console.error("Auto sync failed:", e.message);
+  }
+}
+
+app.post("/api/admin/import-threat-desk", requireAdmin, async (req, res) => {
+  let items = req.body.items;
+
+  if (!Array.isArray(items)) {
+    try {
+      if (req.body.url) {
+        const r = await fetch(req.body.url);
+        if (!r.ok) return bad(res, `Could not fetch feed (${r.status}).`, 502);
+        items = await r.json();
+      } else {
+        items = await loadThreatFeed();
+      }
+    } catch (e) {
+      return bad(res, "Could not load the threat feed.", 502);
+    }
+  }
+  if (!Array.isArray(items)) return bad(res, "Invalid items.json format.");
+
+  res.json({ ok: true, imported: await importThreats(items) });
 });
 
 app.get("/api/threat-feed", async (req, res) => {
@@ -731,6 +759,9 @@ app.use((err, req, res, next) => {
 (async () => {
   try { await pool.query("SELECT 1"); }
   catch (e) { console.error("Cannot reach the database:", e.message); process.exit(1); }
+
+  autoSync();
+  setInterval(autoSync, 60 * 60 * 1000).unref(); // then every hour
 
   const server = app.listen(PORT, () => {
     console.log(`Portal running on port ${PORT} (${isProd ? "production" : "development"})`);
