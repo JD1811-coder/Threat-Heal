@@ -1,5 +1,527 @@
 [
  {
+  "id": "apple-ios-mobilebackup-zero-day-2026",
+  "title": "Apple iOS/iPadOS MobileBackup zero-day exploited in targeted attacks",
+  "cat": "cyber",
+  "status": "live",
+  "region": "Global",
+  "period": "21 - 23 Dec 2026",
+  "date": "2026-12-22",
+  "headline": "Apple has fixed CVE-2026-145459, a MobileBackup flaw in iPhones and iPads that it says may have been used in an \"extremely sophisticated\" attack on specific targeted individuals. Apple lists no workaround, so managed devices need iOS or iPadOS 27.3.1.",
+  "summary": "Apple released iOS 27.3.1 and iPadOS 27.3.1 on 21 December 2026. The update fixes CVE-2026-145459 (CVSS 7.0), an SQL injection flaw in MobileBackup, the component that handles device backups. Apple says processing a maliciously crafted SQLite database may lead to arbitrary code execution. Apple's fix restricts the folders where SQLite databases are processed during backup. Apple says it is aware of a report that the flaw may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3. Maddie Stone of OpenAI and Bill Marczak of The Citizen Lab are credited with reporting it. Apple has not named the attackers, the victims or any spyware, and has not said how the malicious database reached devices or whether the bug was chained with other flaws. Reports linking the attacks to mercenary spyware are an inference. CISA added the flaw to its Known Exploited Vulnerabilities catalog on 22 December, with a deadline of 25 December for US federal civilian agencies. SOCRadar says no public proof of concept has been confirmed. The fix covers iPhone 11 and later and several recent iPad models. SOCRadar says that as of 23 December Apple's advisory documented the fix only for 27.3.1, so devices that cannot run iOS 27 had no documented fix. Another source lists legacy fixed versions, so check Apple's advisory for older devices. Updating closes the flaw but does not show whether a device was compromised earlier.",
+  "timeline": [
+   {
+    "d": "21 Dec",
+    "t": "Apple releases iOS 27.3.1 and iPadOS 27.3.1, which fix CVE-2026-145459."
+   },
+   {
+    "d": "22 Dec",
+    "t": "CISA adds CVE-2026-145459 to its Known Exploited Vulnerabilities catalog."
+   },
+   {
+    "d": "25 Dec",
+    "t": "CISA's remediation deadline for US federal civilian agencies."
+   }
+  ],
+  "facts": [
+   {
+    "l": "Flaw",
+    "v": "CVE-2026-145459, CVSS 7.0, SQL injection (CWE-89) in MobileBackup that can lead to arbitrary code execution"
+   },
+   {
+    "l": "Fixed in",
+    "v": "iOS 27.3.1 and iPadOS 27.3.1, released 21 December 2026"
+   },
+   {
+    "l": "Affected devices",
+    "v": "iPhone 11 and later, iPad Pro 12.9-inch (4th generation and later), iPad Pro 11-inch (2nd generation and later), iPad Air (4th generation and later), iPad (9th generation and later), iPad mini (6th generation and later)"
+   },
+   {
+    "l": "Exploitation",
+    "v": "Apple says it may have been used in an extremely sophisticated attack on specific targeted individuals on iOS versions before 27.3; no workaround is listed"
+   },
+   {
+    "l": "Other fixes in 27.3.1",
+    "v": "CVE-2026-114015 (BoringSSL, CVSS 8.1) and CVE-2026-145443 (WebKit, CVSS 6.5); neither reported as exploited"
+   }
+  ],
+  "why": "Apple says the flaw may have been used in real attacks before a fix existed, and CISA lists it as exploited. The wording points to a narrow, targeted campaign rather than mass exploitation, but the KEV listing is a strong signal to prioritise it. Apple lists no workaround, so patching is the only fix. People who travel or handle sensitive data, such as executives, legal and finance staff, are the kind of targets these campaigns tend to go after. Updating does not show whether a device was already compromised, so anyone who thinks they were targeted needs a specialist review as well as the update.",
+  "actions": [
+   "Run an MDM compliance report for iPhones and iPads below 27.3.1, enforce iOS and iPadOS 27.3.1, and block access from older builds where policy allows.",
+   "Update high-risk users first: executives, legal and finance staff and anyone who travels or handles sensitive data.",
+   "List devices that cannot run iOS 27, check Apple's advisory for a fix for them, and decide whether to replace them or restrict their access until one appears.",
+   "Schedule the macOS, watchOS, tvOS and visionOS updates, because the BoringSSL fix (CVE-2026-114015) also reached those platforms.",
+   "Tell users who believe they were targeted to seek a specialist mobile forensic review rather than rely on the update alone."
+  ],
+  "sources": [
+   {
+    "t": "Silicon UK - Zero-Day iPhone Flaw Exploited In 'Sophisticated' Attacks (23 Dec 2026)",
+    "u": "https://www.silicon.co.uk/cybersecurity/apple-iphone-flaw-632777"
+   },
+   {
+    "t": "Malware News (SOCRadar) - CVE-2026-145459: Apple MobileBackup Zero-Day Exploited (23 Dec 2026)",
+    "u": "https://malware.news/t/cve-2026-145459-apple-mobilebackup-zero-day-exploited/128604"
+   }
+  ],
+  "levels": [
+   {
+    "name": "Easy",
+    "qs": [
+     {
+      "q": "Which versions fix CVE-2026-145459 on iPhones and iPads?",
+      "o": [
+       "iOS and iPadOS 27.3, the release that Apple says was the last one affected by the attacks",
+       "iOS and iPadOS 27.3.1, released on 21 December 2026",
+       "iOS and iPadOS 27.2.1, which Apple shipped before the flaw was reported to it",
+       "iOS and iPadOS 28.0, a major release that Apple has said will replace the 27 line"
+      ],
+      "a": 1,
+      "e": "Apple fixed the flaw in iOS 27.3.1 and iPadOS 27.3.1, released on 21 December 2026. The attacks Apple described were on versions before iOS 27.3.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "Which Apple component contains CVE-2026-145459?",
+      "o": [
+       "BoringSSL, the library that handles certificate checks on network connections",
+       "WebKit, the browser engine that could leak an IP address with Private Relay on",
+       "MobileBackup, the component that handles device backups",
+       "dyld, the loader that was fixed in an earlier zero-day this year"
+      ],
+      "a": 2,
+      "e": "CVE-2026-145459 is an SQL injection flaw in MobileBackup. BoringSSL and WebKit flaws were fixed in the same update but are different CVEs.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "Who is credited with reporting the flaw to Apple?",
+      "o": [
+       "Maddie Stone of OpenAI and Bill Marczak of The Citizen Lab",
+       "Researchers at CISA working with the US federal civilian agencies it covers",
+       "Apple's own security team, which found it during a routine review of backups",
+       "Engineers at SOCRadar, which also published the first public write-up of the flaw"
+      ],
+      "a": 0,
+      "e": "Apple credits Maddie Stone of OpenAI and Bill Marczak of The Citizen Lab.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "On what date did CISA add CVE-2026-145459 to its Known Exploited Vulnerabilities catalog?",
+      "o": [
+       "21 December, the same day Apple released the fixed versions of iOS and iPadOS",
+       "23 December, the day the first news reports about the flaw were published",
+       "25 December, which is the US federal remediation deadline set for the listing",
+       "22 December"
+      ],
+      "a": 3,
+      "e": "CISA added the flaw to KEV on 22 December 2026. 25 December is the remediation deadline for US federal civilian agencies.",
+      "s": [
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Medium",
+    "qs": [
+     {
+      "q": "iOS 27.3.1 fixes three flaws. Which of them has been reported as exploited?",
+      "o": [
+       "CVE-2026-114015 in BoringSSL, because it could let an attacker intercept network traffic",
+       "CVE-2026-145443 in WebKit, because an earlier fix for it regressed in iOS 27.3",
+       "All three, because Apple fixed them together in one emergency update",
+       "Only CVE-2026-145459 in MobileBackup; the other two were not reported as exploited"
+      ],
+      "a": 3,
+      "e": "Only the MobileBackup flaw was reported as exploited. The BoringSSL and WebKit flaws were fixed in the same update but not reported as exploited.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "Which statement is something Apple itself confirms, rather than an inference by others?",
+      "o": [
+       "Processing a maliciously crafted SQLite database may lead to arbitrary code execution",
+       "Apple has confirmed that the attacks were carried out by a named mercenary spyware vendor against journalists and political dissidents",
+       "Apple states that the flaw was chained with a WebKit bug to deliver the malicious SQLite database to targeted devices",
+       "A public proof of concept for the flaw is already circulating"
+      ],
+      "a": 0,
+      "e": "Apple confirms code execution from a crafted SQLite database. It has not named the attackers, victims or spyware, and has not said whether the bug was chained. The spyware link is an inference.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "CISA's 25 December deadline for CVE-2026-145459 applies to which group?",
+      "o": [
+       "All organisations worldwide that use iPhones, because CISA's KEV deadlines are legally binding on private companies and foreign governments as well",
+       "US military and intelligence agencies only, since civilian networks are managed separately by Apple",
+       "US federal civilian agencies, though the listing is a useful priority signal for others",
+       "Apple enterprise customers enrolled in MDM, who must update by that date to keep support"
+      ],
+      "a": 2,
+      "e": "The deadline is for US federal civilian agencies. For everyone else the KEV listing is a strong prioritisation signal, but it does not show how widely the flaw was used.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "A phone has been updated to iOS 27.3.1. What does that tell you?",
+      "o": [
+       "The device is clean, because installing 27.3.1 removes any spyware or malicious database planted before the patch was applied",
+       "The flaw is closed, but it does not show whether the device was compromised before the patch",
+       "The device was probably never targeted, since Apple only released the fix after confirming no users were affected",
+       "The device is still exposed until the BoringSSL and WebKit fixes are installed separately by manual download"
+      ],
+      "a": 1,
+      "e": "Updating closes the flaw but does not reveal whether a device was compromised earlier. Users who think they were targeted should seek a specialist mobile forensic review.",
+      "s": [
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hard",
+    "qs": [
+     {
+      "q": "A NZ law firm manages 200 iPhones through MDM. Partners often travel with client files, and a few phones cannot run iOS 27. According to SOCRadar's reading of Apple's advisory on 23 December, what is the best plan?",
+      "o": [
+       "Wait for a public proof of concept to be confirmed before updating any phones, since the flaw only becomes a real risk once exploit code is published",
+       "Enforce 27.3.1 on eligible phones, partners first, and list the older phones to replace or restrict until a fix is documented",
+       "Update all 200 phones to 27.3.1 immediately, including those that cannot run iOS 27, because Apple's advisory documents a fix for them",
+       "Update only the partners' phones and leave the rest, since the attacks targeted specific individuals"
+      ],
+      "a": 1,
+      "e": "Apple's advisory lists no workaround and documented the fix only for 27.3.1 as of 23 December. Teams should patch eligible devices, start with high-risk users, and decide what to do with stranded devices. Lockdown Mode is not named as a mitigation.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "An executive at a NZ company updated to 27.3.1 on 22 December after a trip. She worries she may have been a target before the fix. What is the best advice?",
+      "o": [
+       "No further action is needed, because updating to 27.3.1 removes any earlier compromise and she has already moved past the vulnerable versions",
+       "Roll back to the previous iOS version and restore from backup, since the backup component is where the flaw lives",
+       "Disable device backups permanently, since Apple lists this as the workaround for the flaw",
+       "Keep the update, and ask for a specialist mobile forensic review, because the patch does not show earlier compromise"
+      ],
+      "a": 3,
+      "e": "Updating closes the flaw but does not reveal earlier compromise. Users who believe they were targeted should seek a specialist mobile forensic review. Apple's advisory does not name Lockdown Mode as a mitigation.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "An IT team has 300 managed iPhones and iPads and wants to react to the KEV listing. Which plan fits the sources best?",
+      "o": [
+       "Enforce 27.3.1 through MDM, blocking older builds where policy allows, and start with executives, legal and finance staff",
+       "Wait for a public proof of concept before acting, since the KEV listing alone does not mean the flaw is being exploited, and update everyone in the next quarterly cycle",
+       "Disable MobileBackup through an MDM profile on every device as Apple's listed workaround, and skip the update until the next maintenance window",
+       "Update only the executives' devices, because the attacks were confirmed to target corporate leadership"
+      ],
+      "a": 0,
+      "e": "Apple lists no workaround, so patching is the fix. MDM can enforce the minimum version, and high-risk users go first. The US deadline is only a priority signal for others, and the fix covers several iPad models as well as iPhone 11 and later.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "A NZ school's IT lead says all iPhones are now on 27.3.1, so the Apple work is finished. What is missed?",
+      "o": [
+       "Nothing is missed, because the BoringSSL fix applies only to iOS and iPadOS, and the other Apple platforms are not affected by CVE-2026-114015 at all",
+       "The iPads still need updating because Apple released the iPad fix separately a week after the iPhone one",
+       "The BoringSSL fix (CVE-2026-114015) also reached macOS, watchOS, tvOS and visionOS, so those updates need scheduling",
+       "Only Apple TV and Vision Pro need updating, since Macs and watches update automatically and cannot be affected"
+      ],
+      "a": 2,
+      "e": "The BoringSSL fix also reached macOS, watchOS, tvOS, visionOS, Safari and HomePod software, so the update cycle is not only a mobile task.",
+      "s": [
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "checked": "2026-12-25",
+  "quizReviewed": false
+ },
+ {
+  "id": "quantum-catdv-zero-days-2026",
+  "title": "Quantum CatDV Server: two zero-days exploited to create admin accounts and write files",
+  "cat": "cyber",
+  "status": "live",
+  "region": "Global",
+  "period": "21 - 24 Dec 2026",
+  "date": "2026-12-23",
+  "headline": "Attackers exploited two flaws in Quantum CatDV Server as zero-days. One lets a remote attacker with no login create admin accounts. Version 10.8.1 fixes both, so servers need upgrading and checking for unexpected admin accounts and written files.",
+  "summary": "Quantum CatDV Server (formerly Square Box CatDV) is a media asset management backend used for content discovery, organisation and workflow automation. Quantum says two flaws in versions before 10.8.1 were exploited as zero-days. CVE-2026-156441 (CVSS 9.1) is a missing authentication flaw. A remote attacker with no login could create a user account, including an administrator account, and use it to get authenticated access to the application. CVE-2026-156442 (CVSS 7.7) is an SQL injection flaw. A logged-in attacker could use it over the network to affect the confidentiality and integrity of the application. In the incident Quantum investigated, the attackers created unauthorised administrator accounts. Once logged in, they used CatDV's reporting functionality to write files to the underlying server. Quantum says there is no confirmed evidence of data deletion or corruption. The affected customer was running CatDV Server 10.8.0, and Quantum has seen exploitation against a single customer environment. Quantum says successful exploitation could let an attacker run unauthorised commands, read sensitive system information, obtain credentials and authentication material, and change server configuration or data. CatDV Server 10.8.1 contains the fixes and was released on 4 December. CISA added both flaws to its Known Exploited Vulnerabilities catalog on 23 December. It told US federal civilian agencies to patch by 26 December, and SecurityWeek says forensic triage is required for both. The Hacker News reports that Quantum urges customers to take the server offline until the patches are applied. The pages do not say who is behind the attacks, and they do not say whether any New Zealand organisation was affected.",
+  "timeline": [
+   {
+    "d": "4 Dec",
+    "t": "Quantum releases CatDV Server 10.8.1, which fixes both flaws."
+   },
+   {
+    "d": "23 Dec",
+    "t": "CISA adds CVE-2026-156441 and CVE-2026-156442 to its Known Exploited Vulnerabilities catalog."
+   },
+   {
+    "d": "26 Dec",
+    "t": "CISA's deadline for US federal civilian agencies to apply the fixes."
+   }
+  ],
+  "facts": [
+   {
+    "l": "Flaw 1",
+    "v": "CVE-2026-156441, CVSS 9.1, missing authentication that lets a remote attacker with no login create an administrator account"
+   },
+   {
+    "l": "Flaw 2",
+    "v": "CVE-2026-156442, CVSS 7.7, SQL injection that needs a logged-in user"
+   },
+   {
+    "l": "Affected versions",
+    "v": "CatDV Server before 10.8.1. The confirmed incident involved 10.8.0."
+   },
+   {
+    "l": "Fixed version",
+    "v": "CatDV Server 10.8.1, released 4 December"
+   },
+   {
+    "l": "What attackers did",
+    "v": "Created unauthorised admin accounts, then used the reporting functionality to write files to the server. No confirmed data deletion or corruption."
+   },
+   {
+    "l": "Scale seen so far",
+    "v": "Quantum has seen exploitation against a single customer environment"
+   }
+  ],
+  "why": "One of the flaws needs no login and lets an attacker create an administrator account. Once in, the attackers in this case wrote files to the server. Quantum says this kind of access could also expose credentials and let attackers change server configuration or data. A fix has been available since 4 December, so a server still on an older version is running with a known, exploited weakness. Upgrading closes the flaws but does not remove an admin account or file an attacker has already created.",
+  "actions": [
+   "Find every CatDV Server in your organisation, including ones run by media, broadcast or production teams, and check the version. Anything before 10.8.1 is affected.",
+   "Upgrade to CatDV Server 10.8.1 now. If you cannot upgrade straight away, consider taking the server offline until you can, as Quantum urges.",
+   "Review the server for administrator accounts nobody recognises and for files you cannot explain. The attackers wrote files through the reporting functionality.",
+   "If you find an unexpected admin account or file, treat the server as compromised and do forensic triage. Treat credentials held on that server as possibly exposed.",
+   "Do not wait for the 26 December date. It is a CISA deadline for US federal civilian agencies, but the flaws are exploited and the fix has been out since 4 December."
+  ],
+  "sources": [
+   {
+    "t": "SecurityWeek - CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days (24 Dec 2026)",
+    "u": "https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/"
+   },
+   {
+    "t": "The Hacker News - Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files (24 Dec 2026)",
+    "u": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html"
+   }
+  ],
+  "levels": [
+   {
+    "name": "Easy",
+    "qs": [
+     {
+      "q": "Which CatDV Server version contains the fixes for both flaws?",
+      "o": [
+       "10.8.0, the release the affected customer was running during the confirmed incident",
+       "10.7.0, the last release before Quantum found the zero-days being exploited",
+       "10.8.1, which was released on 4 December",
+       "10.9.0, the next major release that Quantum has promised for the new year"
+      ],
+      "a": 2,
+      "e": "Both pages say the fixes are in CatDV Server 10.8.1, released on 4 December. 10.8.0 was the version in the incident.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "What CVSS score does CVE-2026-156441 have?",
+      "o": [
+       "9.1",
+       "7.7, which is the score given to the SQL injection flaw",
+       "10.0, the maximum possible score on the scale",
+       "8.1, a high rating that is still below the critical range"
+      ],
+      "a": 0,
+      "e": "CVE-2026-156441 is rated 9.1. The 7.7 belongs to CVE-2026-156442, the SQL injection flaw.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "After creating admin accounts, how did the attackers write files to the CatDV server?",
+      "o": [
+       "By uploading them through a standard file-transfer service that was left open on the server",
+       "By sending a crafted request to the server's login page before they had any account",
+       "By editing the server's backup jobs, which then copied the files onto the main volume",
+       "By using CatDV's reporting functionality once they were logged in"
+      ],
+      "a": 3,
+      "e": "Quantum says that once authenticated, the attackers exploited CatDV's reporting functionality, which let them write files to the underlying server.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "By what date did CISA tell US federal civilian agencies to patch these two flaws?",
+      "o": [
+       "23 December, the day both flaws were added to the catalog",
+       "26 December",
+       "4 December, the day the fixed version was released",
+       "31 December, at the end of the working year"
+      ],
+      "a": 1,
+      "e": "CISA added the flaws to its Known Exploited Vulnerabilities catalog on 23 December and set a patch deadline of 26 December for federal civilian agencies.",
+      "s": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Medium",
+    "qs": [
+     {
+      "q": "Which flaw lets a remote attacker with no login create an administrator account?",
+      "o": [
+       "CVE-2026-156442, the SQL injection flaw rated 7.7, because it gives a direct route into the database",
+       "CVE-2026-156441, the missing authentication flaw rated 9.1",
+       "Both flaws can do this, because each one works without any login",
+       "Neither flaw, because the attackers had to start with a stolen customer login"
+      ],
+      "a": 1,
+      "e": "CVE-2026-156441 is the missing authentication flaw that allows account creation, including admin accounts. CVE-2026-156442 is SQL injection and needs a logged-in user.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "What does Quantum say about data deletion or corruption on the affected server?",
+      "o": [
+       "It confirmed that data was deleted, but says nothing was corrupted",
+       "It confirmed that data was corrupted, but says nothing was deleted",
+       "It ruled out any damage to data after a full forensic investigation of the server",
+       "It has no confirmed evidence of either so far"
+      ],
+      "a": 3,
+      "e": "Quantum says there is currently no confirmed evidence of data deletion or corruption. That is not the same as ruling it out.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "How many customer environments has Quantum seen these flaws exploited against?",
+      "o": [
+       "A single customer environment",
+       "A small group of customers, all running version 10.8.0 of the software",
+       "Customers in several regions, which is why CISA acted so quickly",
+       "Quantum has not said how many customers were affected"
+      ],
+      "a": 0,
+      "e": "Quantum says it has observed exploitation against a single customer environment, running CatDV Server 10.8.0.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "Which statement about affected and fixed versions is correct?",
+      "o": [
+       "Only 10.8.0 is affected, so any older version can be left as it is",
+       "10.8.1 is affected and the fixes are due in a later release",
+       "CatDV before 10.8.1 is affected, and 10.8.1 contains the fixes",
+       "The fixes are in 10.8.0, and 10.8.1 only adds features for reporting"
+      ],
+      "a": 2,
+      "e": "SecurityWeek says the flaws affect CatDV before version 10.8.1, and the fixes are in 10.8.1. The confirmed incident involved 10.8.0, but that does not make it the only affected version.",
+      "s": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hard",
+    "qs": [
+     {
+      "q": "A New Zealand production company runs CatDV 10.8.0 and has seen nothing odd. What is the best next step?",
+      "o": [
+       "Upgrade to 10.8.1, then check for unexpected admin accounts and files written to the server",
+       "Upgrade to 10.8.1 and treat the job as done, because the upgrade removes any account or file already created",
+       "Wait and watch the server, because only one customer has been hit and none of them were in New Zealand",
+       "Check only for data deletion, because that is the damage these flaws are known to cause"
+      ],
+      "a": 0,
+      "e": "10.8.1 fixes the flaws, but it does not remove accounts or files an attacker already created. Quantum says one flaw allowed admin account creation and files were written to the server. No sign of trouble yet does not mean the server was never hit.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "A CatDV team upgraded to 10.8.1 today. During review they find an admin account nobody recognises. What does this suggest?",
+      "o": [
+       "Delete the account and carry on, because the upgrade has already closed the hole it came through",
+       "Reset that account's password only, since the SQL injection flaw needs a login the attacker would no longer have",
+       "Treat the server as possibly compromised, do forensic triage and treat credentials held on it as possibly exposed",
+       "Ignore it unless the reporting functionality has been used, because the account alone cannot do harm"
+      ],
+      "a": 2,
+      "e": "Attackers used created admin accounts to get authenticated access, then wrote files to the server. Quantum says exploitation could expose credentials and let attackers change configuration or data, and SecurityWeek says forensic triage is required.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "A manager says the 26 December CISA date does not apply to a New Zealand broadcaster, so patching can wait. What is the best reply?",
+      "o": [
+       "Agreed, because the flaws only matter once CISA's deadline has passed for the organisation",
+       "The date is for US federal agencies, but the flaws are exploited and the fix has been out since 4 December, so upgrade now",
+       "Agreed, as long as the server has no admin accounts, since the flaw only works on servers that already have one",
+       "Wait for CISA to extend the date, since agencies often get more time and the fix may change"
+      ],
+      "a": 1,
+      "e": "The 26 December date is for US federal civilian agencies. Quantum says the flaws were exploited, and 10.8.1 has been available since 4 December, so waiting makes no sense for anyone running CatDV.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "A New Zealand media team cannot upgrade CatDV until after the holiday break. What is the safest interim step?",
+      "o": [
+       "Leave it running but keep a close eye on logins, since the SQL injection flaw needs a login to work",
+       "Leave it running and only let existing admin accounts log in, so new accounts cannot reach the application",
+       "Leave it running until the break ends, because Quantum has only seen one customer attacked so far",
+       "Take the server offline until the fix can be applied, as Quantum urges"
+      ],
+      "a": 3,
+      "e": "The Hacker News reports Quantum urges customers to take the server offline until patches can be applied. Limiting logins to existing admins would not help, because the attack creates new admin accounts without a login.",
+      "s": [
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "checked": "2026-12-25",
+  "quizReviewed": false
+ },
+ {
   "id": "cisco-asa-ftd-vpn-rce-2026",
   "title": "Cisco ASA and FTD VPN flaw (CVSS 10.0) is being exploited, and NCSC NZ has listed an alert",
   "cat": "cyber",
