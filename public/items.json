@@ -1,5 +1,535 @@
 [
  {
+  "id": "papercut-ngmf-ai-zero-days-2026",
+  "title": "PaperCut NG/MF: chained zero-days exploited, patches 26.0.8 and 25.0.15 due 28 Dec 23:00 UTC (29 Dec NZ)",
+  "cat": "cyber",
+  "status": "live",
+  "date": "2026-12-29",
+  "region": "Global",
+  "period": "24 - 29 Dec 2026",
+  "headline": "PaperCut says attackers are using AI-built, multi-step exploit chains against internet-facing NG and MF servers. Fixes 26.0.8 and 25.0.15 were scheduled for 28 Dec 23:00 UTC (29 Dec NZ), and nothing will be backported to version 24 or earlier.",
+  "summary": "PaperCut warned on 24 December 2026 that it is aware of targeted exploitation of PaperCut NG and MF servers that can be reached from the internet. It says \"complex AI generated multi-step attacks are currently being developed and used\". The flaws were reported privately by security intelligence groups and Anthropic. PaperCut has not shared technical details or identifiers for the flaws, and has not said who the attackers are. It says this is the second wave of AI-assisted attacks on its customers in recent months. The dev.to post says an August chain of CVE-2026-81578 and CVE-2026-82078 was also exploited. PaperCut has not published the exact affected version ranges, but it confirms that the recent releases 26.0.7 and 25.0.14 are affected. Fixed versions 26.0.8 and 25.0.15 were scheduled for 28 December at 23:00 UTC (29 December in NZ), through the built-in 'check for upgrades' feature. The sources were written before that release, so confirm on PaperCut's site that it is out. PaperCut says fixes cannot be backported to version 24 or earlier, so those users need to move to a newer branch. The dev.to post says to go to 26 first and then apply 26.0.8. PaperCut says automated bots are reverse engineering and weaponising fixes within 24 to 48 hours of release, so delaying the update is risky. Until the update is applied, PaperCut tells administrators to block all internet access to the servers, check for signs of compromise, and be ready to patch straight away. If compromise is suspected, it advises running incident response and completely wiping and rebuilding the application server from clean backups. PaperCut Hive, Pocket, Mobility Print and Print Deploy are not affected.",
+  "timeline": [
+   {
+    "d": "Aug 2026",
+    "t": "An earlier AI-assisted chain, CVE-2026-81578 and CVE-2026-82078, is exploited against PaperCut (per the dev.to post)."
+   },
+   {
+    "d": "24 Dec",
+    "t": "PaperCut publishes an advance notice warning of targeted exploitation of internet-facing NG/MF servers and announces the patch release."
+   },
+   {
+    "d": "28 Dec 23:00 UTC (29 Dec NZ)",
+    "t": "Scheduled release of PaperCut NG and MF 26.0.8 and 25.0.15."
+   }
+  ],
+  "facts": [
+   {
+    "l": "Affected",
+    "v": "PaperCut NG and MF; versions 26.0.7 and 25.0.14 are confirmed affected, other ranges not yet disclosed"
+   },
+   {
+    "l": "Fixed in",
+    "v": "26.0.8 and 25.0.15, scheduled for 28 Dec 2026 23:00 UTC, via 'check for upgrades'"
+   },
+   {
+    "l": "No backport",
+    "v": "Version 24 and earlier will not get a fix; move to a newer branch"
+   },
+   {
+    "l": "Not affected",
+    "v": "PaperCut Hive, Pocket, Mobility Print and Print Deploy"
+   },
+   {
+    "l": "Earlier chain",
+    "v": "CVE-2026-81578 and CVE-2026-82078, exploited in August 2026 (per the dev.to post); IDs for the current flaws are not yet disclosed"
+   },
+   {
+    "l": "Patch gap",
+    "v": "PaperCut says bots reverse engineer and weaponise fixes within 24 to 48 hours"
+   }
+  ],
+  "why": "PaperCut says targeted exploitation is already happening against servers reachable from the internet, and the vendor itself warns that attackers turn patches into exploits within 24 to 48 hours. That leaves little room to wait once the update is out. Hiding the server's address or changing its port does not protect it. Servers not on the internet still carry some risk if students, guests or unmanaged devices share the network. Version 24 and earlier will not get a fix, so those servers need a bigger upgrade. Patching does not show whether a server was already compromised, so check for signs of compromise as well.",
+  "actions": [
+   "Find out today whether any PaperCut NG or MF server can be reached from the internet (firewall rules, port forwarding, reverse proxies, load balancers). If it can, block inbound internet access now, including via a reverse proxy, and put any remote management behind a VPN.",
+   "Check the server for signs of compromise: unknown admin or user accounts, accounts created then deleted, unfamiliar files in [install dir]/server/lib-ext/, a missing or edited server.log, unexplained service restarts, and outbound connections to unfamiliar addresses.",
+   "Confirm PaperCut has released 26.0.8 and 25.0.15, then upgrade straight away using 'check for upgrades'. Servers on 26.0.7 or 25.0.14 need to be upgraded again.",
+   "Move any server on version 24 or earlier to the 26 branch, then apply 26.0.8.",
+   "If compromise is suspected, start incident response, secure current backups, and wipe and rebuild the application server from a clean backup."
+  ],
+  "sources": [
+   {
+    "t": "BleepingComputer - PaperCut NG, MF servers targeted in AI-assisted zero-day attacks (24 Dec 2026)",
+    "u": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
+   },
+   {
+    "t": "DEV Community - PaperCut NG/MF Zero-Day: AI-Generated Multi-Step Attacks and 5 Things to Do Before the Dec 29 Patch (26 Dec 2026)",
+    "u": "https://dev.to/sonbyeongdae9/papercut-ngmf-zero-day-ai-generated-multi-step-attacks-and-5-things-to-do-before-the-dec-29-patch-5ch"
+   }
+  ],
+  "levels": [
+   {
+    "name": "Easy",
+    "qs": [
+     {
+      "q": "Which PaperCut NG and MF versions are scheduled to carry the fixes?",
+      "o": [
+       "26.0.7 and 25.0.14, the recent releases that PaperCut says are already fixed",
+       "24.0.9 and 25.0.1, which PaperCut says are the backported fixes",
+       "26.0.8 and 25.0.15, due on 28 December at 23:00 UTC",
+       "27.0.1 and 26.1.0, which PaperCut says will replace both branches"
+      ],
+      "a": 2,
+      "e": "PaperCut scheduled 26.0.8 and 25.0.15 for 28 December at 23:00 UTC. 26.0.7 and 25.0.14 are the affected versions.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "Which PaperCut products does the vendor say are not impacted by these attacks?",
+      "o": [
+       "PaperCut Hive, Pocket, Mobility Print and Print Deploy",
+       "PaperCut MF servers, but only those running on the 26 branch",
+       "PaperCut Pocket and Print Deploy, but not Hive or Mobility Print",
+       "PaperCut NG servers that have no printers or users set up on them"
+      ],
+      "a": 0,
+      "e": "PaperCut says Hive, Pocket, Mobility Print and Print Deploy are not impacted. NG and MF are the affected products.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "Until the fixes are available, what does PaperCut urge administrators to do with NG and MF servers?",
+      "o": [
+       "Disable the built-in 'check for upgrades' feature and wait for a manual installer to be published before changing any settings",
+       "Restrict access to a short list of trusted external IP addresses and monitor logs for unusual print activity",
+       "Uninstall PaperCut Hive and Pocket, which are affected, and keep the NG and MF servers running as normal",
+       "Block all internet access to the servers and check for signs of compromise"
+      ],
+      "a": 3,
+      "e": "PaperCut urges blocking all internet access and checking for compromise. Hiding the address or changing the port does not protect the server.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "How will the new PaperCut versions be delivered?",
+      "o": [
+       "Only as a manual download that customers must request from PaperCut support",
+       "Through the 'check for upgrades' feature built into the product",
+       "Through a Windows update pushed to every server automatically",
+       "Only to customers who ask for early access before the release date"
+      ],
+      "a": 1,
+      "e": "The updates are available through the 'check for upgrades' feature. PaperCut says every customer gets the release at the same time.",
+      "s": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Medium",
+    "qs": [
+     {
+      "q": "A server runs PaperCut 26.0.7. What does PaperCut say about it?",
+      "o": [
+       "It is already fixed, because 26.0.x releases came after the earlier August chain",
+       "It is affected, so it needs upgrading to 26.0.8 once that is out",
+       "It is not affected, because only version 24 and earlier are exposed",
+       "It only needs a restart after the release for the update to apply"
+      ],
+      "a": 1,
+      "e": "PaperCut confirms 26.0.7 and 25.0.14 are affected. The fixed versions are 26.0.8 and 25.0.15.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "A school still runs PaperCut version 24. What is the position?",
+      "o": [
+       "A backported fix for 24 will follow a few days after 26.0.8 and 25.0.15",
+       "Version 24 is not affected, because only 25 and 26 are named in the notice",
+       "Version 24 only needs its port changed, because the attacks need the default port",
+       "No fix will be backported to 24 or earlier, so it must move to a newer branch"
+      ],
+      "a": 3,
+      "e": "PaperCut says the fixes cannot be backported to version 24 or earlier. Those users should upgrade to a more recent branch (the dev.to post says 26, then 26.0.8).",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "Which statement about CVE IDs is correct?",
+      "o": [
+       "PaperCut has not shared IDs for the current flaws; CVE-2026-81578 and CVE-2026-82078 were an earlier chain, exploited in August",
+       "PaperCut has published identifiers for the current flaws, which are CVE-2026-81578 and CVE-2026-82078, and it listed them in the 24 December notice alongside the affected versions",
+       "CVE-2026-81578 and CVE-2026-82078 are the flaws now being exploited, and they will be fixed in 26.0.8 and 25.0.15",
+       "No CVE IDs exist for any of these flaws, and the August chain was only a theoretical attack that was never exploited"
+      ],
+      "a": 0,
+      "e": "PaperCut did not share identifiers for the current flaws. The dev.to post links CVE-2026-81578 and CVE-2026-82078 to an earlier chain in August.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "A PaperCut server is not exposed to the internet. What does PaperCut's advice imply?",
+      "o": [
+       "The server is safe and can be ignored, because only internet-facing servers are affected by these flaws",
+       "The risk is the same as for an exposed server, so it must be wiped and rebuilt from clean backups immediately, even without any signs of compromise and regardless of how the network is laid out",
+       "The risk is lower but not zero, and it is a priority if students, guests or unmanaged devices share the network",
+       "The risk is lower, so the update can safely wait until bots have finished reverse engineering the fix"
+      ],
+      "a": 2,
+      "e": "Per the dev.to post, PaperCut says internal servers are lower risk but not zero risk. Anyone on the internal network can still reach them, so treat them as a priority if guests or unmanaged devices share it.",
+      "s": [
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hard",
+    "qs": [
+     {
+      "q": "A NZ school runs PaperCut MF 26.0.7 behind a reverse proxy that is reachable from the internet, and the update has not been applied yet. What is the best plan?",
+      "o": [
+       "Leave the reverse proxy in place because it shields the server, and upgrade to 26.0.8 during the next scheduled maintenance window",
+       "Move the server back to version 24 first, since older branches are not affected, then test the proxy configuration thoroughly",
+       "Block inbound internet access including the proxy, check for compromise, and upgrade to 26.0.8 as soon as it is released",
+       "Wait for 26.0.8, then restore internet access immediately after upgrading, and only check for compromise if users later report problems with printing"
+      ],
+      "a": 2,
+      "e": "PaperCut says to block internet access (including via a reverse proxy), check for compromise and update at once. 26.0.7 is affected, hiding or changing the port does not protect the server, and bots reverse engineer fixes within 24 to 48 hours.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "A NZ council runs PaperCut version 24 on an internal-only server, and guests and unmanaged devices share the network. What should the IT team do?",
+      "o": [
+       "Move the server to the 26 branch now, apply 26.0.8, and treat it as a priority because of the shared network",
+       "Wait for a version 24 fix, which PaperCut will backport in a later release, since the server is internal-only",
+       "Apply 25.0.15 to the version 24 server directly through 'check for upgrades', since that is the fixed release for older installs and the shared network does not matter",
+       "Take no action, because internal-only servers are not affected and version 24 is outside the vulnerable range"
+      ],
+      "a": 0,
+      "e": "No backport is coming for 24 or earlier, so the server must move to a newer branch (26, then 26.0.8). Internal servers are lower risk but not zero, and guests or unmanaged devices on the network make it a priority.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "On a university PaperCut server, an admin finds an unfamiliar file in the server/lib-ext folder and a server.log that has been cut short. What is the best response?",
+      "o": [
+       "Delete the unfamiliar file, restore server.log from the latest backup, and keep the server running as it is, since the flaws need internet access",
+       "Start incident response, secure the current backups, then wipe and rebuild the application server from a clean backup",
+       "Apply 26.0.8 over the existing installation, which will remove any malicious files, and skip the rebuild",
+       "Restart the PaperCut service and monitor outbound connections for a week before deciding whether any further action is needed"
+      ],
+      "a": 1,
+      "e": "An unfamiliar plugin file and a missing or cut-short server.log are listed signs of compromise. PaperCut advises running incident response and completely wiping and rebuilding the application server from clean backups. Patching alone does not clean a compromised server.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "A NZ team plans to apply the PaperCut update after the holiday break. Given PaperCut's warning, what is the better approach?",
+      "o": [
+       "Wait until after the break so other sites can test 26.0.8 first, then apply it once they report no problems with the release",
+       "Leave the server online but monitor it, because bots take at least a week to weaponise a fix",
+       "Skip 26.0.8 and wait for the next major release, since exploitation will end once the holiday is over",
+       "Keep the server off the internet until then, and book a window to apply the update as soon as it is released"
+      ],
+      "a": 3,
+      "e": "PaperCut says bots reverse engineer and weaponise fixes within 24 to 48 hours of release, so delay is risky. It advises blocking internet access until the update is applied and being ready to patch straight away.",
+      "s": [
+       0,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "checked": "2026-12-29",
+  "quizReviewed": false
+ },
+ {
+  "id": "sonicwall-sma1000-auth-bypass-2026",
+  "title": "SonicWall SMA1000 management API auth bypass (CVE-2026-152654) now on CISA KEV",
+  "cat": "cyber",
+  "status": "live",
+  "region": "Global",
+  "period": "17 - 31 Dec 2026",
+  "date": "2026-12-28",
+  "headline": "CISA has confirmed that CVE-2026-152654, a CVSS 9.8 login bypass in the SonicWall SMA1000 management API, is being exploited. NZ teams running SMA1000 12.4.x should move to 12.4.3-04052 or later and restrict management and SSH access.",
+  "summary": "On 28 December 2026 CISA added CVE-2026-152654 to its Known Exploited Vulnerabilities (KEV) catalog, based on evidence of active exploitation. The flaw is an authentication bypass (CWE-288) in the management console REST API of SonicWall SMA1000 remote access appliances. It is rated CVSS 3.1 9.8 (critical). A remote attacker with no login who can reach the management interface can read the appliance configuration and change security-relevant settings. Where SSH is also reachable, the attacker may be able to take over the underlying operating system. SMA1000 appliances sit at the edge as remote-access gateways, so a compromise can expose the internal network behind them. Affected are SMA1000 models 6210, 7210 and 8200v on firmware 12.4.x, from 12.4.3-03670 (platform-hotfix) and older. The fix is 12.4.3-04052 or later, set out in SonicWall advisory SNWLID-2026-0024. SonicWall says 12.5.0-03082 and earlier 12.5.x builds, and the SMA 100 Series, are not affected. On 17 December SonicWall had only said it knew of suspected exploitation attempts and that compromise of customer systems was unconfirmed. CISA's listing moves the status to confirmed exploitation. According to Nvdium's reporting, CISA has not named attackers, victim counts or the scale of intrusions, SonicWall's advisory still says customer impact is unconfirmed, and known ransomware use is recorded as unknown. CISA's deadline of 31 December 2026 applies to US federal civilian agencies, but CISA encourages all organisations to prioritise KEV vulnerabilities. Federal agencies are also expected to check whether a system was compromised before it was patched.",
+  "timeline": [
+   {
+    "d": "17 Dec",
+    "t": "SonicWall says it knows of suspected exploitation attempts against SMA1000 and that compromise of customer systems is unconfirmed."
+   },
+   {
+    "d": "28 Dec",
+    "t": "CISA adds CVE-2026-152654 to its Known Exploited Vulnerabilities catalog, based on evidence of active exploitation."
+   },
+   {
+    "d": "31 Dec",
+    "t": "Remediation deadline for US federal civilian agencies."
+   }
+  ],
+  "facts": [
+   {
+    "l": "Flaw",
+    "v": "CVE-2026-152654, CVSS 3.1 9.8 (critical), CWE-288 authentication bypass in the SMA1000 management console REST API"
+   },
+   {
+    "l": "Affected",
+    "v": "SMA1000 models 6210, 7210 and 8200v on firmware 12.4.x, 12.4.3-03670 (platform-hotfix) and older"
+   },
+   {
+    "l": "Fixed in",
+    "v": "12.4.3-04052 or later, per SonicWall advisory SNWLID-2026-0024"
+   },
+   {
+    "l": "Not affected",
+    "v": "12.5.0-03082 and earlier 12.5.x builds, and the SMA 100 Series, according to SonicWall as reported by Nvdium"
+   },
+   {
+    "l": "CISA deadline",
+    "v": "31 December 2026 for US federal civilian agencies"
+   }
+  ],
+  "why": "CISA's listing means attackers are using this flaw in real attacks. It needs no login, and SMA1000 appliances are remote-access gateways at the edge of the network, so a compromise can reach the internal network behind them. Nvdium's editor argues that any affected appliance whose management interface was ever reachable from untrusted networks should be treated as possibly compromised. That is the outlet's judgement, not a CISA statement. The public sources do not say who is behind the attacks or how many organisations are affected. Patching closes the flaw but does not show whether an appliance was already tampered with, so teams should also check configuration and logs.",
+  "actions": [
+   "Inventory every SMA1000 6210, 7210 and 8200v, including standby and disaster-recovery units, and record the firmware version of each.",
+   "At the upstream firewall, limit management TCP 8443 to trusted admin networks and block or tightly restrict SSH TCP 22. Do not rely on the appliance's own SSH settings.",
+   "Upgrade 12.4.x appliances to 12.4.3-04052 or later, following SonicWall advisory SNWLID-2026-0024.",
+   "Review the configuration and logs for unexpected changes, such as management API requests from outside admin networks, configuration exports, SSH setting or key changes, and new accounts or scheduled tasks, and investigate if anything looks off."
+  ],
+  "sources": [
+   {
+    "t": "CISA - CISA Adds Three Known Exploited Vulnerabilities to Catalog (28 Dec 2026)",
+    "u": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+   },
+   {
+    "t": "Patchwire - SonicWall SMA1000 auth bypass in management REST API exploited, added to CISA KEV (28 Dec 2026)",
+    "u": "https://patchwire.news/p/00dd8cb243494a80-sonicwall-sma1000-auth-bypass-in-management-rest-api-exploit.html"
+   },
+   {
+    "t": "Nvdium - SonicWall remote-access bypass confirmed exploited, CISA says (29 Dec 2026)",
+    "u": "https://nvdium.com/en/articles/387285716"
+   }
+  ],
+  "levels": [
+   {
+    "name": "Easy",
+    "qs": [
+     {
+      "q": "Which SMA1000 firmware version fixes CVE-2026-152654?",
+      "o": [
+       "12.4.3-03670, the platform-hotfix build that SonicWall lists as affected",
+       "12.5.0-03082, the build that SonicWall says is not affected by the flaw",
+       "12.4.3-04052 or later, as set out in SonicWall advisory SNWLID-2026-0024",
+       "Any 12.4.x build, because the advisory covers all 12.4 firmware as fixed"
+      ],
+      "a": 2,
+      "e": "The fix is 12.4.3-04052 or later. 12.4.3-03670 and older 12.4.x builds are affected, and 12.5.0-03082 is a different branch that is not affected.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "What is the deadline CISA set for US federal civilian agencies to deal with CVE-2026-152654?",
+      "o": [
+       "31 December 2026, three days after the KEV listing on 28 December",
+       "17 December 2026, the day SonicWall first reported suspected exploitation",
+       "28 December 2026, the same day that CISA added the flaw to the catalog",
+       "29 December 2026, the day that Nvdium published its article on the flaw"
+      ],
+      "a": 0,
+      "e": "CISA's federal due date is 31 December 2026. The flaw was added to the KEV catalog on 28 December.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "What CVSS score is CVE-2026-152654 rated?",
+      "o": [
+       "7.0, which is the high range but below critical",
+       "8.8, which is high and close to the critical range",
+       "9.1, which is critical but lower than the published rating",
+       "9.8, which is critical"
+      ],
+      "a": 3,
+      "e": "The flaw is rated CVSS 3.1 9.8 (critical).",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "Which SMA1000 models are named as affected?",
+      "o": [
+       "Models 100, 200 and 400 from the SMA 100 Series",
+       "Models 6210, 7210 and 8200v",
+       "Only the 8200v virtual appliance and no hardware models",
+       "Models 6210 and 7210 only, with the 8200v left out"
+      ],
+      "a": 1,
+      "e": "Nvdium lists SMA1000 models 6210, 7210 and 8200v on 12.4.3-03670 and older 12.4.x builds as affected. The SMA 100 Series is not.",
+      "s": [
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Medium",
+    "qs": [
+     {
+      "q": "Which of these is an affected build, not a fixed or unaffected one?",
+      "o": [
+       "12.5.0-03082, which SonicWall says is unaffected along with the earlier 12.5.x builds",
+       "12.4.3-04052, the fixed release named in SonicWall advisory SNWLID-2026-0024",
+       "Any SMA 100 Series firmware release, because that line shares the vulnerable management console REST API and is also listed as affected",
+       "12.4.3-03670 (platform-hotfix), which is affected along with older 12.4.x builds"
+      ],
+      "a": 3,
+      "e": "12.4.3-03670 (platform-hotfix) and older 12.4.x builds are affected. 12.4.3-04052 is the fix, and 12.5.x builds and the SMA 100 Series are not affected.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "What changed between 17 December and 28 December?",
+      "o": [
+       "SonicWall's suspected exploitation was backed by CISA evidence of active exploitation",
+       "SonicWall confirmed that customer systems had been compromised and released the first patch, after which CISA added the flaw to KEV for tracking only",
+       "CISA named the ransomware group behind the attacks and reported how many victims there were",
+       "The CVSS score was lowered from critical to high after SonicWall found that the flaw required a login"
+      ],
+      "a": 0,
+      "e": "On 17 December SonicWall only reported suspected exploitation attempts. On 28 December CISA listed the flaw on evidence of active exploitation. CISA has not named attackers or victims.",
+      "s": [
+       0,
+       2
+      ]
+     },
+     {
+      "q": "Which of these does the public reporting NOT tell us?",
+      "o": [
+       "Whether the flaw lets an unauthenticated attacker read the appliance configuration",
+       "Who the attackers are and how many organisations were hit",
+       "Which SMA1000 models and firmware versions are affected by the flaw",
+       "Whether CISA has confirmed active exploitation of the flaw, as opposed to SonicWall only suspecting exploitation attempts"
+      ],
+      "a": 1,
+      "e": "CISA confirms exploitation but has not named attackers, victim counts or the scale of intrusions, and SonicWall's advisory still says customer impact is unconfirmed.",
+      "s": [
+       2
+      ]
+     },
+     {
+      "q": "Who is bound by the 31 December deadline?",
+      "o": [
+       "All organisations worldwide that run SMA1000 appliances, because KEV deadlines are legally binding on every operator of a listed product",
+       "Only SonicWall customers who hold a paid support contract with the vendor",
+       "US federal civilian agencies, while other organisations are only encouraged to prioritise KEV flaws",
+       "New Zealand organisations that use SMA1000 appliances, which must patch by that date under CISA rules"
+      ],
+      "a": 2,
+      "e": "BOD 26-04 applies only to US federal civilian agencies. CISA encourages all organisations to prioritise KEV vulnerabilities, so NZ teams are not bound but should act.",
+      "s": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hard",
+    "qs": [
+     {
+      "q": "A NZ company runs an SMA 7210 on 12.4.3-03670. Its management interface has been reachable from the internet. What is the best plan?",
+      "o": [
+       "Upgrade to 12.4.3-04052 and skip the log review, since patching alone removes any access an attacker already gained through the exposed management interface",
+       "Wait for SonicWall to confirm customer compromise in its advisory before changing anything, because the advisory still says impact is unconfirmed",
+       "Limit management and SSH access at the upstream firewall, upgrade to 12.4.3-04052 or later, then review configuration and logs for compromise",
+       "Rely on the appliance's own SSH settings instead of the upstream firewall, then upgrade at the next maintenance window"
+      ],
+      "a": 2,
+      "e": "The flaw needs no login and the appliance was exposed, so restrict TCP 8443 and 22 upstream, upgrade, and check for tampering. The appliance's own SSH settings should not be relied on, because the flaw can be used to change them.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "A NZ firm has SMA 100 Series appliances and one SMA 8200v on 12.4.3-03670. What should it do?",
+      "o": [
+       "Upgrade all the SMA 100 Series units and the 8200v to 12.4.3-04052, because the flaw affects both product lines",
+       "Treat the 8200v as unaffected because it is a virtual model, and only patch the SMA 100 Series appliances",
+       "Do nothing for now, since SonicWall's advisory says customer impact is unconfirmed and so none of the appliances need action",
+       "Treat the 8200v as affected and upgrade it, since the SMA 100 Series is not affected"
+      ],
+      "a": 3,
+      "e": "The 8200v on 12.4.3-03670 is affected and needs 12.4.3-04052 or later. SonicWall says the SMA 100 Series is not affected.",
+      "s": [
+       2
+      ]
+     },
+     {
+      "q": "A NZ IT manager says the SMA1000 is fixed because it was upgraded on 29 December. What is the best reply?",
+      "o": [
+       "Upgrading closes the flaw, but the team should also review logs and configuration for signs of earlier tampering",
+       "Agreed, the 29 December upgrade fully resolves it, since the flaw was only exploited after CISA's listing on 28 December",
+       "Not yet fixed, because 12.4.3-04052 only mitigates the flaw and the appliance must move to the SMA 100 Series to be safe",
+       "Upgrading is not enough on its own; the appliance must be replaced because a patched unit can never be trusted again, even with clean logs"
+      ],
+      "a": 0,
+      "e": "CISA flags forensic triage, meaning agencies should check for compromise before calling the patch done. Indicators include unexpected configuration exports, SSH setting or key changes, and new accounts.",
+      "s": [
+       0,
+       2
+      ]
+     },
+     {
+      "q": "A NZ team patched its main SMA 7210 but has not checked a disaster-recovery SMA 6210 on 12.4.x. What should it do?",
+      "o": [
+       "Leave the DR unit alone, since it is on standby and not serving traffic, so it cannot be reached or exploited",
+       "Include the DR unit: record its version, restrict access and move it to 12.4.3-04052 or later",
+       "Skip the inventory and patch the 6210 later, since the 6210 is not one of the affected models",
+       "Patch the DR unit only when it is next activated for a failover, since standby appliances are not covered by the advisory and the firmware check can wait until then"
+      ],
+      "a": 1,
+      "e": "The inventory should cover every 6210, 7210 and 8200v, including standby and DR units, and all 12.4.x units should reach 12.4.3-04052 or later. The SMA 100 Series is a different product, not a listed fix.",
+      "s": [
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "checked": "2026-12-29",
+  "quizReviewed": false
+ },
+ {
   "id": "apple-ios-mobilebackup-zero-day-2026",
   "title": "Apple iOS/iPadOS MobileBackup zero-day exploited in targeted attacks",
   "cat": "cyber",
