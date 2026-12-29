@@ -1,5 +1,262 @@
 [
  {
+  "id": "ansible-galaxy-registry-breach-2026",
+  "title": "Ansible Galaxy registry breached via zero-day; site offline, supply chain risk for automation pipelines",
+  "cat": "cyber",
+  "status": "live",
+  "date": "2026-12-29",
+  "region": "Global",
+  "period": "7 - 29 Dec 2026",
+  "headline": "An attacker ran code on Ansible Galaxy's import worker on 7 December and went after cloud and cluster credentials, the database and users' GitHub tokens. Galaxy has been offline since 26 December while Red Hat investigates.",
+  "summary": "Security firm Lava reported on 26 December 2026 that an attacker used a zero-day flaw in Ansible Galaxy's import worker on 7 December to compromise its production infrastructure. Galaxy is the public registry where developers share Ansible automation roles and collections. It has been offline since the report. The Ansible community team says containment measures are in place, including taking the site offline, rotating credentials and invalidating all Galaxy sessions. Red Hat is still working out the full scope and impact. Lava says the attacker uploaded six collections within 16 minutes of the first breach. They had proof-of-concept style names such as exfilpoc and exfilprobe through exfilprobe5. Lava also says the attacker stole Galaxy administrator credentials. The attacker's code targeted Galaxy's cloud and cluster credentials, the database and users' GitHub OAuth tokens. Lava says the logs exposed 31 Galaxy API tokens, 62 GitHub user tokens, the production database password, an AWS access key pair, the GitHub OAuth client secret, the Django secret key, the Redis password and password hashes for four administrators. The attacker's code also counted 38,215 user accounts, 6,686 API tokens and 20,432 linked GitHub accounts. Galaxy asked GitHub for permission to read users' email addresses and organisation membership, so the GitHub tokens may give access to both. Because of how fast the attacker worked, Lava thinks AI tools may have been used. The pages do not say that any existing collection was changed. Lava says the compromise raises the risk of malicious updates reaching users through trusted collections. Lava advises anyone who downloaded collections since 7 December, directly or through a mirror or cache, to check them. Even teams that pin collection versions should review their exposure.",
+  "timeline": [
+   {
+    "d": "7 Dec",
+    "t": "Attacker exploits a zero-day in Galaxy's import worker and compromises production infrastructure. Six probe collections are uploaded within 16 minutes."
+   },
+   {
+    "d": "26 Dec",
+    "t": "Lava discovers the compromise and reports it to Red Hat Product Security. Galaxy has been offline since."
+   },
+   {
+    "d": "28 Dec",
+    "t": "The Ansible community team publicly confirms a security incident and says the site will stay offline during the investigation."
+   },
+   {
+    "d": "29 Dec",
+    "t": "BleepingComputer reports the outage. Lava publishes its full technical details. Red Hat is still investigating the full scope."
+   }
+  ],
+  "facts": [
+   {
+    "l": "Affected",
+    "v": "Ansible Galaxy, the public registry for Ansible roles and collections. No CVE ID is given on the pages."
+   },
+   {
+    "l": "Exposure window",
+    "v": "Collections downloaded from Galaxy since 7 December 2026, including via CI/CD, internal repositories, mirrors or proxies"
+   },
+   {
+    "l": "Status",
+    "v": "Galaxy offline since 26 December. It will stay offline during the investigation."
+   },
+   {
+    "l": "Data exposed (per Lava)",
+    "v": "31 Galaxy API tokens, 62 GitHub user tokens, database password, AWS access key pair, GitHub OAuth client secret, Django secret key, Redis password, password hashes for four administrators"
+   }
+  ],
+  "why": "Automation tools often run with very high privileges, and one workflow can change thousands of servers, network devices and storage systems. A bad collection running in that workflow would inherit the same access. Lava says pinning versions is not enough, because it cannot guarantee that code from a compromised registry matches what was originally reviewed. NZ teams that use Ansible in CI/CD, internal repositories or mirrors may have pulled collections since 7 December without knowing it. The pages do not say any existing collection was changed, and Red Hat has not finished its investigation. The safe approach is to check what you pulled, not assume it is fine. Anyone who signed in to Galaxy with GitHub, even once, also has token exposure to deal with.",
+  "actions": [
+   "List every collection pulled from Galaxy since 7 December 2026. Include CI/CD pipelines, internal artifact repositories and third-party mirrors or proxies. Keep the build logs, downloaded archives and cached artifacts.",
+   "Check integrity against files saved from the original build, not a fresh download, because a fresh download only shows what Galaxy serves today. Compare the SHA-256 checksum with the one you recorded when you approved the release, or compare installed files with a trusted copy. If the collection is signed, verify its manifest with a key you trust.",
+   "If something differs and you cannot explain it, treat the systems where the collection ran as potentially compromised and rotate the credentials your automation could access. A different checksum does not always mean tampering, because repackaging can change it.",
+   "If anyone on your team has signed in to Galaxy with GitHub, even once, rotate the Galaxy API tokens used to publish. Revoke the 'Ansible Galaxy' app in GitHub settings under Applications and Authorized OAuth Apps.",
+   "While Galaxy is offline, optionally run Lava's free Ansible Check on collections and roles from GitHub. It looks for risky code, misconfigurations and exposed secrets, but it does not replace the integrity checks."
+  ],
+  "sources": [
+   {
+    "t": "BleepingComputer - Red Hat takes Ansible Galaxy offline following security breach (29 Dec 2026)",
+    "u": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/"
+   },
+   {
+    "t": "Lava - Lava Research Team Uncovers Major Breach of Ansible's Official Registry (28 Dec 2026)",
+    "u": "https://lava.security/blog/ansible-galaxy-compromise"
+   }
+  ],
+  "levels": [
+   {
+    "name": "Easy",
+    "qs": [
+     {
+      "q": "On what date did the attacker exploit the zero-day in Galaxy's import worker?",
+      "o": [
+       "26 December, the day Lava reported the breach to Red Hat",
+       "28 December, the day the Ansible community team confirmed the incident",
+       "7 December, about three weeks before Galaxy went offline",
+       "29 December, the day BleepingComputer published its report"
+      ],
+      "a": 2,
+      "e": "The attack took place on 7 December. 26 December is when Lava found and reported it, and Galaxy has been offline since then.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "Which app should someone who signed in to Galaxy with GitHub revoke in their GitHub settings?",
+      "o": [
+       "The 'Ansible Galaxy' app, under Applications and Authorized OAuth Apps",
+       "The 'Ansible Check' app, under Installed GitHub Apps and Security Keys",
+       "The 'Red Hat Product Security' app, under Authorized OAuth Apps and Sessions",
+       "The 'Galaxy Import Worker' app, under Developer settings and Personal tokens"
+      ],
+      "a": 0,
+      "e": "Lava recommends revoking the 'Ansible Galaxy' app under Applications and Authorized OAuth Apps, and rotating Galaxy API tokens used to publish.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "What is the status of Ansible Galaxy at the time of the sources?",
+      "o": [
+       "It is back online, but all sessions were invalidated and users must sign in again",
+       "It is online in read-only mode so teams can download collections for checking",
+       "It is online, but only for administrators while credentials are being rotated",
+       "It is offline and will stay offline during the investigation"
+      ],
+      "a": 3,
+      "e": "Galaxy has been offline since Lava's 26 December report. The Ansible team says it will stay offline during the investigation.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "Which part of Galaxy did the attacker's zero-day exploit target?",
+      "o": [
+       "The public download mirrors that serve collections to CI/CD pipelines",
+       "The import worker",
+       "The GitHub login page used for signing in to Galaxy",
+       "The signing service that issues collection manifest signatures"
+      ],
+      "a": 1,
+      "e": "BleepingComputer reports the zero-day was in Galaxy's import worker, which the attacker used to compromise production infrastructure.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Medium",
+    "qs": [
+     {
+      "q": "What do the sources say about collections the attacker published?",
+      "o": [
+       "The attacker replaced several popular existing collections with trojanised versions, and Lava has confirmed that users who updated them received malicious code",
+       "The attacker uploaded six probe-style collections, and the sources do not say any existing collection was altered",
+       "The attacker uploaded six collections that were later confirmed as harmless test files, so Lava says no users face any risk from published content",
+       "The attacker published no collections at all, and Lava says they limited themselves to stealing credentials from the import worker and the database"
+      ],
+      "a": 1,
+      "e": "Lava says six collections with names like exfilpoc and exfilprobe were uploaded. The sources do not confirm tampering with existing collections. They say the risk of malicious updates has risen and Red Hat is still investigating.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "A team wants to know which downloads to audit. Which date should they start from?",
+      "o": [
+       "26 December, when Lava discovered the breach",
+       "28 December, when the incident was publicly confirmed",
+       "29 December, when the news reports appeared",
+       "7 December, when the attack took place"
+      ],
+      "a": 3,
+      "e": "Lava advises auditing collections downloaded since 7 December, the attack date. The later dates are when it was found and announced.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "A team pins all its collection versions. What does Lava say about that?",
+      "o": [
+       "Pinning alone cannot guarantee the downloaded code matches what was reviewed, so exposure should still be reviewed",
+       "Pinned versions fully protect a team, because the pinned archive cannot change, so Lava says those teams can safely skip any exposure review",
+       "Pinning only helps for roles and not for collections, so Lava tells teams using pinned collection versions to move to unpinned latest releases immediately",
+       "Lava says pinning is enough as long as the team rotates its Galaxy API tokens, and no review of downloaded collections is needed after that"
+      ],
+      "a": 0,
+      "e": "Lava says version pinning cannot guarantee that code from a compromised registry matches the release originally reviewed and approved.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "A collection's SHA-256 checksum differs from the one recorded at approval. What does Lava say this means?",
+      "o": [
+       "A different checksum proves the collection was tampered with, so Lava says the team should wipe every system that downloaded it without further investigation",
+       "A different checksum is harmless and can be ignored, since Galaxy regenerates archives regularly, so Lava says no follow-up is needed in this case",
+       "It is not always tampering because repackaging can change it, but treat it as suspicious until explained",
+       "A mismatch only matters if the collection is also unsigned, so Lava says teams with signed collections can disregard checksum differences entirely and carry on"
+      ],
+      "a": 2,
+      "e": "Lava says a different checksum does not always mean tampering, since repackaging the same files can change it. It should still be treated as suspicious until you can explain it.",
+      "s": [
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hard",
+    "qs": [
+     {
+      "q": "A NZ team's CI/CD pipeline pulls Ansible collections nightly through an internal mirror. What is the best first move?",
+      "o": [
+       "Wait until Galaxy comes back online, then download fresh copies of every collection and compare them with the mirror's current contents to confirm that nothing has changed",
+       "List collections pulled since 7 December via CI/CD, repositories and mirrors, keep logs and archives, and compare them with saved checksums or a trusted build",
+       "Switch the pipeline to pull directly from Galaxy instead of the mirror, then delete the mirror's cached archives and build logs so that old suspect files cannot be reused",
+       "Rotate every GitHub token and AWS key in the organisation first, and only afterwards begin to work out which collections the nightly pipeline has downloaded"
+      ],
+      "a": 1,
+      "e": "Lava says to identify collections pulled since 7 December, including through CI/CD, internal repositories and mirrors, keep the evidence, and compare against files from the original build. A fresh download only shows what Galaxy serves today.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "A developer signed in to Galaxy with GitHub once and has published collections. What should they do?",
+      "o": [
+       "Change only their GitHub password, because the Galaxy tokens were already invalidated when sessions were reset",
+       "Revoke the GitHub app only, since API tokens for publishing are separate and were not part of the exposure",
+       "Wait for Red Hat to confirm their account was affected before changing any tokens or GitHub settings",
+       "Rotate their Galaxy API tokens used to publish, and revoke the 'Ansible Galaxy' app in GitHub settings"
+      ],
+      "a": 3,
+      "e": "Lava says anyone who has signed in with GitHub, even once, should rotate Galaxy API tokens used to publish and revoke the 'Ansible Galaxy' app. The logs exposed GitHub user tokens and Galaxy API tokens.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "An installed collection's checksum does not match the approved build, and nobody can explain the difference. It has already run in a pipeline. What is the right conclusion?",
+      "o": [
+       "Treat it as a harmless repackaging difference, since a checksum mismatch alone never indicates tampering, and keep running the pipeline as normal while monitoring",
+       "Re-download the collection from Galaxy once it is back online and, if the fresh checksum is consistent, conclude that the earlier mismatch was a false alarm",
+       "Treat the systems where it ran as potentially compromised, and rotate the credentials the automation could access",
+       "Only rotate the team's Galaxy API tokens and revoke the GitHub app, because the exposed data was limited to Galaxy and the pipeline's systems are not at risk"
+      ],
+      "a": 2,
+      "e": "Lava says that if a difference cannot be explained, you should treat the systems where the collection ran as potentially compromised and rotate the credentials your automation could access. Galaxy is also offline, so a reinstall is not possible.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "While Galaxy is offline, a team runs Ansible Check on its collections from GitHub and finds nothing. What should they conclude?",
+      "o": [
+       "The scan does not replace integrity checks, so they should still compare downloads since 7 December with trusted copies",
+       "A clean scan shows the collections are safe, so the team can stop worrying about downloads made since 7 December and skip the checksum comparison against trusted copies",
+       "A clean scan means only the GitHub-hosted code is safe, so the team should just re-download everything from Galaxy once it returns and treat those fresh copies as trusted",
+       "A clean scan lets the team skip rotating credentials, but they must still wait for Red Hat to publish a CVE ID before doing any further checks on their downloads"
+      ],
+      "a": 0,
+      "e": "Lava says Ansible Check scans for risky code, misconfigurations and exposed secrets, but does not replace the integrity checks of downloaded collections.",
+      "s": [
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "checked": "2026-12-30",
+  "quizReviewed": false
+ },
+ {
   "id": "papercut-ngmf-ai-zero-days-2026",
   "title": "PaperCut NG/MF: chained zero-days exploited, patches 26.0.8 and 25.0.15 due 28 Dec 23:00 UTC (29 Dec NZ)",
   "cat": "cyber",
