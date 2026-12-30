@@ -1,5 +1,815 @@
 [
  {
+  "id": "trellix-hx-console-exploited-2026",
+  "title": "Trellix HX Console: three chainable flaws exploited, on CISA KEV",
+  "cat": "cyber",
+  "status": "live",
+  "date": "2026-12-30",
+  "region": "Global",
+  "period": "30 Dec 2026 - 2 Jan 2027",
+  "headline": "CISA says three exploited Trellix HX Console flaws can be chained, and all three affect version 10.0.5 and earlier. Patch, restrict access to the console, and check the security content update directory for unexpected files.",
+  "summary": "On 30 December 2026 CISA added CVE-2026-13403, CVE-2026-107105 and CVE-2026-107101 to its Known Exploited Vulnerabilities (KEV) catalogue, with a remediation due date of 2 January 2027. CISA says each flaw can be chained with the other two, and describes the attacker in each case as unauthenticated and remote. CVE-2026-13403 is a server-side request forgery flaw rated CVSS v4.0 10.0. It involves a PDF generation endpoint that can be reached without logging in, and it allows arbitrary command execution. CVE-2026-107105 is an authentication bypass rated 9.2. It lets an attacker upload arbitrary files to the security content update directory. CVE-2026-107101 is an authentication bypass rated 9.2, caused by Host header injection. It lets an attacker gain protected information. The CVE records list Trellix HX Console 10.0.5 and all prior versions as affected. HX is an endpoint protection platform, and its console manages the security agents on protected computers. One source reports that Trellix said on 5 December 2026 that a zero-day was being exploited against a small number of HX customers. Public information does not make clear which of the three flaws that refers to. The same source says the EU's ENISA marked the flaws as exploited on 16 December, and that the Dutch NCSC-NL said all three were exploited. Trellix has released patches. Its support article is 000015975, and for HX-DMZ appliances the fix is HX-DMZ HF1. CISA's required action is to apply mitigations as Trellix instructs, follow BOD 26-04 and its forensics triage requirements, and stop using the product if mitigations are unavailable. Whether the flaws have been used in ransomware campaigns is listed as unknown.",
+  "timeline": [
+   {
+    "d": "5 Dec",
+    "t": "Trellix confirms a zero-day is being exploited against a small number of HX customers, as reported by The Hacker News. Public information does not say which flaw this was."
+   },
+   {
+    "d": "14 Dec",
+    "t": "CVE records for CVE-2026-13403, CVE-2026-107105 and CVE-2026-107101 are published, with Trellix as the assigning CNA."
+   },
+   {
+    "d": "16 Dec",
+    "t": "ENISA marks CVE-2026-107101 as exploited in its EUVD database."
+   },
+   {
+    "d": "30 Dec",
+    "t": "CISA adds all three flaws to the KEV catalogue and says each can be chained with the other two."
+   },
+   {
+    "d": "2 Jan",
+    "t": "CISA's remediation due date for all three entries."
+   }
+  ],
+  "facts": [
+   {
+    "l": "Affected",
+    "v": "Trellix HX Console 10.0.5 and all prior versions. Trellix also urges patching HX-DMZ appliances."
+   },
+   {
+    "l": "CVE-2026-13403",
+    "v": "Server-side request forgery, CVSS v4.0 10.0. An unauthenticated user can run arbitrary commands through the PDF generation endpoint."
+   },
+   {
+    "l": "CVE-2026-107105",
+    "v": "Authentication bypass, CVSS v4.0 9.2. It allows arbitrary file uploads to the security content update directory."
+   },
+   {
+    "l": "CVE-2026-107101",
+    "v": "Authentication bypass through Host header injection, CVSS v4.0 9.2. It lets an attacker gain protected information."
+   },
+   {
+    "l": "Fix",
+    "v": "Trellix support article 000015975. For HX-DMZ appliances the patch is HX-DMZ HF1."
+   },
+   {
+    "l": "CISA deadline",
+    "v": "2 January 2027 for all three. If mitigations are unavailable, CISA says to discontinue use of the product."
+   },
+   {
+    "l": "Ransomware use",
+    "v": "Listed as unknown by CISA."
+   }
+  ],
+  "why": "HX Console manages endpoint security, so a compromise could give an attacker control of the system that manages the security agents on your computers. All three flaws can be used without logging in, and CISA says they can be chained. NZ teams that run HX Console, or that have a provider run it for them, should not assume they are safe because the CISA due date is a US one. The date is close and exploitation is confirmed. The sources do not make clear which flaw the early December zero-day statement refers to, so treat all three as exploited. Patching alone may not be enough. Trellix confirmed exploitation before a fix existed, so a console that was exposed needs checking for signs of compromise as well. Limiting access to the console is a stopgap, not a replacement for the patch.",
+  "actions": [
+   "Find every Trellix HX Console and HX-DMZ appliance you run, and record its version. 10.0.5 or earlier is listed as affected. If a provider manages it, ask them for the version and patch status.",
+   "Get the fixes from Trellix support article 000015975 and apply them now. For HX-DMZ appliances, Trellix recommends disconnecting them from the network and applying HX-DMZ HF1.",
+   "Limit access to the console. Allow the web interface and SSH only from trusted IP ranges, limit management port 3000, and keep the console off the public internet. Test from outside your network whether port 3000 is reachable.",
+   "Check the security content update directory for unexpected files. Also review console and SSH logs for unfamiliar IP addresses, unknown administrator accounts, and unusual changes to agent policies or tasks.",
+   "Ask Trellix for indicators of compromise. If you find signs of compromise, bring in incident response help and Trellix support. Trellix recommends rotating PKI keys and redeploying agents."
+  ],
+  "sources": [
+   {
+    "t": "ForeThreat - CISA adds three exploited Trellix HX Console flaws to its KEV catalog and says they can be chained (30 Dec 2026)",
+    "u": "https://forethreat.com/news/trellix-hx-zero-day-exploited-cve-2026-13403/"
+   },
+   {
+    "t": "Walterstein - Exploited Trellix HX flaw lets attackers bypass authentication and access protected data (27 Dec 2026)",
+    "u": "https://walterstein.eu/en/security-alerts/trellix-hx-cve-2026-107101"
+   },
+   {
+    "t": "Wasteland Labs - Trellix HX Console SSRF Flaw (CVE-2026-13403) Under Active Exploitation (30 Dec 2026)",
+    "u": "https://wasteland.me/intel/CVE-2026-13403"
+   }
+  ],
+  "levels": [
+   {
+    "name": "Easy",
+    "qs": [
+     {
+      "q": "Which versions of Trellix HX Console do the CVE records list as affected?",
+      "o": [
+       "Only version 10.0.5, the version named in CVE-2026-107101",
+       "Version 10.0.5 and all prior versions",
+       "Only versions released after 10.0.5, which have not been patched",
+       "Only the HX-DMZ appliances, which run a separate release"
+      ],
+      "a": 1,
+      "e": "The CVE records list Trellix HX Console 10.0.5 and all prior versions as affected by all three flaws.",
+      "s": [
+       0,
+       2
+      ]
+     },
+     {
+      "q": "By what date did CISA set remediation for the three Trellix HX Console entries?",
+      "o": [
+       "30 December 2026, the day the flaws were added to KEV",
+       "14 December 2026, the day the CVE records were published",
+       "13 January 2027, a later date given to some other products",
+       "2 January 2027"
+      ],
+      "a": 3,
+      "e": "CISA set a remediation due date of 2 January 2027 for all three. 30 December is when they were added to KEV.",
+      "s": [
+       0,
+       2
+      ]
+     },
+     {
+      "q": "Which of the three flaws is rated CVSS v4.0 10.0?",
+      "o": [
+       "CVE-2026-13403, the server-side request forgery flaw",
+       "CVE-2026-107105, the flaw allowing file uploads",
+       "CVE-2026-107101, the Host header injection flaw",
+       "None of them, because the two authentication bypasses are rated 9.2 and the third has no score"
+      ],
+      "a": 0,
+      "e": "CVE-2026-13403 is rated 10.0. The other two are rated 9.2.",
+      "s": [
+       0,
+       2
+      ]
+     },
+     {
+      "q": "What does CVE-2026-107105 let an attacker do?",
+      "o": [
+       "Run arbitrary commands through a PDF generation endpoint",
+       "Read protected information by spoofing the Host header",
+       "Upload arbitrary files to the security content update directory",
+       "Create new administrator accounts by guessing default passwords"
+      ],
+      "a": 2,
+      "e": "CVE-2026-107105 is an authentication bypass that allows arbitrary files to be uploaded to the security content update directory.",
+      "s": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Medium",
+    "qs": [
+     {
+      "q": "Which flaw leads to disclosure of protected information rather than command execution or file upload?",
+      "o": [
+       "CVE-2026-13403, through the PDF generation endpoint",
+       "CVE-2026-107101, through Host header injection",
+       "CVE-2026-107105, through the security content update directory",
+       "All three flaws do the same thing, so none is different"
+      ],
+      "a": 1,
+      "e": "CVE-2026-107101 is a Host header injection authentication bypass that lets an attacker gain protected information. CVE-2026-13403 is command execution and CVE-2026-107105 is file upload.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "Trellix said a zero-day was exploited against a small number of HX customers. What do the sources say about which flaw this was?",
+      "o": [
+       "Public information does not make clear which of the three flaws it refers to",
+       "Trellix said it was CVE-2026-13403, the SSRF flaw, because it carries the highest CVSS v4.0 score of 10.0",
+       "ENISA and NCSC-NL both confirmed that the December 5 zero-day was CVE-2026-107101, the Host header injection flaw, and no other",
+       "The sources say it was CVE-2026-107105, because file uploads to the content update directory were the first attack Trellix observed in the field"
+      ],
+      "a": 0,
+      "e": "The Walterstein page says it is not clear from public information which flaw the statement refers to. NCSC-NL said all three were exploited.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "What does CISA say about use of these flaws in ransomware campaigns?",
+      "o": [
+       "CISA confirms they have been used by ransomware groups",
+       "CISA says they have not been used in any ransomware campaign",
+       "CISA lists ransomware use as unknown",
+       "CISA does not mention ransomware, so the sources give no answer"
+      ],
+      "a": 2,
+      "e": "The Wasteland page says whether the flaw has been used in ransomware campaigns is listed as unknown.",
+      "s": [
+       2
+      ]
+     },
+     {
+      "q": "How should a team read the version number 10.0.5 in these records?",
+      "o": [
+       "It is the patched version, so anything at 10.0.5 or later is safe",
+       "It is the version where the flaws first appeared, so older versions are not affected",
+       "It is a version of the HX-DMZ appliance, so the console is not affected",
+       "It is the newest version listed as affected, not a fixed version"
+      ],
+      "a": 3,
+      "e": "The records list 10.0.5 and all prior versions as affected. Fixes come from Trellix's support article 000015975, and for HX-DMZ appliances the patch is HX-DMZ HF1.",
+      "s": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hard",
+    "qs": [
+     {
+      "q": "A NZ council runs an HX Console at 10.0.4 with the web interface reachable from the internet. What is the best plan this week?",
+      "o": [
+       "Wait for CISA's 2 January 2027 deadline, since the council is not a US federal agency, and meanwhile monitor logs without changing any access settings",
+       "Keep the web interface open to the internet so Trellix support can reach it, and apply the fix only after confirming that 10.0.4 is listed as affected",
+       "Apply the Trellix fix from article 000015975, limit access to trusted ranges and port 3000, and check for unexpected files and unknown admins",
+       "Upgrade only the HX-DMZ appliance to HX-DMZ HF1 and leave the console alone, because version 10.0.4 is older than the affected 10.0.5 release and so is not at risk"
+      ],
+      "a": 2,
+      "e": "10.0.4 is affected. Trellix says to patch, and restricting access is a stopgap only. Because exploitation happened before a fix existed, also check the security content update directory and accounts.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "A NZ company has its HX Console run by an outside provider. What should it do first?",
+      "o": [
+       "Do nothing until the provider reports a problem, because a managed console is the provider's responsibility and the council cannot do anything useful itself",
+       "Tell the provider to disconnect the console and stop using the product permanently, since the CISA guidance requires discontinuing use of HX in all cases",
+       "Ask the provider for the HX version, patch status and whether the update directory and admin accounts have been checked",
+       "Ask the provider whether the company has been targeted by a ransomware campaign, as CISA has confirmed these flaws are used in ransomware attacks on managed services"
+      ],
+      "a": 2,
+      "e": "The Walterstein page says to ask a managing provider directly about the version and patch status. Trellix provides indicators of compromise on request, and checks are needed because exploitation came before the patch.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "An admin finds an unexpected file in the security content update directory of an unpatched HX Console. What does this suggest, and what is the sensible response?",
+      "o": [
+       "It most likely means CVE-2026-107101 was used to steal data, so the sensible response is to delete the file and carry on once the console has been restarted",
+       "It may mean CVE-2026-107105 was used, so treat it as possible compromise, call Trellix and incident response help, and consider rotating PKI keys and redeploying agents",
+       "It is probably a normal content update from Trellix, so the admin should leave it in place and apply the patch at the next scheduled maintenance window without any further investigation",
+       "It suggests the SSRF flaw CVE-2026-13403 was used through the PDF endpoint, so the admin should simply block that endpoint and consider the issue fully resolved without checking for compromise"
+      ],
+      "a": 1,
+      "e": "CVE-2026-107105 allows arbitrary uploads to that directory. Updating alone is not enough, so Trellix recommends checking for compromise and, if signs are found, rotating PKI keys and redeploying agents.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "A team has an HX-DMZ appliance that is reachable from the internet and not yet patched. Which action fits what Trellix recommends?",
+      "o": [
+       "Disconnect it from the network and apply the HX-DMZ HF1 patch",
+       "Leave it connected and only block port 3000 until CISA's due date passes",
+       "Upgrade it to 10.0.5, because that is the version Trellix lists as fixed",
+       "Switch off the HX Console but keep the appliance online, since the flaws only affect the console"
+      ],
+      "a": 0,
+      "e": "Trellix urges patching HX-DMZ appliances. It recommends disconnecting them and applying HX-DMZ HF1. 10.0.5 is an affected version, not a fixed one.",
+      "s": [
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "checked": "2026-12-31",
+  "quizReviewed": false
+ },
+ {
+  "id": "vmware-vcenter-sendmail-cmd-injection-2026",
+  "title": "VMware vCenter sendmail command injection (CVE-2026-149566) exploited",
+  "cat": "cyber",
+  "status": "live",
+  "date": "2026-12-30",
+  "region": "Global",
+  "period": "30 Dec 2026 - 2 Jan 2027",
+  "headline": "CISA has added a VMware vCenter command injection flaw to its list of exploited vulnerabilities. An attacker with administrator access and network access can run commands on vCenter. Fixed builds exist for 9.1 and 8.0.",
+  "summary": "CVE-2026-149566 is an authenticated OS command injection (CWE-78) in the sendmail workflow of VMware vCenter. An attacker needs network access to vCenter and administrative privileges on it. With both, they may be able to run arbitrary commands on vCenter. Broadcom covers the flaw in advisory VMSA-2026-0012, issued on 17 December 2026 and updated on 18 December. Broadcom rates it Important, with a CVSSv3 base score of 7.2. CISA added the flaw to its Known Exploited Vulnerabilities (KEV) catalog on 30 December 2026, which confirms active exploitation. The federal due date is 2 January 2027, and the entry is flagged as needing forensic triage. Use in ransomware campaigns is listed as unknown. Affected products are VMware vCenter 9.1.x.x before 9.1.2.0100, vCenter 9.0.x.x, and vCenter 8.0 before 8.0 U3n. Also affected are VMware Cloud Foundation (vCenter) 5.x, VMware Telco Cloud Platform (vCenter) 3.0, 4.x, 5.0.x, 5.1.x and 5.2, and VMware Telco Cloud Infrastructure (vCenter) 3.0. The fixed builds are 9.1.2.0100 for vCenter 9.1 and 8.0 U3n for vCenter 8.0. For vCenter 9.0.x.x and the Cloud Foundation and Telco products, the CVE record gives no fixed build and refers to the Broadcom advisory. The vendor lists no workaround. Patching does not undo an earlier compromise.",
+  "timeline": [
+   {
+    "d": "17 Dec",
+    "t": "Broadcom issues advisory VMSA-2026-0012 and the CVE is published. The advisory is updated on 18 December."
+   },
+   {
+    "d": "30 Dec",
+    "t": "CISA adds CVE-2026-149566 to its KEV catalog, confirming active exploitation."
+   },
+   {
+    "d": "2 Jan",
+    "t": "Federal due date set by CISA for applying mitigations under BOD 26-04."
+   }
+  ],
+  "facts": [
+   {
+    "l": "CVE",
+    "v": "CVE-2026-149566, authenticated OS command injection (CWE-78) in the vCenter sendmail workflow"
+   },
+   {
+    "l": "Severity",
+    "v": "CVSS 7.2 (CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H). Broadcom rating: Important. Advisory: VMSA-2026-0012"
+   },
+   {
+    "l": "Needed to exploit",
+    "v": "Network access to vCenter and administrative privileges"
+   },
+   {
+    "l": "Fixed versions",
+    "v": "vCenter 9.1.x.x: 9.1.2.0100. vCenter 8.0: 8.0 U3n. For 9.0.x.x, Cloud Foundation and Telco products, see VMSA-2026-0012"
+   },
+   {
+    "l": "Workaround",
+    "v": "None listed by the vendor"
+   },
+   {
+    "l": "Ransomware use",
+    "v": "Listed as unknown by CISA"
+   }
+  ],
+  "why": "vCenter controls virtualisation infrastructure, so running commands on it is a high-value result for an attacker who has already stolen or abused admin credentials. The score is 7.2 rather than critical because the attacker needs admin privileges, but CISA's KEV listing confirms the flaw is being exploited. NZ teams running any affected vCenter should treat this as a patch-this-week item. Because exploitation needs an administrator account, who holds admin rights and where vCenter can be reached from matter as much as the patch. Patching also does not undo an earlier compromise, so look for signs the flaw was already used.",
+  "actions": [
+   "List every vCenter you run, with its version, including vCenter inside VMware Cloud Foundation or Telco Cloud products. Mark which ones fall in the affected ranges.",
+   "Upgrade vCenter 9.1.x.x to 9.1.2.0100 and vCenter 8.0 to 8.0 U3n. For vCenter 9.0.x.x, Cloud Foundation, Telco Cloud Platform and Telco Cloud Infrastructure, read VMSA-2026-0012 and apply the update in its Fixed Version column.",
+   "Review who holds vCenter administrative privileges. Remove accounts that are no longer needed and reset credentials you cannot vouch for.",
+   "Limit network access to vCenter to trusted management networks only.",
+   "Review vCenter for unexpected administrative activity and for command execution tied to the sendmail workflow. The sources give no specific log indicators. Keep logs and use CISA's Forensics Triage Requirements as a guide if you find anything odd."
+  ],
+  "sources": [
+   {
+    "t": "Wasteland Labs - Actively Exploited vCenter Command Injection (CVE-2026-149566) Lets Administrators Run Commands (30 Dec 2026)",
+    "u": "https://wasteland.me/intel/CVE-2026-149566"
+   },
+   {
+    "t": "cve.cat - VMware vCenter authenticated command injection (admin to RCE), exploited (30 Dec 2026)",
+    "u": "https://cve.cat/CVE-2026-149566/"
+   }
+  ],
+  "levels": [
+   {
+    "name": "Easy",
+    "qs": [
+     {
+      "q": "What does an attacker need to exploit CVE-2026-149566?",
+      "o": [
+       "Only network access to vCenter, with no account at all",
+       "A user to open a malicious email attachment on the vCenter server",
+       "Network access to vCenter and administrative privileges on it",
+       "Physical access to the host that runs the vCenter appliance"
+      ],
+      "a": 2,
+      "e": "The flaw is an authenticated command injection. The attacker needs both network access to vCenter and administrative privileges.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "Which build fixes the flaw for vCenter 8.0?",
+      "o": [
+       "8.0 U3n",
+       "9.1.2.0100",
+       "8.0 U3 with no later update applied",
+       "VMSA-2026-0012"
+      ],
+      "a": 0,
+      "e": "vCenter 8.0 should be upgraded to 8.0 U3n. 9.1.2.0100 is the fix for the 9.1 line, and VMSA-2026-0012 is the Broadcom advisory, not a build.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "When did CISA add CVE-2026-149566 to its Known Exploited Vulnerabilities catalog?",
+      "o": [
+       "17 December 2026, when Broadcom issued its advisory",
+       "30 December 2026, which confirms active exploitation",
+       "18 December 2026, when Broadcom updated its advisory",
+       "2 January 2027, the federal due date for mitigations"
+      ],
+      "a": 1,
+      "e": "CISA added the flaw to KEV on 30 December 2026. The advisory came out on 17 December and 2 January 2027 is the federal due date.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "What does the vendor say about a workaround for this flaw?",
+      "o": [
+       "Disabling the sendmail workflow removes the risk until a patch is ready",
+       "Restricting the flaw to read-only admin accounts is the supported workaround",
+       "A workaround is listed, but only for vCenter 8.0",
+       "None is listed, so customers should apply the fixed versions"
+      ],
+      "a": 3,
+      "e": "The vendor lists no workaround. Broadcom tells customers to apply the updates in its Fixed Version column.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Medium",
+    "qs": [
+     {
+      "q": "What do the sources say about vCenter 9.0.x.x?",
+      "o": [
+       "It is not affected, because only vCenter 9.1.x.x before 9.1.2.0100 and vCenter 8.0 before 8.0 U3n are in the affected ranges, so no action is needed for 9.0",
+       "It is affected, and the CVE record gives no fixed build and refers to the advisory",
+       "It is affected, and the CVE record names 9.1.2.0100 as the fixed build for every 9.x release including 9.0.x.x",
+       "It is affected, and the vendor lists a workaround that disables the sendmail workflow until a fixed build is released"
+      ],
+      "a": 1,
+      "e": "9.0.x.x is listed as affected. The CVE record gives no fixed build for it and points to VMSA-2026-0012.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "Which statement about ransomware and this flaw is correct?",
+      "o": [
+       "CISA confirms the flaw is being used in ransomware campaigns, so affected organisations should treat it as ransomware-linked and check their backups first",
+       "Exploitation is unconfirmed, and CISA also lists ransomware use as unknown until more reports come in",
+       "CISA lists ransomware use as known to be absent, so the flaw can be handled as routine maintenance",
+       "Exploitation is confirmed, but ransomware use is listed as unknown"
+      ],
+      "a": 3,
+      "e": "The KEV listing confirms active exploitation. Whether it has been used in ransomware campaigns is listed as unknown.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "The CVSS score is 7.2, not critical. Why should teams still treat patching as urgent?",
+      "o": [
+       "Exploitation is confirmed by CISA's KEV listing, even though the need for admin privileges keeps the score below critical",
+       "Broadcom rates it Critical in VMSA-2026-0012, and the 7.2 score is only a placeholder that CISA's KEV listing replaces with a higher number",
+       "Because the flaw can be exploited by any unauthenticated user on the internet, the real risk is much higher than the 7.2 score suggests",
+       "Because ransomware groups are confirmed to be using it, which is the reason CISA set a short federal due date"
+      ],
+      "a": 0,
+      "e": "cve.cat says the admin privilege requirement keeps the score below critical, while the KEV listing adds urgency. The CVSS vector rates confidentiality, integrity and availability impact all as high.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "A team has installed the fixed vCenter build. What do the sources say about earlier compromise?",
+      "o": [
+       "Patching removes any attacker access gained earlier, so no further checks are needed once the fixed build is running",
+       "Patching does not undo an earlier compromise, so look for signs the flaw was already used",
+       "Patching only undoes an earlier compromise if every ESXi host is also rebooted, which the sources give as the required follow-up step",
+       "The sources say a full rebuild of vCenter is mandatory after patching, and they list specific log indicators to search for"
+      ],
+      "a": 1,
+      "e": "The Wasteland brief says patching does not undo an earlier compromise. CISA's KEV entry is flagged as requiring forensic triage.",
+      "s": [
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hard",
+    "qs": [
+     {
+      "q": "A NZ team runs vCenter 8.0 on a build older than 8.0 U3n. The admin group has grown over the years. What is the best plan?",
+      "o": [
+       "Upgrade to 8.0 U3n, review who holds vCenter admin rights, and limit network access to trusted management networks",
+       "Review the admin group first and hold off patching, because the flaw cannot be exploited without admin rights anyway",
+       "Upgrade to 9.1.2.0100, because that build fixes the flaw for every vCenter version",
+       "Disable the sendmail workflow and wait, because the vendor lists this as a supported workaround"
+      ],
+      "a": 0,
+      "e": "8.0 U3n is the fixed build for 8.0. Because exploitation needs an admin account, the sources also advise reviewing admin holders and limiting network access. 9.1.2.0100 is only for the 9.1 line and no workaround is listed.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "A team runs VMware Cloud Foundation with vCenter 5.x. What should it do?",
+      "o": [
+       "Upgrade to 9.1.2.0100, the fixed build the CVE record gives for all vCenter versions, including those inside Cloud Foundation and Telco products, and then close the ticket",
+       "Do nothing, because Cloud Foundation 5.x is not among the affected products and only standalone vCenter is exposed",
+       "Read VMSA-2026-0012 and apply the update in its Fixed Version column, because the CVE record gives no fixed build for this product",
+       "Upgrade to 8.0 U3n, since the CVE record names that build for Cloud Foundation, and skip the advisory"
+      ],
+      "a": 2,
+      "e": "Cloud Foundation (vCenter) 5.x is listed as affected. The CVE record gives no fixed build and refers to VMSA-2026-0012, which tells customers to apply the updates in its Fixed Version column.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "A NZ team has upgraded vCenter to the fixed build, but it then spots an admin account nobody recognises. What is the sensible conclusion?",
+      "o": [
+       "The account is probably left over from the upgrade, since the fixed build recreates administrative accounts, so no review of admin activity is needed",
+       "Nothing is wrong, because patched systems cannot be exploited, so the unfamiliar account can be ignored",
+       "The patch must have failed, so re-apply the fixed build and wait for Broadcom to publish a workaround before taking any other steps",
+       "Patching does not undo an earlier compromise, so treat it as a possible incident and review admin activity and sendmail-related commands"
+      ],
+      "a": 3,
+      "e": "The brief says patching does not undo an earlier compromise and that the flaw is being exploited by attackers with admin access. An unknown admin account justifies review of admin activity and command execution tied to the sendmail workflow.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "A NZ team's vCenter 9.1 is on a build before 9.1.2.0100 and can be reached from the general office network. Which two actions fit the sources best?",
+      "o": [
+       "Upgrade to 8.0 U3n and keep vCenter reachable, since the fix only matters for external attackers",
+       "Upgrade to 9.1.2.0100 and restrict vCenter access to trusted management networks",
+       "Leave the build as it is and only rotate admin passwords, since the vendor says that is a full fix",
+       "Restrict access to the management network and skip the upgrade, since the flaw needs an admin account"
+      ],
+      "a": 1,
+      "e": "9.1.2.0100 fixes the 9.1 line. The sources also say to limit network access to vCenter to trusted management networks. 8.0 U3n is for the 8.0 line, and credentials or network limits do not replace patching.",
+      "s": [
+       0,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "checked": "2026-12-31",
+  "quizReviewed": false
+ },
+ {
+  "id": "glpi-genericobject-exploited-2026",
+  "title": "GLPI and GenericObject plugin flaws exploited (CVE-2026-52728, CVE-2020-15175)",
+  "cat": "cyber",
+  "status": "live",
+  "date": "2026-12-29",
+  "region": "Global",
+  "period": "29 Dec 2026 - 1 Jan 2027",
+  "headline": "CISA says attackers are exploiting a GenericObject plugin flaw in GLPI 10 and a 2020 GLPI core flaw. Update the plugin to 2.14.16 or disable it, move GLPI core to 9.5.2 or later, and check for signs of compromise.",
+  "summary": "On 29 December 2026 the US agency CISA added two GLPI flaws to its Known Exploited Vulnerabilities (KEV) catalogue. GLPI is a free helpdesk and IT asset tool. The first flaw, CVE-2026-52728, is in the GenericObject plugin, which lets teams create custom object types in GLPI 10. It affects plugin versions 2.12.0 to 2.14.14. When an object type is renamed, the new name is written into a PHP translation file without enough checking, so PHP code placed in the name runs on the server. On paper the attacker needs a logged-in account that can edit object types. CISA says attackers chain the flaw with a separate authorisation weakness to run code without logging in. CISA does not name that second weakness. The flaw scores 8.9 out of 10 (CVSS 4.0). The CVE record gives 2.14.15 as the fix, but two other GenericObject flaws that need no login are also present in 2.14.15. They are a permissions check flaw (CVSS 9.2) and a SQL injection (CVSS 8.3). No link between these two flaws and the attacks has been established. Version 2.14.16 fixes all of them, so install that, not 2.14.15. The second flaw, CVE-2020-15175 (CVSS 7.4), is in GLPI itself. It affects versions before 9.5.2, which was released in October 2020, and needs no account. An attacker can abuse a plugin image page to delete the .htaccess file that protects the GLPI files directory. Logs and user sessions then become readable, and an administrator's session token could be stolen. GLPI 11 and GLPI 12 are not affected by CVE-2026-52728. The GLPI 10 branch no longer gets fixes, as 10.0.28 was its last release. CISA has given no information about who is behind the attacks or who they target. US federal agencies have until 1 January 2027 to act.",
+  "timeline": [
+   {
+    "d": "Oct 2020",
+    "t": "GLPI 9.5.2 is released and fixes CVE-2020-15175."
+   },
+   {
+    "d": "29 Dec 2026",
+    "t": "CISA adds CVE-2026-52728 (GenericObject plugin) and CVE-2020-15175 (GLPI core) to its KEV catalogue."
+   },
+   {
+    "d": "1 Jan 2027",
+    "t": "Deadline for US federal agencies to apply mitigations and check for compromise."
+   }
+  ],
+  "facts": [
+   {
+    "l": "CVE-2026-52728",
+    "v": "PHP code injection in the GenericObject plugin for GLPI 10, versions 2.12.0 to 2.14.14. CVSS 8.9. CISA says it has been chained with a separate authorisation weakness for unauthenticated remote code execution."
+   },
+   {
+    "l": "CVE-2020-15175",
+    "v": "GLPI core flaw affecting versions before 9.5.2. No account needed. CVSS 7.4. Lets an attacker delete the .htaccess file protecting the files directory and read logs and sessions."
+   },
+   {
+    "l": "Fixed versions",
+    "v": "GenericObject plugin 2.14.16 (2.14.15 still has two other flaws that need no login). GLPI core 9.5.2 or later; the latest releases named are GLPI 12.0.3 and GLPI 11.0.14."
+   },
+   {
+    "l": "Not affected",
+    "v": "GLPI 11 and GLPI 12 are not affected by CVE-2026-52728, which only hits plugin versions built for GLPI 10."
+   }
+  ],
+  "why": "GLPI holds staff and asset data, and it also stores passwords for the database, LDAP and mailbox accounts. Code running on the server could reach all of that. Many teams leave a helpdesk tool alone for years, and CVE-2020-15175 was fixed more than six years ago, so some installations may still be exposed. Many NZ teams get GLPI run by an outside IT contractor or managed service provider, so it is worth asking them. An update does not remove an intruder who is already in, so checking for compromise matters as much as patching. The pages do not say who is behind the attacks or who they target.",
+  "actions": [
+   "Ask whoever runs your GLPI (in-house or a contractor) whether GenericObject is enabled and which version it is. Check in Setup > Plugins in the GLPI web interface.",
+   "If you use custom object types, back up the GLPI database and files, then install GenericObject 2.14.16, not 2.14.15. If nobody uses them, click Disable. Do not uninstall the plugin, because that deletes the custom types and the data in them.",
+   "Check your GLPI core version. Anything before 9.5.2 needs a full upgrade to a supported release, ideally GLPI 11. Plan the GLPI 10 to 11 move as a separate project, because 10.0.28 was the last GLPI 10 release.",
+   "Look for signs of compromise. Check files/_plugins/genericobject/ for files changed when nobody was editing object types, and read the web server logs. A missing .htaccess file in the files directory is a warning sign for CVE-2020-15175.",
+   "If you find a break-in, rebuild the server from a backup taken before it, install plugin 2.14.16 straight away, and change passwords, including the database password and the LDAP and mailbox accounts stored in GLPI.",
+   "Check whether the GLPI login page is reachable from the internet, for example from a phone with Wi-Fi off. If it is, consider limiting access to office addresses in Apache or nginx. This limits who can reach the plugin but does not fix the flaw."
+  ],
+  "sources": [
+   {
+    "t": "DEV Community (CODELEVEL) - GLPI GenericObject CVE-2026-52728 is in CISA KEV: install 2.14.16 (30 Dec 2026)",
+    "u": "https://dev.to/codelevel/glpi-genericobject-cve-2026-52728-is-in-cisa-kev-install-21416-1lj0"
+   },
+   {
+    "t": "IT-Connect - GLPI: CISA Flags Two Exploited Flaws, Including One Patched in 2020 (29 Dec 2026)",
+    "u": "https://www.it-connect.tech/glpi-cisa-flags-two-exploited-flaws-including-one-patched-in-2020/"
+   },
+   {
+    "t": "Wasteland Labs - CVE-2026-52728: Actively Exploited Code Injection in GLPI GenericObject Plugin (29 Dec 2026)",
+    "u": "https://wasteland.me/intel/CVE-2026-52728"
+   }
+  ],
+  "levels": [
+   {
+    "name": "Easy",
+    "qs": [
+     {
+      "q": "Which GenericObject plugin version should teams on GLPI 10 install?",
+      "o": [
+       "2.14.14, the newest version the CVE record lists as affected",
+       "2.14.15, the version the CVE record names as the fix",
+       "2.14.16, which also fixes the two other no-login flaws",
+       "2.12.0, the first version that supports GLPI 10 safely"
+      ],
+      "a": 2,
+      "e": "Version 2.14.16 fixes CVE-2026-52728 and the two other flaws in 2.14.15 that need no login.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "What did CISA do with the two GLPI flaws on 29 December 2026?",
+      "o": [
+       "It added them to its Known Exploited Vulnerabilities catalogue",
+       "It published a patch for them and released its own GLPI update",
+       "It named the attacker group behind the attacks and the targets",
+       "It removed CVE-2020-15175 from its list because it is fixed"
+      ],
+      "a": 0,
+      "e": "CISA added CVE-2026-52728 and CVE-2020-15175 to its KEV catalogue. It gave no information about the attackers or targets.",
+      "s": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "q": "Which GLPI core version fixes CVE-2020-15175?",
+      "o": [
+       "10.0.28, the last release of the GLPI 10 branch",
+       "9.5.2, released in October 2020",
+       "11.0.14, the release from 2 December",
+       "12.0.3, the newest GLPI 12 release"
+      ],
+      "a": 1,
+      "e": "CVE-2020-15175 affects GLPI before 9.5.2, so 9.5.2 or later is the fix. The newer versions also contain it, but 9.5.2 is the first fixed release.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "By what date do US federal agencies have to deal with these flaws?",
+      "o": [
+       "29 December 2026, the day CISA added them to KEV",
+       "30 June 2027, the usual six-month patching cycle",
+       "31 December 2026, the end of the NZ working year",
+       "1 January 2027, three days after the listing"
+      ],
+      "a": 3,
+      "e": "CISA set a due date of 1 January 2027, and agencies must also check for compromise.",
+      "s": [
+       1,
+       2
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Medium",
+    "qs": [
+     {
+      "q": "Which GLPI setups are affected by CVE-2026-52728?",
+      "o": [
+       "Any GLPI 11 or GLPI 12 server, because custom assets are built into the core",
+       "GenericObject plugin versions built for GLPI 10, 2.12.0 to 2.14.14",
+       "Only GLPI servers older than 9.5.2, the same range as the 2020 flaw",
+       "Every GLPI version that has any plugin installed, whatever its version"
+      ],
+      "a": 1,
+      "e": "The flaw only hits plugin versions compatible with GLPI 10. GLPI 11 and 12 are not affected by it. The pre-9.5.2 range belongs to CVE-2020-15175.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "The CVE record says 2.14.15 fixes CVE-2026-52728. Why do the sources still say to install 2.14.16?",
+      "o": [
+       "2.14.15 does not fix CVE-2026-52728 at all, so the CVE record is wrong and only 2.14.16 closes the code injection hole in the plugin",
+       "2.14.16 is the only version that runs on GLPI 11, while 2.14.15 only runs on GLPI 10 and so is unsuitable",
+       "2.14.15 fixes that flaw but still has two other flaws that need no login, which 2.14.16 fixes",
+       "2.14.15 was withdrawn because it introduced the .htaccess deletion flaw, CVE-2020-15175, into the plugin"
+      ],
+      "a": 2,
+      "e": "2.14.15 fixes CVE-2026-52728 but is still open to a permissions check flaw and a SQL injection, neither needing a login. 2.14.16 fixes them.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "What do the sources say about the two no-login flaws still present in 2.14.15?",
+      "o": [
+       "They need an editor account, and CISA has confirmed they are the second weakness chained with CVE-2026-52728 in the attacks",
+       "They are only theoretical and need admin access, so 2.14.15 is safe to keep running",
+       "They are confirmed as being used by the attackers, which is why CISA set the 1 January 2027 deadline",
+       "They can be exploited without a login, but no link to these attacks has been established"
+      ],
+      "a": 3,
+      "e": "The sources say they can be used without logging in. CISA does not name the second weakness, and no link to the attacks has been established.",
+      "s": [
+       1
+      ]
+     },
+     {
+      "q": "Which flaw needs no account and lets an attacker delete the .htaccess file that protects the GLPI files directory?",
+      "o": [
+       "CVE-2020-15175 in GLPI core, before 9.5.2",
+       "CVE-2026-52728 in the GenericObject plugin",
+       "Both flaws, since CISA listed them together on 29 December",
+       "Neither flaw, as the .htaccess file is outside GLPI"
+      ],
+      "a": 0,
+      "e": "CVE-2020-15175 uses a plugin image page to delete .htaccess so logs and sessions become readable. CVE-2026-52728 is PHP code injection through renaming an object type.",
+      "s": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hard",
+    "qs": [
+     {
+      "q": "A NZ council's contractor runs GLPI 10 with GenericObject 2.14.15 enabled. Nobody uses custom object types. What is the best action this week?",
+      "o": [
+       "Uninstall the plugin completely, since nobody uses custom types, and skip further checks because 2.14.15 is already patched",
+       "Leave it as it is, because 2.14.15 is the fixed version named in the CVE record and no further action is needed",
+       "Upgrade to 2.14.15 and skip the log checks, because the attacks are known to target only US federal agencies",
+       "Disable the plugin, or install 2.14.16, and check files/_plugins/genericobject/ and the web server logs"
+      ],
+      "a": 3,
+      "e": "Disable is safe if no one uses the types, and 2.14.16 is the fixed version. Uninstalling deletes the types and their data. Also check for intruders, because an update does not remove one.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "A team finds recently changed PHP files in the GenericObject plugin directory on its GLPI server. What should it do?",
+      "o": [
+       "Delete the changed files, keep the existing server running, and update to plugin 2.14.15 since the CVE record names it as the fix; change passwords only if the logs show a login",
+       "Uninstall the GenericObject plugin to remove the files, then carry on, as uninstalling cleans the server of any injected code",
+       "Rebuild the server from a backup taken before the break-in, install 2.14.16, and change passwords including the database, LDAP and mailbox accounts",
+       "Only restrict the GLPI login page to office addresses in Apache or nginx, which fixes the flaw and removes the need to rebuild"
+      ],
+      "a": 2,
+      "e": "An update does not remove an intruder who is already in. The advice is to rebuild from an earlier backup, install 2.14.16 straight away and change passwords, including the ones stored in GLPI.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "A small business still runs GLPI 9.4, reachable from the internet, and the files directory has no .htaccess file. What does this suggest and what should it do?",
+      "o": [
+       "It is normal for GLPI 9.4, since .htaccess is only used from 9.5.2, so it should just install GenericObject 2.14.16",
+       "It may be a sign of CVE-2020-15175 abuse, so check for compromise and upgrade the whole installation, ideally to GLPI 11",
+       "It suggests CVE-2026-52728 abuse, so it should update GenericObject to 2.14.16 and leave the GLPI 9.4 core as it is",
+       "It is a sign of CVE-2020-15175, but the fix is to recreate the .htaccess file by hand and keep running 9.4, since the flaw needs a login to exploit"
+      ],
+      "a": 1,
+      "e": "GLPI before 9.5.2 is open to CVE-2020-15175, and a missing .htaccess in the files directory is a warning sign. The fix is to upgrade GLPI itself and check for compromise. The plugin update does not cover the core flaw.",
+      "s": [
+       0,
+       1
+      ]
+     },
+     {
+      "q": "A team already moved to GLPI 11.0.14 and has GenericObject 3 installed for the data migration. What is right?",
+      "o": [
+       "It is not affected by CVE-2026-52728, and should uninstall the plugin once all data is checked in the GLPI 11 core",
+       "It is still affected by CVE-2026-52728 because GenericObject is installed, so it should downgrade the plugin to 2.14.16 straight away",
+       "It is not affected, but it should keep GenericObject 3 enabled permanently and move back to GLPI 10.0.28 once the migration data is checked, as that was the last supported release",
+       "It is affected only if the files directory lacks .htaccess, in which case upgrading the plugin to 2.14.15 fixes both CVEs"
+      ],
+      "a": 0,
+      "e": "CVE-2026-52728 only affects plugin versions built for GLPI 10. GLPI 11 has custom assets built in, and GenericObject 3 is only for the migration, so uninstall it after checking the data.",
+      "s": [
+       0,
+       1
+      ]
+     }
+    ]
+   }
+  ],
+  "checked": "2026-12-31",
+  "quizReviewed": false
+ },
+ {
   "id": "ansible-galaxy-registry-breach-2026",
   "title": "Ansible Galaxy registry breached via zero-day; site offline, supply chain risk for automation pipelines",
   "cat": "cyber",
