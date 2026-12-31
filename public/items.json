@@ -1,5 +1,283 @@
 [
  {
+  "id": "halopsa-halo2shell-exploited-2026",
+  "title": "HaloPSA Halo2Shell: unauthenticated auth bypass exploited, on CISA KEV",
+  "cat": "cyber",
+  "status": "live",
+  "date": "2026-12-31",
+  "region": "Global",
+  "period": "27 Dec 2026 - 3 Jan 2027",
+  "headline": "CVE-2026-160777 (CVSS 3.1 score 9.8) lets an anonymous attacker take over self-hosted HaloPSA, and it is being exploited. Upgrade to 2.250.115 or 2.264.9, then check for rogue admin API apps.",
+  "summary": "CVE-2026-160777 is an authentication bypass (CWE-288) in the /api/Tickets endpoint of HaloPSA, the ticketing and professional services automation platform from Halo Service Solutions. Setting two Slack import flags makes HaloPSA treat an anonymous request as a trusted import. The attacker can then run arbitrary SQL as the HaloPSA database login, create an Administrator API application, reset administrator passwords and delete tickets. The CVSS 3.1 score is 9.8 (Critical), and two sources also give a CVSS 4.0 score of 9.3. A public exploit chain called Halo2Shell goes further. It injects a payload into an email template preview and launches PowerShell, which gives SYSTEM-level code execution on the Windows server. Independent researcher Sean Bales published the chain and working proof-of-concept code on GitHub on 27 December 2026, before any fix existed. Halo took its hosted platform offline, then patched it and released fixed self-hosted builds on 28 December. Huntress contained an attack on one organisation running an unpatched server and found no evidence of code execution. Halo confirmed exploitation of some unpatched self-hosted servers and reported no evidence of compromise on its hosted platform. CISA added the flaw to its Known Exploited Vulnerabilities (KEV) catalogue on 31 December 2026. One source lists a CISA due date of 3 January 2027, while another says CISA's alert gave no specific due date. Stable builds before 2.250.115 and beta builds before 2.264.9 are affected. A second flaw, CVE-2026-160778 in the knowledge base voting endpoint, is fixed in the same builds, but CISA's alert covers only CVE-2026-160777.",
+  "timeline": [
+   {
+    "d": "27 Dec",
+    "t": "Researcher Sean Bales publishes the Halo2Shell exploit chain and proof-of-concept code on GitHub. Halo confirms a zero-day in /api/tickets, deploys WAF rules and takes its hosted instances offline as a precaution."
+   },
+   {
+    "d": "28 Dec",
+    "t": "Halo patches all hosted instances, brings them back online and releases self-hosted builds 2.250.115 (stable) and 2.264.9 (beta). Huntress contains an attack on one unpatched server. Halo confirms exploitation of some unpatched self-hosted servers and publishes indicators of compromise. VulnCheck publishes CVE-2026-160777 and CVE-2026-160778."
+   },
+   {
+    "d": "29 Dec",
+    "t": "NHS England Digital publishes an alert that judges further exploitation likely. Halo takes HaloPSA trial instances offline until at least 5 January 2027 while it completes more security work."
+   },
+   {
+    "d": "31 Dec",
+    "t": "CISA adds CVE-2026-160777 to the KEV catalogue."
+   }
+  ],
+  "facts": [
+   {
+    "l": "CVE-2026-160777",
+    "v": "Authentication bypass in /api/Tickets via Slack import flags. CVSS 3.1 score 9.8 (Critical): network attack, low complexity, no login and no user interaction needed. On CISA KEV."
+   },
+   {
+    "l": "CVE-2026-160778",
+    "v": "Missing authorization flaw in the knowledge base voting endpoint (/api/kbarticle/vote), fixed in the same builds. CISA's 31 December alert adds only CVE-2026-160777."
+   },
+   {
+    "l": "Affected",
+    "v": "Self-hosted HaloPSA stable builds before 2.250.115 and beta builds before 2.264.9. Some descriptions start the beta range at 2.251.0, but Halo's self-hosted guidance reportedly counts all earlier builds as vulnerable."
+   },
+   {
+    "l": "Fixed in",
+    "v": "2.250.115 (stable) and 2.264.9 (beta)."
+   },
+   {
+    "l": "Hosted instances",
+    "v": "Halo says its hosted instances had the fix by 06:25 UTC on 28 December and that it found no sign they were compromised."
+   },
+   {
+    "l": "Signs to look for",
+    "v": "Unexpected API applications named like HALOPSA-OP, unexplained admin password changes, Halo2Shell user agents, anonymous POST requests to /api/Tickets, and w3wp.exe or wkhtmltoimage.exe starting cmd.exe or powershell.exe."
+   }
+  ],
+  "why": "HaloPSA is used by managed service providers (MSPs) and internal IT teams. It stores credentials for integrations such as Microsoft 365 and RMM platforms and can email every client from a trusted address. One compromised server can therefore expose an MSP's customers. NZ MSPs and IT teams that run HaloPSA on their own servers should treat this as urgent, because the flaw needs no login and a working public exploit exists. The CISA date is a US one, but exploitation is confirmed. Patching does not remove an attacker who is already in. Exploit code was public before any fix existed, so any server that was internet-reachable while unpatched needs checking as well. If your provider uses Halo's hosted service, the vendor has already applied the fix, so follow Halo's notices.",
+  "actions": [
+   "List every self-hosted HaloPSA server you run, including test and UAT ones, and record the build. Stable before 2.250.115 or beta before 2.264.9 is affected. If an MSP or provider runs it for you, ask for the version and patch status.",
+   "Before upgrading, save the IIS logs and back up the database. Then upgrade to 2.250.115 (stable) or 2.264.9 (beta) or later, and confirm the running version.",
+   "If you cannot patch straight away, take the server offline. If that is not possible, apply Halo's WAF rules that block POST requests to /api/tickets and /api/kbarticle/vote as a temporary stopgap.",
+   "Check for unexpected Administrator API applications (names like HALOPSA-OP), admin password changes and deleted tickets. Search web logs for anonymous requests to /api/Tickets with _isimport or _importtype=slack, and run Halo's Halo2Shell compromise checks even on patched servers.",
+   "Make sure the SQL Server account used by HaloPSA does not hold the sysadmin role and that xp_cmdshell is disabled. Keep anonymous and unauthenticated functionality switched off until Halo advises otherwise.",
+   "If you suspect a break-in, isolate the server. From a clean device, rotate every password, API key and secret stored in HaloPSA, including Microsoft 365 and RMM integrations, and contact Halo Support."
+  ],
+  "sources": [
+   {
+    "t": "Resilix - CVE-2026-160777: HaloPSA authentication bypass via Slack import in /api/Tickets (31 Dec 2026)",
+    "u": "https://www.resilix.hr/en/vulnerabilities/CVE-2026-160777"
+   },
+   {
+    "t": "WindowsForum - CISA Flags Actively Exploited HaloPSA Authentication Bypass CVE-2026-160777 (31 Dec 2026)",
+    "u": "https://windowsforum.com/news/cisa-flags-actively-exploited-halopsa-authentication-bypass-cve-2026-160777-patch-self-hosted-servers.459345/"
+   },
+   {
+    "t": "OpenCVE - Halo2Shell (CVE-2026-160777): HaloPSA RCE Zero-Day (27 Dec 2026)",
+    "u": "https://app.opencve.io/insights/halo2shell"
+   }
+  ],
+  "levels": [
+   {
+    "name": "Easy",
+    "qs": [
+     {
+      "q": "Which HaloPSA builds contain the fix for CVE-2026-160777?",
+      "o": [
+       "2.250.115 for stable releases and 2.264.9 for beta builds",
+       "2.251.0 for stable releases and 2.264.9 for beta builds",
+       "2.250.115 for beta builds and 2.264.9 for stable releases",
+       "2.264.9 for both the stable releases and the beta builds"
+      ],
+      "a": 0,
+      "e": "The fixed builds are 2.250.115 for stable and 2.264.9 for beta.",
+      "s": [
+       0,
+       2
+      ]
+     },
+     {
+      "q": "Which endpoint is the entry point for CVE-2026-160777?",
+      "o": [
+       "/api/kbarticle/vote",
+       "/api/Tickets",
+       "/api/EmailTemplate/preview",
+       "/Attachments/SentItems/"
+      ],
+      "a": 1,
+      "e": "The authentication bypass is in /api/Tickets. The knowledge base vote endpoint belongs to the second flaw, CVE-2026-160778.",
+      "s": [
+       0,
+       2
+      ]
+     },
+     {
+      "q": "What does an attacker need to exploit CVE-2026-160777?",
+      "o": [
+       "A valid low-privilege HaloPSA account, plus a user who has to click a crafted link inside a ticket",
+       "Administrator credentials for the HaloPSA server and local access to the IIS host",
+       "Adjacent-network access and a stolen Slack API token belonging to the victim organisation",
+       "No login and no user action, only network access to the server"
+      ],
+      "a": 3,
+      "e": "The CVSS vector shows no privileges required and no user interaction, so an anonymous request is enough.",
+      "s": [
+       0
+      ]
+     },
+     {
+      "q": "On what date did CISA add CVE-2026-160777 to its KEV catalogue?",
+      "o": [
+       "27 December 2026",
+       "28 December 2026",
+       "31 December 2026",
+       "3 January 2027"
+      ],
+      "a": 2,
+      "e": "CISA added it on 31 December 2026. The 3 January 2027 date is a due date given by one source, not the listing date.",
+      "s": [
+       0,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Medium",
+    "qs": [
+     {
+      "q": "A team runs stable HaloPSA 2.250.115. What does the brief say about that build?",
+      "o": [
+       "It is still vulnerable, because only beta builds from 2.264.9 onward contain the fix for the Slack import flags and the SQL access",
+       "It is fixed and fully safe, so no further checks are needed once the running version is confirmed",
+       "It is the first fixed stable build, but compromise checks are still advised",
+       "It is the last vulnerable stable build and must be upgraded again to 2.264.9"
+      ],
+      "a": 2,
+      "e": "2.250.115 is a fixed build, not an affected one. Patching does not remove an attacker who got in earlier, so checks are still advised.",
+      "s": [
+       0,
+       2
+      ]
+     },
+     {
+      "q": "Which statement correctly separates the two HaloPSA flaws and the KEV listing?",
+      "o": [
+       "CISA's alert adds both CVE-2026-160777 and CVE-2026-160778, because the same builds fix both flaws and both are being exploited",
+       "CISA's alert adds only CVE-2026-160777, although the same builds also fix CVE-2026-160778",
+       "CISA's alert adds only CVE-2026-160778, the knowledge base voting flaw, and leaves CVE-2026-160777 off the list",
+       "Neither flaw is on KEV, because CISA issued only a general alert about HaloPSA"
+      ],
+      "a": 1,
+      "e": "The same builds fix both flaws, but CISA's 31 December alert adds only CVE-2026-160777.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "Where has exploitation been confirmed, and where has it not?",
+      "o": [
+       "Halo confirmed exploitation of some unpatched self-hosted servers and found no sign of compromise on its hosted platform",
+       "Halo confirmed exploitation on its hosted platform, while self-hosted servers have shown no sign of compromise",
+       "Exploitation was confirmed only at the organisation Huntress helped, where attackers ran PowerShell as SYSTEM, and Halo has found no attacks anywhere else",
+       "Halo confirmed exploitation on both its hosted platform and self-hosted servers, with no sign of it only on trial instances"
+      ],
+      "a": 0,
+      "e": "Halo confirmed exploitation on some unpatched self-hosted servers and reported no evidence of compromise on hosted instances.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "What is the difference between patching and being safe?",
+      "o": [
+       "Upgrading removes any access an attacker already gained, because the new build resets admin passwords and deletes rogue API applications automatically",
+       "Only beta builds need compromise checks, because stable builds are safe once the upgrade is installed",
+       "The upgrade changes nothing unless the Slack integration is also disabled, so the version number does not matter",
+       "The upgrade closes the hole but does not remove an attacker already inside, so checks are still needed"
+      ],
+      "a": 3,
+      "e": "Halo asks every self-hosted customer to preserve logs, back up the database and run its compromise checks even after upgrading.",
+      "s": [
+       2,
+       1
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hard",
+    "qs": [
+     {
+      "q": "A NZ MSP runs self-hosted stable HaloPSA 2.250.112, reachable from the internet since before 27 December. What is the best plan?",
+      "o": [
+       "Upgrade to 2.250.115 straight away and clear the old IIS logs to save space, with no further checks because the build is fixed",
+       "Stay on 2.250.112 and apply only the WAF rules, since the affected stable range starts at 2.251.0",
+       "Wait for CISA's due date of 3 January 2027, then move to the 2.264.9 beta build and rotate only the Slack token",
+       "Save the IIS logs and back up the database, upgrade to 2.250.115, then look for HALOPSA-OP API apps and admin password changes"
+      ],
+      "a": 3,
+      "e": "Stable builds are fixed in 2.250.115. Logs and the database should be kept before upgrading, and compromise checks still matter because exploit code was public before the fix existed.",
+      "s": [
+       0,
+       1,
+       2
+      ]
+     },
+     {
+      "q": "A NZ company uses Halo's hosted HaloPSA service, not its own server. What is the sensible position?",
+      "o": [
+       "There is no update to install, because Halo patched hosted instances, but they should follow vendor notices",
+       "They must upgrade to 2.250.115 themselves and block POST requests to /api/tickets until the install is complete",
+       "They stay exposed until Halo releases a hosted fix, so they should take the service offline and rotate all stored secrets",
+       "They need to do nothing at all, because Halo found the hosted platform was never vulnerable to CVE-2026-160777"
+      ],
+      "a": 0,
+      "e": "Halo says hosted instances had the fix by 06:25 UTC on 28 December and it found no sign they were compromised. Hosted customers have no build to install.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "A NZ IT team cannot patch its self-hosted HaloPSA server tonight. Which plan fits the brief?",
+      "o": [
+       "Leave it online but switch off the Slack integration in the HaloPSA settings, which fully removes the flaw until the upgrade can be done",
+       "Switch the server to the beta channel and wait, because beta builds before 2.264.9 are not affected",
+       "Take it offline, or if that is not possible apply Halo's WAF rules blocking POST to /api/tickets and /api/kbarticle/vote as a stopgap",
+       "Block only GET requests to /api/Tickets at the firewall, since the flaw is triggered by reading tickets"
+      ],
+      "a": 2,
+      "e": "Halo recommends taking unpatched servers offline, with WAF rules as a temporary stopgap. Attackers can change a user agent, so blocking it is not enough, and no login is needed.",
+      "s": [
+       1,
+       2
+      ]
+     },
+     {
+      "q": "A NZ provider runs a self-hosted HaloPSA beta build 2.260.0. One description starts the affected beta range at 2.251.0, while Halo's guidance reportedly counts all earlier builds as vulnerable. What should they do?",
+      "o": [
+       "Treat it as not affected, because it is a beta build and the fix was released for stable",
+       "Treat it as vulnerable, upgrade to 2.264.9 or later, then investigate for compromise",
+       "Treat it as vulnerable, but move to stable 2.250.115 since that is the fix for every build",
+       "Upgrade after CISA's 3 January due date, since beta builds are lower risk"
+      ],
+      "a": 1,
+      "e": "2.260.0 is a beta build before 2.264.9, so it is affected. The broader reading is safer, and the fix for beta is 2.264.9 or later.",
+      "s": [
+       0,
+       1,
+       2
+      ]
+     }
+    ]
+   }
+  ],
+  "checked": "2027-01-01",
+  "quizReviewed": false
+ },
+ {
   "id": "trellix-hx-console-exploited-2026",
   "title": "Trellix HX Console: three chainable flaws exploited, on CISA KEV",
   "cat": "cyber",
